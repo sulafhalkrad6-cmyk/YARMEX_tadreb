@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — لوحة الطالب</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        @media (max-width: 639px) { .yarmex-profile-chevron { display: none !important; } }
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+    <script src="../js/student-profile.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-dash" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-dash)"></rect>
+      </svg>
+        </div>
+
+        <!-- HEADER -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/90 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-2 sm:gap-gutter-md">
+
+                <!-- Logo + Nav -->
+                <div class="flex items-center gap-gutter-xl">
+                    <a href="#top" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1 shrink-0">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-elegant-teal mt-0.5 hidden sm:block">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+                        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">الرئيسية</a>
+                        <a href="#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">مقرراتي</a>
+                        <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">اختباراتي</a>
+                        <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">تقدمي الدراسي</a>
+                        <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الملاحظات والتذكيرات</a>
+                    </nav>
+                </div>
+
+                <!-- Actions: Notifications + Profile Menu + Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;display:flex;gap:2px;padding:3px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;flex-shrink:0"><button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button><button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button></div>
+                    <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 left-2.5 w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+          </button>
+
+                    <button type="button" aria-label="قائمة الطالب" class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-md bg-navy-card border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">ط</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-pure-white">الطالب</span>
+            <span class="material-symbols-outlined text-title-md text-soft-light-gray yarmex-profile-chevron" aria-hidden="true">expand_more</span>
+          </button>
+
+                    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" aria-expanded="false" class="hidden items-center justify-center w-10 h-10 rounded-md bg-navy-card text-pure-white border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="lg:hidden border-t border-outline-variant bg-midnight-blue px-gutter-lg">
+                <nav class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap" aria-label="قائمة الجوال">
+                    <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold py-3 shrink-0">الرئيسية</a>
+                    <a href="#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">مقرراتي</a>
+                    <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">اختباراتي</a>
+                    <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">تقدمي الدراسي</a>
+                    <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الملاحظات والتذكيرات</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-10 md:py-12 flex flex-col gap-10">
+
+            <!-- WELCOME SECTION -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="flex flex-col gap-2.5 max-w-2xl">
+                    <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                        مرحباً بك في <span class="text-champagne-gold">YARMEX</span>
+                        <span class="material-symbols-outlined text-champagne-gold mr-1" aria-hidden="true">waving_hand</span>
+                    </h1>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-light-gray text-pretty">
+                        رحلتك الأكاديمية تبدأ من هنا. تابع مقرراتك وأنجز أهدافك لهذا الفصل.
+                    </p>
+                </div>
+
+                <a href="course-selection.html" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white font-label text-label-sm hover:border-champagne-gold/60 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">tune</span>
+                    <span data-design-text-token="label-sm">تعديل مقررات الفصل</span>
+                </a>
+            </section>
+
+            <!-- SUMMARY SECTION -->
+            <section aria-label="ملخص الفصل الدراسي" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+
+                <article class="rounded-xl bg-navy-card border border-outline-variant p-5 flex items-center justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(4,10,30,0.55)]">
+                    <div class="flex flex-col gap-1">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">عدد مقرراتي</span>
+                        <span id="stat-courses-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white tabular-nums">0</span>
+                    </div>
+                    <span class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+                    </span>
+                </article>
+
+                <article class="rounded-xl bg-navy-card border border-outline-variant p-5 flex items-center justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(4,10,30,0.55)]">
+                    <div class="flex flex-col gap-1">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">إجمالي المحاضرات</span>
+                        <span id="stat-total-lectures" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white tabular-nums">0</span>
+                    </div>
+                    <span class="w-11 h-11 rounded-lg bg-midnight-blue border border-outline-variant text-champagne-gold flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_books</span>
+                    </span>
+                </article>
+
+                <article class="rounded-xl bg-navy-card border border-outline-variant p-5 flex items-center justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(4,10,30,0.55)]">
+                    <div class="flex flex-col gap-1">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">المحاضرات المكتملة</span>
+                        <span id="stat-completed-lectures" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white tabular-nums">0</span>
+                    </div>
+                    <span class="w-11 h-11 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">task_alt</span>
+                    </span>
+                </article>
+
+                <article class="rounded-xl bg-navy-card border border-outline-variant p-5 flex items-center justify-between gap-4 shadow-[0_12px_32px_-12px_rgba(4,10,30,0.55)]">
+                    <div class="flex flex-col gap-1">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">متوسط التقدم</span>
+                        <span id="stat-average-progress" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-champagne-gold tabular-nums">0%</span>
+                    </div>
+                    <span class="w-11 h-11 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">trending_up</span>
+                    </span>
+                </article>
+
+            </section>
+
+            <!-- MAIN WORKSPACE: CURRENT SEMESTER COURSES + REMINDERS & QUICK ACCESS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- CURRENT SEMESTER COURSES (Main Focus: 8 cols) -->
+                <section id="courses" aria-labelledby="courses-heading" class="lg:col-span-8 flex flex-col gap-6">
+                    <header class="flex flex-col gap-1.5">
+                        <h2 id="courses-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white">
+                            مقررات هذا الفصل
+                        </h2>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-soft-light-gray">
+                            تابع محاضراتك وتقدمك في جميع مقرراتك الحالية.
+                        </p>
+                    </header>
+
+                    <!-- Dynamic Course Cards Grid (renders ALL selected courses) -->
+                    <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+                    <!-- Empty State when no courses are selected yet -->
+                    <div id="courses-empty" class="hidden rounded-xl bg-navy-card border border-dashed border-outline-variant p-10 text-center flex flex-col items-center gap-4">
+                        <span class="w-12 h-12 rounded-lg bg-midnight-blue border border-outline-variant text-champagne-gold flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_add</span>
+                        </span>
+                        <div class="flex flex-col gap-1.5 max-w-md">
+                            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">لم يتم تحديد مقررات لهذا الفصل بعد</h3>
+                            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-light-gray">
+                                ستظهر هنا جميع المقررات التي تختارها وتؤكدها من صفحة اختيار المقررات الدراسية.
+                            </p>
+                        </div>
+                        <a href="course-selection.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg shadow-xl shadow-royal-blue/25 hover:from-royal-blue hover:to-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                            <span data-design-text-token="label-lg">اختيار مقررات الفصل</span>
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- SIDEBAR: UPCOMING REMINDERS + QUICK ACCESS (4 cols) -->
+                <aside class="lg:col-span-4 flex flex-col gap-6">
+
+                    <!-- UPCOMING REMINDERS -->
+                    <section id="reminders" aria-labelledby="reminders-heading" class="rounded-xl bg-navy-card border border-outline-variant p-gutter-lg shadow-[0_16px_40px_-12px_rgba(4,10,30,0.6)] flex flex-col gap-5">
+                        <header class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+                            <h2 id="reminders-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">
+                                تذكيراتي القادمة
+                            </h2>
+                            <span class="w-8 h-8 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_upcoming</span>
+                            </span>
+                        </header>
+
+                        <!-- Dynamic Saved Reminders List -->
+                        <ul id="reminders-list" class="flex flex-col gap-3"></ul>
+
+                        <!-- Empty Reminders State -->
+                        <div id="reminders-empty" class="hidden rounded-lg bg-midnight-blue/70 border border-dashed border-outline-variant p-5 text-center flex flex-col items-center gap-2">
+                            <span class="material-symbols-outlined text-title-lg text-outline" aria-hidden="true">notifications_none</span>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+                                لا توجد تذكيرات محفوظة حالياً.
+                            </p>
+                        </div>
+
+                        <button type="button" id="all-reminders-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-transparent text-pure-white border border-champagne-gold/50 font-label text-label-lg hover:border-champagne-gold hover:bg-midnight-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">عرض جميع التذكيرات</span>
+            </button>
+                    </section>
+
+                    <!-- QUICK ACCESS -->
+                    <section id="quick-access" aria-labelledby="quick-access-heading" class="rounded-xl bg-navy-card border border-outline-variant p-gutter-lg shadow-[0_16px_40px_-12px_rgba(4,10,30,0.6)] flex flex-col gap-4">
+                        <h2 id="quick-access-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">
+                            وصول سريع
+                        </h2>
+
+                        <div class="flex flex-col gap-2.5">
+                            <a href="my-tests.html" class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-midnight-blue border border-outline-variant hover:border-royal-blue transition-colors duration-state-change ease-state-change">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+                                    </span>
+                                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">اختباراتي</span>
+                                </div>
+                                <span class="material-symbols-outlined text-title-md text-soft-light-gray" aria-hidden="true">arrow_back</span>
+                            </a>
+
+                            <a href="progress.html" class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-midnight-blue border border-outline-variant hover:border-royal-blue transition-colors duration-state-change ease-state-change">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+                                    </span>
+                                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">تقدمي الدراسي</span>
+                                </div>
+                                <span class="material-symbols-outlined text-title-md text-soft-light-gray" aria-hidden="true">arrow_back</span>
+                            </a>
+
+                            <a href="notes-reminders.html" class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-midnight-blue border border-outline-variant hover:border-royal-blue transition-colors duration-state-change ease-state-change">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                                    </span>
+                                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">الملاحظات</span>
+                                </div>
+                                <span class="material-symbols-outlined text-title-md text-soft-light-gray" aria-hidden="true">arrow_back</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        (function() {
+            var menuBtn = document.getElementById('mobile-menu-btn');
+            var mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function() {
+                    var isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                });
+            }
+
+            // نفس مفتاح الطالب المستخدم في صفحة الملاحظات والتذكيرات
+            function getStudentKey() {
+                try {
+                    var profile = JSON.parse(window.localStorage.getItem('yarmex_student_profile'));
+                    return (profile && (profile.id || profile.universityNumber)) || 'default';
+                } catch (err) {
+                    return 'default';
+                }
+            }
+
+            function readStoredJSON(key) {
+                try {
+                    var raw = window.localStorage ? window.localStorage.getItem(key) : null;
+                    return raw ? JSON.parse(raw) : null;
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function readStoredArray(keys) {
+                var list = Array.isArray(keys) ? keys : [keys];
+                for (var i = 0; i < list.length; i++) {
+                    var parsed = readStoredJSON(list[i]);
+                    if (Array.isArray(parsed) && parsed.length) return parsed;
+                }
+                return [];
+            }
+
+            // المقررات التي حفظتها صفحة اختيار المقررات:
+            // { major, courses: [...], totalCourses, totalCredits, savedAt }
+            // (مع دعم الصيغة القديمة: مصفوفة مباشرة)
+            function readSelectedCourses() {
+                var keys = ['yarmex_selected_courses', 'yarmex-selected-courses'];
+                var result = [];
+                var seen = {};
+                for (var i = 0; i < keys.length && result.length === 0; i++) {
+                    var parsed = readStoredJSON(keys[i]);
+                    var list = Array.isArray(parsed) ? parsed :
+                        (parsed && Array.isArray(parsed.courses) ? parsed.courses : []);
+                    list.forEach(function(course) {
+                        if (!course || typeof course !== 'object') return;
+                        var key = course.id || course.code;
+                        if (!key || seen[key]) return;
+                        seen[key] = true;
+                        result.push(course);
+                    });
+                }
+                return result;
+            }
+
+            function loadState() {
+                var externalState = window.YARMEX_STATE || {};
+                return {
+                    courses: Array.isArray(externalState.courses) ?
+                        externalState.courses : readSelectedCourses(),
+                    reminders: Array.isArray(externalState.reminders) ?
+                        externalState.reminders : readStoredArray(['yarmex_saved_reminders_' + getStudentKey()])
+                };
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getLectureStats(course) {
+                var lectures = Array.isArray(course.lectures) ? course.lectures : null;
+                var total = Number(course.totalLectures) || (lectures ? lectures.length : 0);
+                var done = Number(course.completedLectures) ||
+                    (lectures ? lectures.filter(function(l) { return l && l.completed; }).length : 0);
+                return { total: total, completed: Math.min(done, total) };
+            }
+
+            function renderSummary(courses) {
+                var totalLectures = 0;
+                var completedLectures = 0;
+
+                courses.forEach(function(course) {
+                    var stats = getLectureStats(course);
+                    var total = stats.total;
+                    var completed = stats.completed;
+                    totalLectures += total;
+                    completedLectures += completed;
+                });
+
+                var avgProgress = totalLectures > 0 ?
+                    Math.round((completedLectures / totalLectures) * 100) :
+                    0;
+
+                document.getElementById('stat-courses-count').textContent = courses.length;
+                document.getElementById('stat-total-lectures').textContent = totalLectures;
+                document.getElementById('stat-completed-lectures').textContent = completedLectures;
+                document.getElementById('stat-average-progress').textContent = avgProgress + '%';
+            }
+
+            function renderCourses(courses) {
+                var gridEl = document.getElementById('courses-grid');
+                var emptyEl = document.getElementById('courses-empty');
+                if (!gridEl || !emptyEl) return;
+
+                if (courses.length === 0) {
+                    gridEl.innerHTML = '';
+                    gridEl.classList.add('hidden');
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
+
+                emptyEl.classList.add('hidden');
+                gridEl.classList.remove('hidden');
+
+                var html = '';
+                courses.forEach(function(course) {
+                    var stats = getLectureStats(course);
+                    var total = stats.total;
+                    var completed = stats.completed;
+                    var pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+                    var iconName = course.icon || 'menu_book';
+                    var courseTitle = course.nameAr || course.name || '';
+                    var courseCode = course.code || '';
+
+                    html +=
+                        '<article class="h-full rounded-xl bg-navy-card border border-outline-variant p-gutter-lg shadow-[0_16px_40px_-12px_rgba(4,10,30,0.6)] hover:border-royal-blue/70 transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-5">' +
+                        '<div class="flex flex-col gap-4">' +
+                        '<div class="flex items-center justify-between gap-3">' +
+                        '<span data-design-text-token="mono-sm" dir="ltr" class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-midnight-blue border border-outline-variant text-champagne-gold">' + escapeHtml(courseCode) + '</span>' +
+                        '<span class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">' +
+                        '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + escapeHtml(iconName) + '</span>' +
+                        '</span>' +
+                        '</div>' +
+                        '<h3 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">' + escapeHtml(courseTitle) + '</h3>' +
+                        '<div class="flex flex-col gap-2">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                        '<span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray tabular-nums">' + completed + ' / ' + total + ' محاضرة</span>' +
+                        '<span data-design-text-token="label-sm" class="font-mono text-mono-sm text-elegant-teal tabular-nums">' + pct + '%</span>' +
+                        '</div>' +
+                        '<div class="h-2 w-full rounded-full bg-navy-canvas overflow-hidden">' +
+                        '<div class="h-full rounded-full bg-gradient-to-l from-royal-blue to-elegant-teal" style="width: ' + pct + '%;"></div>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>' +
+                        '<button type="button" data-course-id="' + escapeHtml(course.id || courseCode) + '" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg hover:from-royal-blue hover:to-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">' +
+                        '<span data-design-text-token="label-lg">الدخول إلى المقرر</span>' +
+                        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>' +
+                        '</button>' +
+                        '</article>';
+                });
+
+                gridEl.innerHTML = html;
+            }
+
+            function renderReminders(allReminders) {
+                var listEl = document.getElementById('reminders-list');
+                var emptyEl = document.getElementById('reminders-empty');
+                if (!listEl || !emptyEl) return;
+
+                // التذكيرات القادمة فقط (غير المكتملة) مرتبة حسب التاريخ، وأقربها أولاً
+                var reminders = allReminders.filter(function(rem) {
+                    return rem && !rem.completed;
+                }).sort(function(a, b) {
+                    var ka = String(a.date || '') + ' ' + String(a.time || '');
+                    var kb = String(b.date || '') + ' ' + String(b.time || '');
+                    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+                }).slice(0, 5);
+
+                if (reminders.length === 0) {
+                    listEl.innerHTML = '';
+                    listEl.classList.add('hidden');
+                    emptyEl.classList.remove('hidden');
+                    return;
+                }
+
+                emptyEl.classList.add('hidden');
+                listEl.classList.remove('hidden');
+
+                var html = '';
+                reminders.forEach(function(rem) {
+                    var iconName = rem.icon || 'event';
+                    var whenText = rem.dateTime || [rem.date, rem.time].filter(Boolean).join(' - ');
+                    html +=
+                        '<li class="p-3.5 rounded-lg bg-midnight-blue border border-outline-variant flex items-start gap-3">' +
+                        '<span class="w-8 h-8 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">' +
+                        '<span class="material-symbols-outlined text-body-md" aria-hidden="true">' + escapeHtml(iconName) + '</span>' +
+                        '</span>' +
+                        '<div class="flex flex-col gap-0.5 min-w-0">' +
+                        '<p data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">' + escapeHtml(rem.title || '') + '</p>' +
+                        '<p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">' + escapeHtml(whenText) + '</p>' +
+                        '</div>' +
+                        '</li>';
+                });
+
+                listEl.innerHTML = html;
+            }
+
+            function renderAll() {
+                var state = loadState();
+                renderSummary(state.courses);
+                renderCourses(state.courses);
+                renderReminders(state.reminders);
+            }
+
+            // زر "الدخول إلى المقرر": الانتقال إلى صفحة تفاصيل المقرر
+            var gridForClicks = document.getElementById('courses-grid');
+            if (gridForClicks) {
+                gridForClicks.addEventListener('click', function(event) {
+                    var btn = event.target.closest ? event.target.closest('[data-course-id]') : null;
+                    if (!btn) return;
+                    var courseId = btn.getAttribute('data-course-id');
+                    try {
+                        window.localStorage.setItem('yarmex-current-course', courseId);
+                    } catch (err) {}
+                    window.location.href = 'course-details.html?courseId=' + encodeURIComponent(courseId);
+                });
+            }
+
+            // زر "عرض جميع التذكيرات"
+            var allRemindersBtn = document.getElementById('all-reminders-btn');
+            if (allRemindersBtn) {
+                allRemindersBtn.addEventListener('click', function() {
+                    window.location.href = 'notes-reminders.html';
+                });
+            }
+
+            renderAll();
+
+            // تحديث الصفحة عند الرجوع إليها (زر الرجوع) أو عند تغيّر البيانات من تبويب آخر
+            window.addEventListener('pageshow', function(event) {
+                if (event.persisted) renderAll();
+            });
+            window.addEventListener('storage', function(event) {
+                if (!event.key || event.key.indexOf('yarmex') === 0) renderAll();
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

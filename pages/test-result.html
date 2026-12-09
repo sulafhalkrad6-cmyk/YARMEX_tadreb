@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — نتيجة الاختبار</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        @media (max-width: 639px) { .yarmex-profile-chevron { display: none !important; } }
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+    <script src="../js/student-profile.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-results" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-results)"></rect>
+      </svg>
+        </div>
+
+        <!-- HEADER (Shared YARMEX App Shell) -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/90 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-2 sm:gap-gutter-md">
+
+                <!-- Logo + Nav -->
+                <div class="flex items-center gap-gutter-xl">
+                    <a href="dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1 shrink-0">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-elegant-teal mt-0.5 hidden sm:block">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+                        <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الرئيسية</a>
+                        <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">مقرراتي</a>
+                        <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">اختباراتي</a>
+                        <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">تقدمي الدراسي</a>
+                        <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الملاحظات والتذكيرات</a>
+                    </nav>
+                </div>
+
+                <!-- Actions: Notifications + Profile Menu + Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;display:flex;gap:2px;padding:3px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;flex-shrink:0"><button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button><button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button></div>
+                    <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 left-2.5 w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+          </button>
+
+                    <button type="button" aria-label="قائمة الطالب" class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-md bg-navy-card border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">ط</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-pure-white">الطالب</span>
+            <span class="material-symbols-outlined text-title-md text-soft-light-gray yarmex-profile-chevron" aria-hidden="true">expand_more</span>
+          </button>
+
+                    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" aria-expanded="false" class="hidden items-center justify-center w-10 h-10 rounded-md bg-navy-card text-pure-white border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="lg:hidden border-t border-outline-variant bg-midnight-blue px-gutter-lg">
+                <nav class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap" aria-label="قائمة الجوال">
+                    <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الرئيسية</a>
+                    <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">مقرراتي</a>
+                    <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold py-3 shrink-0">اختباراتي</a>
+                    <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">تقدمي الدراسي</a>
+                    <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الملاحظات والتذكيرات</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-8 md:py-10 flex flex-col gap-8">
+
+            <!-- PAGE TITLE & COURSE BADGE -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span id="res-course-code" data-design-text-token="mono-sm" class="inline-flex items-center px-3 py-1 rounded-md bg-primary-container border border-royal-blue/40 text-champagne-gold font-mono text-mono-sm">—</span>
+                        <span id="res-course-name" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">نتائج الاختبار المولّد من محاضرات المقرر</span>
+                    </div>
+                    <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                        نتيجة الاختبار
+                    </h1>
+                </div>
+
+                <!-- SECTION 5 (TOP QUICK ACTIONS) -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="active-test.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+                        <span data-design-text-token="label-sm">إعادة الاختبار</span>
+                    </a>
+                    <a href="my-tests.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_circle</span>
+                        <span data-design-text-token="label-sm">إنشاء اختبار جديد</span>
+                    </a>
+                    <a href="course-details.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-champagne-gold/60 font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                        <span data-design-text-token="label-sm">العودة إلى المقرر</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SECTION 1 – TEST SUMMARY -->
+            <section aria-labelledby="summary-heading" class="rounded-xl bg-navy-card border border-outline-variant p-6 md:p-8 shadow-elevated-dark">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                    <!-- Large Circular Progress Indicator -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-midnight-blue border border-outline-variant">
+                        <div class="relative w-40 h-40 flex items-center justify-center">
+                            <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="58" stroke="#263B70" stroke-width="10" fill="none"></circle>
+                <circle id="score-ring-arc" cx="70" cy="70" r="58" stroke="#18A6A6" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="364.42" stroke-dashoffset="364.42"></circle>
+              </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="summary-percentage" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-pure-white tabular-nums">0%</span>
+                                <span id="summary-score-ratio" data-design-text-token="label-lg" class="font-mono text-label-lg text-champagne-gold tabular-nums">0 / 0</span>
+                            </div>
+                        </div>
+                        <span id="summary-status-label" data-design-text-token="label-sm" class="px-3.5 py-1 rounded-full bg-navy-card border border-outline-variant font-label text-label-sm text-soft-light-gray">
+              بانتظار تسليم اختبار
+            </span>
+                    </div>
+
+                    <!-- 5 Key Metrics Grid -->
+                    <div class="lg:col-span-8 flex flex-col gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 id="summary-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">ملخص النتيجة</h2>
+                            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">analytics</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                            <div class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-1.5">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الإجابات الصحيحة</span>
+                                <span id="stat-correct" data-design-text-token="headline-md" class="font-mono text-headline-md text-elegant-teal tabular-nums">0</span>
+                            </div>
+
+                            <div class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-1.5">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الإجابات الخاطئة</span>
+                                <span id="stat-incorrect" data-design-text-token="headline-md" class="font-mono text-headline-md text-champagne-gold tabular-nums">0</span>
+                            </div>
+
+                            <div class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-1.5">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الأسئلة غير المجابة</span>
+                                <span id="stat-unanswered" data-design-text-token="headline-md" class="font-mono text-headline-md text-pure-white tabular-nums">0</span>
+                            </div>
+
+                            <div class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-1.5">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الوقت المستغرق</span>
+                                <span id="stat-time-taken" data-design-text-token="headline-md" class="font-mono text-headline-md text-pure-white tabular-nums">00:00</span>
+                            </div>
+                        </div>
+
+                        <p id="summary-note" data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">
+                            تُحسب جميع الإحصاءات والنسب المئوية مباشرة من إجاباتك الفعلية في الاختبار المُسلّم.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2 – AI PERFORMANCE ANALYSIS -->
+            <section aria-labelledby="ai-analysis-heading" class="rounded-xl bg-navy-card border border-elegant-teal/40 p-6 md:p-8 flex flex-col gap-6">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-secondary-container text-elegant-teal flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <h2 id="ai-analysis-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">تحليل أدائك بالذكاء الاصطناعي</h2>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">
+                            تقييم مبني على إجاباتك الفعلية ومحتوى محاضرات المقرر لتحديد نقاط القوة والجوانب التي تحتاج مراجعة.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Topics Understood Well -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-title-md text-elegant-teal" aria-hidden="true">verified</span>
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">موضوعات تتقنها جيداً</h3>
+                        </div>
+                        <div id="ai-strong-topics" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <!-- Topics With Mistakes -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">error_outline</span>
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">موضوعات وقعت فيها أخطاء</h3>
+                        </div>
+                        <div id="ai-mistake-topics" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <!-- Weak Knowledge Areas -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">troubleshoot</span>
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">نقاط الضعف المعرفية</h3>
+                        </div>
+                        <div id="ai-weak-areas" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <!-- Personalized Recommendations -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-title-md text-elegant-teal" aria-hidden="true">lightbulb</span>
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">توصيات مخصصة للتحسين</h3>
+                        </div>
+                        <div id="ai-recommendations" class="flex flex-col gap-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN DETAIL GRID: ANSWER REVIEW (8 COLS) + RECOMMENDED LECTURES (4 COLS) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- SECTION 3 – ANSWER REVIEW -->
+                <section aria-labelledby="review-heading" class="lg:col-span-8 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="review-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">مراجعة الإجابات</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">استعرض كل سؤال مع إجابتك المختارة والإجابة الصحيحة والتوضيح المستند إلى المقرر.</p>
+                        </div>
+
+                        <div role="tablist" aria-label="تصفية الإجابات" class="inline-flex items-center gap-1.5 p-1 rounded-md bg-midnight-blue border border-outline-variant self-start">
+                            <button type="button" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-sm bg-royal-blue text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">الكل</button>
+                            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-sm text-soft-light-gray hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">الصحيحة</button>
+                            <button type="button" data-filter="incorrect" class="review-filter-btn px-3 py-1.5 rounded-sm text-soft-light-gray hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">الخاطئة</button>
+                        </div>
+                    </div>
+
+                    <div id="answer-review-container" class="flex flex-col gap-4"></div>
+
+                    <div id="answer-review-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-8 flex flex-col items-center text-center gap-3">
+                        <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">fact_check</span>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray max-w-md text-pretty">
+                            تظهر هنا تفاصيل مراجعة كل سؤال وإجابتك المختارة والإجابة الصحيحة فور تسليم اختبار فعلي.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- SECTION 4 – RECOMMENDED LECTURES -->
+                <aside aria-labelledby="recommended-heading" class="lg:col-span-4 rounded-xl bg-navy-card border border-outline-variant p-6 flex flex-col gap-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="recommended-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">المحاضرات المقترحة للمراجعة</h2>
+                        <span class="material-symbols-outlined text-title-lg text-elegant-teal" aria-hidden="true">menu_book</span>
+                    </div>
+
+                    <div id="recommended-lectures-container" class="flex flex-col gap-3.5"></div>
+
+                    <div id="recommended-lectures-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-6 flex flex-col items-center text-center gap-2">
+                        <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">auto_stories</span>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">
+                            تُرشّح هنا المحاضرات النظرية أو العملية المرتبطة بإجاباتك الخاطئة بعد تسليم الاختبار.
+                        </p>
+                    </div>
+                </aside>
+
+            </div>
+
+            <!-- SECTION 5 – BOTTOM ACTIONS BAR -->
+            <section aria-label="إجراءات بعد النتيجة" class="rounded-xl bg-navy-card border border-outline-variant p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5 text-center sm:text-right">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-pure-white">الخطوة التالية في دراستك</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">أعد الاختبار لقياس التحسن أو أنشئ اختباراً جديداً لموضوعات أخرى.</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="active-test.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">replay</span>
+                        <span data-design-text-token="label-lg">إعادة الاختبار</span>
+                    </a>
+
+                    <a href="my-tests.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_circle</span>
+                        <span data-design-text-token="label-lg">إنشاء اختبار جديد</span>
+                    </a>
+
+                    <a href="course-details.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-midnight-blue border border-champagne-gold/50 text-champagne-gold hover:bg-tertiary-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+                        <span data-design-text-token="label-lg">العودة إلى المقرر</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="relative z-10 border-t border-outline-variant bg-navy-canvas/90 mt-auto">
+            <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+          © 2026 YARMEX — كلية الهندسة المعلوماتية والاتصالات، جامعة اليرموك.
+        </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">
+          بيئة جامعية ذكية
+        </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function() {
+                // Mobile menu toggle
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        const isOpen = !mobileMenu.classList.contains('hidden');
+                        mobileMenu.classList.toggle('hidden', isOpen);
+                        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+                    });
+                }
+
+                // Safe storage helper
+                function readJSON(key, fallback) {
+                    try {
+                        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+                        return raw ? JSON.parse(raw) : fallback;
+                    } catch (err) {
+                        return fallback;
+                    }
+                }
+
+                // Load actual submitted test data (never inventing fake results)
+                const submittedTest = (window.YARMEX_SUBMITTED_TEST && typeof window.YARMEX_SUBMITTED_TEST === 'object') ?
+                    window.YARMEX_SUBMITTED_TEST :
+                    readJSON('yarmex_active_test', null);
+
+                const hasSubmittedQuestions = submittedTest &&
+                    submittedTest.submitted === true &&
+                    Array.isArray(submittedTest.questions) &&
+                    submittedTest.questions.length > 0;
+
+                const courseCodeEl = document.getElementById('res-course-code');
+                const courseNameEl = document.getElementById('res-course-name');
+
+                if (submittedTest) {
+                    if (courseCodeEl && submittedTest.courseCode) courseCodeEl.textContent = submittedTest.courseCode;
+                    if (courseNameEl && submittedTest.courseName) courseNameEl.textContent = submittedTest.courseName;
+                }
+
+                function renderChipList(containerId, items, emptyText, accentClass) {
+                    const el = document.getElementById(containerId);
+                    if (!el) return;
+                    if (!items || items.length === 0) {
+                        el.innerHTML = `<p class="font-body text-body-sm text-soft-light-gray">${emptyText}</p>`;
+                        return;
+                    }
+                    el.innerHTML = items.map((item) => `
+          <div class="px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant font-body text-body-sm ${accentClass || 'text-pure-white'}">${item}</div>
+        `).join('');
+                }
+
+                if (!hasSubmittedQuestions) {
+                    // Clean zero/empty state without invented statistics
+                    renderChipList('ai-strong-topics', [], 'تظهر هنا الموضوعات المتقنة بعد تسليم الاختبار.');
+                    renderChipList('ai-mistake-topics', [], 'تظهر هنا الموضوعات التي تضمنت أخطاء بعد تسليم الاختبار.');
+                    renderChipList('ai-weak-areas', [], 'تظهر هنا نقاط الضعف المعرفية المستخلصة من إجاباتك.');
+                    renderChipList('ai-recommendations', [], 'تظهر هنا التوصيات المخصصة استناداً إلى محتوى محاضرات المقرر.');
+                    return;
+                }
+
+                const questions = submittedTest.questions;
+                const answers = submittedTest.answers || {};
+                let correct = 0;
+                let incorrect = 0;
+                let unanswered = 0;
+
+                const strongTopics = [];
+                const mistakeTopics = [];
+                const weakAreas = [];
+                const recommendedLecturesMap = {};
+
+                const evaluated = questions.map((q, idx) => {
+                    const picked = answers[idx];
+                    const isUnanswered = picked === undefined || picked === null;
+                    const isCorrect = !isUnanswered && picked === q.correctIndex;
+
+                    if (isUnanswered) {
+                        unanswered += 1;
+                    } else if (isCorrect) {
+                        correct += 1;
+                        if (q.topic && !strongTopics.includes(q.topic)) strongTopics.push(q.topic);
+                    } else {
+                        incorrect += 1;
+                        if (q.topic && !mistakeTopics.includes(q.topic)) mistakeTopics.push(q.topic);
+                        if (q.weakArea && !weakAreas.includes(q.weakArea)) weakAreas.push(q.weakArea);
+                        else if (q.topic && !weakAreas.includes(q.topic)) weakAreas.push(q.topic);
+                    }
+
+                    if (!isCorrect && q.lectureTitle) {
+                        recommendedLecturesMap[q.lectureTitle] = {
+                            title: q.lectureTitle,
+                            type: q.lectureType === 'practical' ? 'عملي' : 'نظري',
+                            courseId: submittedTest.courseCode || ''
+                        };
+                    }
+
+                    return {
+                        q,
+                        idx,
+                        picked,
+                        isUnanswered,
+                        isCorrect
+                    };
+                });
+
+                const total = questions.length;
+                const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                // Update Summary & Circular Progress Indicator
+                document.getElementById('summary-percentage').textContent = pct + '%';
+                document.getElementById('summary-score-ratio').textContent = correct + ' / ' + total;
+                document.getElementById('stat-correct').textContent = String(correct);
+                document.getElementById('stat-incorrect').textContent = String(incorrect);
+                document.getElementById('stat-unanswered').textContent = String(unanswered);
+
+                const elapsed = Number(submittedTest.elapsedSeconds || 0);
+                const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+                const secs = String(elapsed % 60).padStart(2, '0');
+                document.getElementById('stat-time-taken').textContent = mins + ':' + secs;
+
+                const ring = document.getElementById('score-ring-arc');
+                if (ring) {
+                    const circumference = 364.42;
+                    ring.style.strokeDashoffset = String(circumference - (circumference * pct) / 100);
+                }
+
+                const statusLabel = document.getElementById('summary-status-label');
+                if (statusLabel) {
+                    statusLabel.textContent = pct >= 85 ? 'أداء متميز' : pct >= 60 ? 'أداء جيد' : 'يحتاج مراجعة مركّزة';
+                }
+
+                // AI Analysis Lists
+                const personalizedRecs = mistakeTopics.map((topic) => `مراجعة المفاهيم الأساسية والأمثلة التطبيقية الخاصة بموضوع "${topic}" من محاضرات المقرر.`);
+                renderChipList('ai-strong-topics', strongTopics, 'لم تُسجل موضوعات مكتملة الإجابات الصحيحة في هذه المحاولة.', 'text-elegant-teal');
+                renderChipList('ai-mistake-topics', mistakeTopics, 'لم تُسجل أخطاء في الموضوعات المختبرة.', 'text-champagne-gold');
+                renderChipList('ai-weak-areas', weakAreas, 'لا توجد فجوات معرفية واضحة في هذا الاختبار.', 'text-pure-white');
+                renderChipList('ai-recommendations', personalizedRecs, 'استمر في المراجعة الدورية للحفاظ على مستواك.', 'text-soft-light-gray');
+
+                // Answer Review Rendering with Filter
+                const reviewContainer = document.getElementById('answer-review-container');
+                const reviewEmpty = document.getElementById('answer-review-empty');
+                let currentFilter = 'all';
+
+                function renderAnswerReview() {
+                    const filtered = evaluated.filter((item) => {
+                        if (currentFilter === 'correct') return item.isCorrect;
+                        if (currentFilter === 'incorrect') return !item.isCorrect;
+                        return true;
+                    });
+
+                    reviewContainer.innerHTML = '';
+                    if (filtered.length === 0) {
+                        reviewEmpty.classList.remove('hidden');
+                        return;
+                    }
+                    reviewEmpty.classList.add('hidden');
+
+                    filtered.forEach((item) => {
+                                const {
+                                    q,
+                                    idx,
+                                    picked,
+                                    isUnanswered,
+                                    isCorrect
+                                } = item;
+                                const studentChoice = isUnanswered ? 'لم تتم الإجابة' : ((q.options && q.options[picked]) || '—');
+                                const correctChoice = (q.options && q.options[q.correctIndex]) || '—';
+
+                                const card = document.createElement('article');
+                                card.className = `rounded-lg bg-midnight-blue border p-5 flex flex-col gap-3 ${
+            isCorrect ? 'border-elegant-teal/50' : 'border-champagne-gold/50'
+          }`;
+                                card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-soft-light-gray">السؤال ${idx + 1}</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm ${
+                isCorrect ? 'bg-secondary-container text-on-secondary-container' : 'bg-tertiary-container text-champagne-gold'
+              }">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">${isCorrect ? 'check_circle' : 'cancel'}</span>
+                <span>${isCorrect ? 'إجابة صحيحة' : isUnanswered ? 'غير مُجاب' : 'إجابة خاطئة'}</span>
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-pure-white text-pretty">${q.text || ''}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="rounded-md bg-navy-card border border-outline-variant p-3 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-soft-light-gray">إجابتك</span>
+                <span class="font-body text-body-sm ${isCorrect ? 'text-elegant-teal' : 'text-champagne-gold'}">${studentChoice}</span>
+              </div>
+              <div class="rounded-md bg-navy-card border border-outline-variant p-3 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-soft-light-gray">الإجابة الصحيحة</span>
+                <span class="font-body text-body-sm text-elegant-teal">${correctChoice}</span>
+              </div>
+            </div>
+            ${q.explanation ? `<p class="font-body text-body-sm text-soft-light-gray pt-1 text-pretty">${q.explanation}</p>` : ''}
+          `;
+          reviewContainer.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.review-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-royal-blue', active);
+            b.classList.toggle('text-pure-white', active);
+            b.classList.toggle('text-soft-light-gray', !active);
+          });
+          renderAnswerReview();
+        });
+      });
+
+      renderAnswerReview();
+
+      // Recommended Lectures Rendering
+      const recContainer = document.getElementById('recommended-lectures-container');
+      const recEmpty = document.getElementById('recommended-lectures-empty');
+      const recList = Object.values(recommendedLecturesMap);
+
+      if (recList.length > 0 && recContainer && recEmpty) {
+        recEmpty.classList.add('hidden');
+        recContainer.innerHTML = recList.map((lec) => `
+          <article class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-title text-title-md text-pure-white text-pretty">${lec.title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">${lec.type}</span>
+            </div>
+            <a href="course-details.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-sm transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+              <span>مراجعة المحاضرة</span>
+            </a>
+          </article>
+        `).join('');
+      }
+    })();
+    </script>
+
+
+</body>
+
+</html>

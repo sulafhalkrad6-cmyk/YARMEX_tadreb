@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1535" />
+    <meta name="description" content="YARMEX - منصتك الجامعية الذكية لطلاب كلية هندسة المعلوماتية في جامعة اليرموك." />
+    <title>YARMEX — منصتك الجامعية الذكية</title>
+
+    <script src="assets/tailwind.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "navy-canvas": "#0B1535",
+                        "midnight-blue": "#101F49",
+                        "navy-card": "#17264D",
+                        "royal-blue": "#3157C8",
+                        "elegant-teal": "#18A6A6",
+                        "soft-light-gray": "#C8D1E5",
+                        "pure-white": "#FFFFFF",
+                        "champagne-gold": "#D6B56D",
+                        "primary-container": "#1E346E",
+                        "secondary-container": "#0B3544",
+                        "tertiary-container": "#2B251E",
+                        "outline-variant": "#263B70",
+                        "on-secondary-container": "#7FF5F4",
+                        "on-tertiary-container": "#D6B56D",
+                    },
+                    fontFamily: {
+                        display: ["Cairo", "sans-serif"],
+                        headline: ["Cairo", "sans-serif"],
+                        title: ["Tajawal", "sans-serif"],
+                        body: ["Tajawal", "sans-serif"],
+                        label: ["Tajawal", "sans-serif"],
+                        mono: ["Red Hat Mono", "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link href="assets/fonts/fonts.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .material-symbols-outlined {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
+            white-space: nowrap;
+            font-feature-settings: "liga";
+        }
+        /* Animated background lighting */
+        
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.35;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.75;
+                transform: scale(1.12);
+            }
+        }
+        /* Floating decorative effect */
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+        /* Scroll reveal */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Feature cards */
+        
+        .feature-card {
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #d6b56d;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+        }
+        
+        .feature-card .feature-icon {
+            transition: transform 0.35s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.12) rotate(-5deg);
+        }
+        /* Buttons */
+        
+        .primary-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(49, 87, 200, 0.35);
+        }
+        
+        .primary-btn:active {
+            transform: scale(0.97);
+        }
+        
+        .gold-link {
+            transition: color 0.25s ease;
+        }
+        
+        .gold-link:hover {
+            color: #d6b56d;
+        }
+        /* Active section navigation */
+        
+        .nav-active {
+            color: #d6b56d !important;
+        }
+        /* Header */
+        
+        .main-header {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: rgba(11, 21, 53, 0.88);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .main-header.scrolled {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* Progress circle */
+        
+        .progress-circle {
+            stroke-dasharray: 238.76;
+            stroke-dashoffset: 52;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+        /* Back to top */
+        
+        #back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+        }
+        
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* Mobile menu */
+        
+        #mobile-menu {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        
+        #mobile-menu.hidden {
+            display: none;
+        }
+        
+        @media (max-width: 640px) {
+            .hero-title {
+                line-height: 1.5;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+    <script src="js/language.js" defer></script>
+    <script src="assets/icons.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-white">
+    <div class="min-h-screen flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas">
+        <!-- HEADER -->
+        <header id="main-header" class="main-header sticky top-0 z-50 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-8">
+                    <a href="#top" class="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+                        <svg width="40" height="40" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect
+                  width="38"
+                  height="38"
+                  rx="10"
+                  fill="#17264D"
+                  stroke="#263B70"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M11 11.5L19 20.5L27 11.5"
+                  stroke="#FFFFFF"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M19 20.5V27.5"
+                  stroke="#18A6A6"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D" />
+                <circle cx="11" cy="11.5" r="2.2" fill="#3157C8" />
+              </svg>
+
+                        <div class="flex flex-col">
+                            <span class="font-mono text-xl font-bold tracking-tight">YARMEX</span
+                >
+                <span
+                  data-i18n="brandSubtitle"
+                  class="font-label text-xs text-elegant-teal mt-0.5"
+                  >المنصة الجامعية الذكية</span
+                >
+              </div>
+            </a>
+            <!-- Desktop navigation -->
+            <nav
+              class="hidden md:flex items-center gap-7"
+              aria-label="Main navigation"
+            >
+              <a
+                href="#top"
+                data-i18n="navHome"
+                class="font-label text-sm text-soft-light-gray hover:text-white transition-colors"
+              >
+                الرئيسية
+              </a>
+
+              <a
+                href="#about"
+                data-i18n="navAbout"
+                class="font-label text-sm text-soft-light-gray hover:text-white transition-colors"
+              >
+                عن المنصة
+              </a>
+
+              <a
+                href="#features"
+                data-i18n="navFeatures"
+                class="font-label text-sm text-soft-light-gray hover:text-white transition-colors"
+              >
+                المزايا
+              </a>
+            </nav>
+          </div>
+
+          <!-- Header actions -->
+          <div class="flex items-center gap-2 md:gap-4">
+            <!-- Language switcher -->
+            <div
+              class="inline-flex items-center p-1 rounded-full bg-midnight-blue border border-outline-variant"
+              role="group"
+              aria-label="Language"
+            >
+              <button
+                type="button"
+                id="lang-ar"
+                data-language="ar"
+                class="px-3 py-1.5 rounded-full bg-navy-card text-white shadow-sm font-mono text-xs transition-all"
+                aria-pressed="true"
+              >
+                AR
+              </button>
+
+              <button
+                type="button"
+                id="lang-en"
+                data-language="en"
+                class="px-3 py-1.5 rounded-full text-soft-light-gray hover:text-white font-mono text-xs transition-all"
+                aria-pressed="false"
+              >
+                EN
+              </button>
+            </div>
+
+            <!-- Login -->
+            <a
+              href="pages/register.html"
+              data-i18n="login"
+              class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-white border border-outline-variant bg-transparent font-label text-sm hover:bg-navy-card hover:border-royal-blue transition-all"
+            >
+              تسجيل الدخول
+            </a>
+
+            <!-- Mobile menu button -->
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-navy-card text-white border border-outline-variant hover:border-royal-blue transition-all"
+            >
+              <span id="menu-icon" class="material-symbols-outlined text-2xl"
+                >menu</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden border-t border-outline-variant bg-midnight-blue px-6 py-5"
+        >
+          <nav class="flex flex-col gap-3" aria-label="Mobile navigation">
+            <a
+              href="#top"
+              data-i18n="navHome"
+              class="mobile-nav-link py-2 text-soft-light-gray font-label"
+            >
+              الرئيسية
+            </a>
+
+            <a
+              href="#about"
+              data-i18n="navAbout"
+              class="mobile-nav-link py-2 text-soft-light-gray font-label"
+            >
+              عن المنصة
+            </a>
+
+            <a
+              href="#features"
+              data-i18n="navFeatures"
+              class="mobile-nav-link py-2 text-soft-light-gray font-label"
+            >
+              المزايا
+            </a>
+
+            <a
+              href="pages/register.html"
+              data-i18n="login"
+              class="mt-2 text-center py-3 rounded-md border border-outline-variant bg-navy-card text-white font-label"
+            >
+              تسجيل الدخول
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top" class="flex-1">
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden pt-14 pb-20 md:pt-24 md:pb-28">
+          <!-- Animated background -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div
+              class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"
+            ></div>
+
+            <div
+              class="ambient-glow absolute top-24 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl"
+              style="animation-delay: 2.5s"
+            ></div>
+
+            <div
+              class="ambient-glow absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-champagne-gold/10 blur-3xl"
+              style="animation-delay: 4s"
+            ></div>
+
+            <svg
+              class="absolute inset-0 w-full h-full opacity-[0.07]"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="academic-grid"
+                  width="40"
+                  height="40"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="2" cy="2" r="1" fill="#C8D1E5" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#academic-grid)" />
+            </svg>
+          </div>
+
+          <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+            <div
+              class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center"
+            >
+              <!-- Hero text -->
+              <div class="lg:col-span-6 flex flex-col items-start gap-6 reveal">
+                <div
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-card border border-outline-variant shadow-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-champagne-gold"></span>
+
+                            <span data-i18n="university" class="font-label text-xs md:text-sm text-champagne-gold">
+                    كلية هندسة المعلوماتية — جامعة اليرموك
+                  </span>
+                        </div>
+
+                        <h1 class="hero-title font-display text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                            <span data-i18n="heroTitleStart">
+                    كل رحلتك الأكاديمية...
+                  </span>
+
+                            <span data-i18n="heroTitleEnd" class="text-champagne-gold">
+                    في مكان واحد
+                  </span>
+                        </h1>
+
+                        <p data-i18n="heroDescription" class="font-body text-lg leading-9 text-soft-light-gray max-w-xl">
+                            YARMEX منصتك الجامعية الذكية لتنظيم مقرراتك، والوصول إلى محاضراتك، ومتابعة تقدمك الدراسي، والتعلم بمساعدة الذكاء الاصطناعي.
+                        </p>
+
+                        <!-- CTA buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-3 w-full sm:w-auto">
+                            <a href="pages/register.html" data-i18n="createAccount" class="primary-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-white font-label font-bold shadow-xl shadow-royal-blue/25">
+                    أنشئ حسابك الآن
+
+                    <span class="material-symbols-outlined text-xl"
+                      >arrow_back</span
+                    >
+                  </a>
+
+                            <a href="#about" data-i18n="discover" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-md bg-transparent text-white border border-champagne-gold/60 font-label hover:border-champagne-gold hover:bg-navy-card/70 transition-all">
+                    تعرّف على المنصة
+                  </a>
+                        </div>
+                </div>
+
+                <!-- Hero visual -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative rounded-2xl bg-navy-card border border-outline-variant p-5 md:p-7 shadow-[0_24px_60px_-15px_rgba(4,10,30,0.65)]">
+                        <!-- Decorative frame -->
+                        <svg aria-hidden="true" class="pointer-events-none absolute -top-6 -left-6 w-28 h-28 text-champagne-gold/40 float-animation" viewBox="0 0 100 100" fill="none">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="46"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-dasharray="4 6"
+                    />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="28"
+                      stroke="#18A6A6"
+                      stroke-opacity=".45"
+                    />
+                  </svg>
+
+                        <!-- Preview top bar -->
+                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-outline-variant gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-lg bg-primary-container text-white flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl"
+                          >school</span
+                        >
+                      </span>
+
+                                <div>
+                                    <p data-i18n="currentCourses" class="font-label font-bold text-white">
+                                        مقررات الفصل الحالي
+                                    </p>
+
+                                    <p data-i18n="organizedStudy" class="font-label text-xs text-soft-light-gray">
+                                        بيئة الدراسة المنظمة
+                                    </p>
+                                </div>
+                            </div>
+
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs whitespace-nowrap">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-elegant-teal"
+                      ></span>
+
+                            <span data-i18n="activeSync">مزامنة نشطة</span>
+                            </span>
+                        </div>
+
+                        <!-- Preview grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <!-- Courses -->
+                            <div class="sm:col-span-7 flex flex-col gap-3">
+                                <div class="p-4 rounded-xl bg-midnight-blue border border-outline-variant flex flex-col gap-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="courseOne" class="font-label font-bold text-white text-sm">
+                            هندسة البرمجيات المتقدمة
+                          </span>
+
+                                        <span class="material-symbols-outlined text-champagne-gold">folder_open</span
+                          >
+                        </div>
+
+                        <div
+                          class="flex items-center gap-2 text-soft-light-gray"
+                        >
+                          <span
+                            class="material-symbols-outlined text-elegant-teal"
+                            >description</span
+                          >
+
+                          <span data-i18n="lectureOne" class="text-xs">
+                            المحاضرة ٤: أنماط التصميم المعمارية
+                          </span>
+                                    </div>
+
+                                    <div class="h-1.5 w-full rounded-full bg-navy-canvas overflow-hidden">
+                                        <div class="h-full w-4/5 rounded-full bg-royal-blue"></div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-midnight-blue border border-outline-variant flex flex-col gap-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="courseTwo" class="font-label font-bold text-white text-sm">
+                            هياكل البيانات والخوارزميات
+                          </span>
+
+                                        <span class="material-symbols-outlined text-elegant-teal">account_tree</span
+                          >
+                        </div>
+
+                        <div
+                          class="flex items-center gap-2 text-soft-light-gray"
+                        >
+                          <span
+                            class="material-symbols-outlined text-champagne-gold"
+                            >quiz</span
+                          >
+
+                          <span data-i18n="training" class="text-xs">
+                            تدريب ذكي: الأشجار المتوازنة
+                          </span>
+                                    </div>
+
+                                    <div class="h-1.5 w-full rounded-full bg-navy-canvas overflow-hidden">
+                                        <div class="h-full w-2/3 rounded-full bg-elegant-teal"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Progress -->
+                            <div class="sm:col-span-5 p-4 rounded-xl bg-midnight-blue border border-outline-variant flex flex-col justify-between gap-5">
+                                <div class="flex items-center justify-between">
+                                    <span data-i18n="studyProgress" class="font-label font-bold text-white text-sm">
+                          تقدمك الدراسي
+                        </span>
+
+                                    <span class="w-8 h-8 rounded-full bg-tertiary-container text-champagne-gold flex items-center justify-center">
+                          <span class="material-symbols-outlined"
+                            >trending_up</span
+                          >
+                        </span>
+                                </div>
+
+                                <div class="flex items-center justify-center py-2">
+                                    <div class="relative w-28 h-28 flex items-center justify-center">
+                                        <svg class="w-28 h-28 -rotate-90" viewBox="0 0 96 96">
+                            <circle
+                              cx="48"
+                              cy="48"
+                              r="38"
+                              stroke="#263B70"
+                              stroke-width="8"
+                              fill="none"
+                            />
+                            <circle
+                              class="progress-circle"
+                              cx="48"
+                              cy="48"
+                              r="38"
+                              stroke="#18A6A6"
+                              stroke-width="8"
+                              stroke-linecap="round"
+                              fill="none"
+                            />
+                          </svg>
+
+                                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                            <span class="font-mono text-xl text-white font-bold">78%</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <p
+                        data-i18n="completion"
+                        class="font-body text-sm text-soft-light-gray text-center"
+                      >
+                        إنجاز المواد المسجلة
+                      </p>
+                    </div>
+                    <!-- AI assistant -->
+                    <div
+                      class="sm:col-span-12 p-4 rounded-xl bg-navy-canvas border border-outline-variant text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div class="flex items-start gap-3">
+                        <span
+                          class="w-10 h-10 rounded-lg bg-elegant-teal text-navy-canvas flex items-center justify-center shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-2xl"
+                            >auto_awesome</span
+                          >
+                        </span>
+
+                                            <div>
+                                                <p data-i18n="aiAssistant" class="font-label font-bold text-white">
+                                                    المساعد الذكي للمقرر
+                                                </p>
+
+                                                <p data-i18n="aiExample" class="font-body text-sm text-soft-light-gray mt-1">
+                                                    «لخّص لي مفاهيم المحاضرة الرابعة مع أمثلة تطبيقية»
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <span class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-full bg-tertiary-container border border-champagne-gold/30">
+                        <span
+                          data-i18n="ready"
+                          class="font-label text-xs text-champagne-gold"
+                        >
+                          جاهز للشرح
+                        </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </section>
+
+                <!-- ABOUT SECTION -->
+                <section id="about" class="bg-midnight-blue/70 border-y border-outline-variant py-20 md:py-28">
+                    <div class="max-w-4xl mx-auto px-6 md:px-12 text-center flex flex-col items-center gap-7 reveal">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tertiary-container border border-champagne-gold/30 text-champagne-gold">
+              <span data-i18n="vision" class="font-label text-sm"
+                >رؤية المنصة</span
+              >
+            </span>
+
+                        <h2 class="font-headline text-3xl md:text-4xl font-bold text-white">
+                            <span data-i18n="whatIs">ما هي</span>
+
+                            <span class="text-champagne-gold">YARMEX</span>؟
+                        </h2>
+
+                        <p data-i18n="aboutDescription" class="font-body text-lg leading-9 text-soft-light-gray max-w-2xl">
+                            منصة أكاديمية ذكية تجمع أهم الأدوات التي يحتاجها الطالب خلال فصله الدراسي، وتوفر له تجربة تعليمية منظمة تساعده على التعلم والمتابعة والتطور.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- FEATURES -->
+                <section id="features" class="py-20 md:py-28">
+                    <div class="max-w-7xl mx-auto px-6 md:px-12">
+                        <div class="text-center mb-12 reveal">
+                            <span data-i18n="featuresLabel" class="text-champagne-gold font-label text-sm">
+                ماذا تقدم YARMEX؟
+              </span>
+
+                            <h2 data-i18n="featuresTitle" class="font-headline text-3xl md:text-4xl font-bold mt-4">
+                                كل ما تحتاجه في رحلتك الجامعية
+                            </h2>
+
+                            <p data-i18n="featuresDescription" class="text-soft-light-gray mt-4 max-w-2xl mx-auto leading-8">
+                                أدوات تعليمية متكاملة تساعدك على تنظيم دراستك وتحقيق تقدم أكاديمي أفضل.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Feature 1 -->
+                            <article class="feature-card reveal h-full bg-navy-card rounded-xl p-8 border border-outline-variant flex flex-col gap-5">
+                                <div class="feature-icon w-14 h-14 rounded-xl bg-primary-container text-white flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl">menu_book</span
+                  >
+                </div>
+
+                <h3
+                  data-i18n="featureOneTitle"
+                  class="font-title text-xl font-bold text-white"
+                >
+                  محاضراتك ومقرراتك في مكان واحد
+                </h3>
+
+                <p
+                  data-i18n="featureOneDescription"
+                  class="font-body text-base leading-8 text-soft-light-gray"
+                >
+                  استعرض موادك الفصلية وملفات المحاضرات والملخصات ضمن مساحة
+                  مرتبة تسهل عليك الوصول السريع في أي وقت.
+                </p>
+              </article>
+
+              <!-- Feature 2 -->
+              <article
+                class="feature-card reveal h-full bg-navy-card rounded-xl p-8 border border-outline-variant flex flex-col gap-5"
+              >
+                <div
+                  class="feature-icon w-14 h-14 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-3xl"
+                    >auto_awesome</span
+                  >
+                </div>
+
+                <h3
+                  data-i18n="featureTwoTitle"
+                  class="font-title text-xl font-bold text-white"
+                >
+                  مساعد ذكي مخصص لكل مقرر
+                </h3>
+
+                <p
+                  data-i18n="featureTwoDescription"
+                  class="font-body text-base leading-8 text-soft-light-gray"
+                >
+                  اطرح أسئلتك حول مفاهيم المساق واحصل على شروحات مبسطة وأمثلة
+                  مرتبطة بمحتوى محاضراتك.
+                </p>
+              </article>
+
+              <!-- Feature 3 -->
+              <article
+                class="feature-card reveal h-full bg-navy-card rounded-xl p-8 border border-outline-variant flex flex-col gap-5"
+              >
+                <div
+                  class="feature-icon w-14 h-14 rounded-xl bg-tertiary-container text-champagne-gold flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-3xl">quiz</span>
+                                </div>
+
+                                <h3 data-i18n="featureThreeTitle" class="font-title text-xl font-bold text-white">
+                                    اختبارات تدريبية ذكية
+                                </h3>
+
+                                <p data-i18n="featureThreeDescription" class="font-body text-base leading-8 text-soft-light-gray">
+                                    اختبر فهمك عبر أسئلة تدريبية ذكية تساعدك على تثبيت المعلومات والاستعداد للاختبارات الجامعية بثقة.
+                                </p>
+                            </article>
+
+                            <!-- Feature 4 -->
+                            <article class="feature-card reveal h-full bg-navy-card rounded-xl p-8 border border-outline-variant flex flex-col gap-5">
+                                <div class="feature-icon w-14 h-14 rounded-xl bg-midnight-blue border border-outline-variant text-champagne-gold flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl">insights</span
+                  >
+                </div>
+
+                <h3
+                  data-i18n="featureFourTitle"
+                  class="font-title text-xl font-bold text-white"
+                >
+                  متابعة تقدمك الأكاديمي
+                </h3>
+
+                <p
+                  data-i18n="featureFourDescription"
+                  class="font-body text-base leading-8 text-soft-light-gray"
+                >
+                  راقب مستوى إنجازك في كل مقرر بوضوح لتبقى على اطلاع دائم بمسارك
+                  الدراسي طوال الفصل.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="pb-20 md:pb-28">
+          <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div
+              class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-card via-midnight-blue to-navy-canvas border border-outline-variant text-white px-6 py-16 md:px-16 md:py-20 text-center flex flex-col items-center gap-7 shadow-[0_24px_60px_-15px_rgba(4,10,30,0.7)] reveal"
+            >
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-royal-blue/20 blur-3xl"
+              ></div>
+
+              <svg
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 text-royal-blue/30"
+                viewBox="0 0 200 200"
+                fill="none"
+              >
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="90"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="60"
+                  stroke="#18A6A6"
+                  stroke-opacity=".35"
+                  stroke-width="1.5"
+                />
+              </svg>
+
+              <h2
+                class="relative font-headline text-3xl md:text-4xl font-bold leading-relaxed max-w-2xl"
+              >
+                <span data-i18n="finalTitleStart">
+                  ابدأ فصلك الدراسي بطريقة
+                </span>
+
+                                    <span data-i18n="finalTitleEnd" class="text-champagne-gold">
+                  أكثر ذكاءً
+                </span>
+                                    </h2>
+
+                                    <p data-i18n="finalDescription" class="relative text-soft-light-gray text-lg max-w-xl leading-8">
+                                        أنشئ حسابك وابدأ بتنظيم مقرراتك ومتابعة رحلتك الأكاديمية مع YARMEX.
+                                    </p>
+
+                                    <a href="pages/register.html" data-i18n="createAccount" class="primary-btn relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-white font-label font-bold shadow-xl shadow-royal-blue/30">
+                أنشئ حسابك الآن
+
+                <span class="material-symbols-outlined text-xl"
+                  >arrow_back</span
+                >
+              </a>
+                                </div>
+                        </div>
+                </section>
+                </main>
+
+                <!-- FOOTER -->
+                <footer class="bg-navy-canvas border-t border-outline-variant py-10">
+                    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
+                            <div class="flex items-center gap-3">
+                                <svg width="34" height="34" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect
+                  width="38"
+                  height="38"
+                  rx="10"
+                  fill="#17264D"
+                  stroke="#263B70"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M11 11.5L19 20.5L27 11.5"
+                  stroke="#FFFFFF"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M19 20.5V27.5"
+                  stroke="#18A6A6"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D" />
+              </svg>
+
+                                <span class="font-mono text-xl font-bold text-white">YARMEX</span>
+                            </div>
+
+                            <span class="hidden sm:inline text-outline-variant">|</span>
+
+                            <p data-i18n="footerDescription" class="font-body text-sm text-soft-light-gray">
+                                مصممة لطلبة كلية هندسة المعلوماتية — جامعة اليرموك
+                            </p>
+                        </div>
+
+                        <nav class="flex flex-wrap items-center justify-center gap-6" aria-label="Footer navigation">
+                            <a href="#top" data-i18n="navHome" class="gold-link text-sm text-soft-light-gray">
+              الرئيسية </a
+            ><a
+              href="#about"
+              data-i18n="navAbout"
+              class="gold-link text-sm text-soft-light-gray"
+            >
+              عن المنصة
+            </a>
+
+                            <a href="#features" data-i18n="navFeatures" class="gold-link text-sm text-soft-light-gray">
+              المزايا
+            </a>
+
+                            <a href="pages/register.html" data-i18n="login" class="gold-link text-sm text-soft-light-gray">
+              تسجيل الدخول
+            </a>
+                        </nav>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-outline-variant/50 text-center">
+                        <p class="text-xs text-soft-light-gray/70 font-body">
+                            © <span id="current-year"></span> YARMEX. All rights reserved.
+                        </p>
+                    </div>
+                </footer>
+                </div>
+
+                <!-- Back to top button -->
+                <button id="back-to-top" type="button" data-i18n-aria="backToTop" aria-label="العودة إلى الأعلى" class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-royal-blue text-white shadow-xl hover:bg-champagne-gold hover:text-navy-canvas transition-all flex items-center justify-center">
+      <span class="material-symbols-outlined text-2xl">keyboard_arrow_up</span>
+    </button>
+
+                <!-- JAVASCRIPT -->
+                <script>
+                    /* =====================================
+                                                                                                                                                                                                                                                                                                               1. MOBILE MENU
+                                                                                                                                                                                                                                                                                                            ===================================== */
+
+                    const menuBtn = document.getElementById("mobile-menu-btn");
+                    const mobileMenu = document.getElementById("mobile-menu");
+                    const menuIcon = document.getElementById("menu-icon");
+
+                    function closeMobileMenu() {
+                        mobileMenu.classList.add("hidden");
+                        menuBtn.setAttribute("aria-expanded", "false");
+                        menuBtn.setAttribute("aria-label", "Open menu");
+                        menuIcon.textContent = "menu";
+                    }
+
+                    menuBtn.addEventListener("click", function() {
+                        const isClosed = mobileMenu.classList.contains("hidden");
+
+                        mobileMenu.classList.toggle("hidden");
+
+                        menuBtn.setAttribute("aria-expanded", String(isClosed));
+
+                        menuIcon.textContent = isClosed ? "close" : "menu";
+                    });
+
+                    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+                        link.addEventListener("click", closeMobileMenu);
+                    });
+
+                    document.addEventListener("click", function(event) {
+                        if (!mobileMenu.contains(event.target) &&
+                            !menuBtn.contains(event.target)
+                        ) {
+                            closeMobileMenu();
+                        }
+                    });
+
+                    /* =====================================
+                                                     2. LANGUAGE SYSTEM
+                                                  ===================================== */
+
+                    /* LANGUAGE SYSTEM
+                                     Managed centrally by js/language.js
+                                  */
+
+                    /* =====================================
+                                                     3. SCROLL REVEAL ANIMATION
+                                                  ===================================== */
+
+                    const revealElements = document.querySelectorAll(".reveal");
+
+                    if ("IntersectionObserver" in window) {
+                        const revealObserver = new IntersectionObserver(
+                            (entries, observer) => {
+                                entries.forEach((entry) => {
+                                    if (entry.isIntersecting) {
+                                        entry.target.classList.add("visible");
+
+                                        observer.unobserve(entry.target);
+                                    }
+                                });
+                            }, {
+                                threshold: 0.12,
+                            },
+                        );
+
+                        revealElements.forEach((element) => {
+                            revealObserver.observe(element);
+                        });
+                    } else {
+                        revealElements.forEach((element) => {
+                            element.classList.add("visible");
+                        });
+                    }
+
+                    /* =====================================
+                                                     4. HEADER SCROLL EFFECT
+                                                  ===================================== */
+
+                    const header = document.getElementById("main-header");
+
+                    window.addEventListener("scroll", function() {
+                        header.classList.toggle("scrolled", window.scrollY > 30);
+                    });
+
+                    /* =====================================
+                                                     5. BACK TO TOP BUTTON
+                                                  ===================================== */
+
+                    const backToTop = document.getElementById("back-to-top");
+
+                    window.addEventListener("scroll", function() {
+                        backToTop.classList.toggle("show", window.scrollY > 450);
+                    });
+
+                    backToTop.addEventListener("click", function() {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth",
+                        });
+                    });
+
+                    /* =====================================
+                                                     6. ACTIVE NAVIGATION
+                                                  ===================================== */
+
+                    const sectionLinks = document.querySelectorAll(
+                        'header nav a[href^="#"], footer nav a[href^="#"]',
+                    );
+
+                    function setActiveNavigation(sectionId) {
+                        sectionLinks.forEach((link) => {
+                            const isActive = link.getAttribute("href") === `#${sectionId}`;
+                            link.classList.toggle("nav-active", isActive);
+                            if (isActive) {
+                                link.setAttribute("aria-current", "location");
+                            } else {
+                                link.removeAttribute("aria-current");
+                            }
+                        });
+                    }
+
+                    function updateActiveNavigation() {
+                        const aboutSection = document.getElementById("about");
+                        const featuresSection = document.getElementById("features");
+                        const activationPoint = 150;
+
+                        if (
+                            featuresSection &&
+                            featuresSection.getBoundingClientRect().top <= activationPoint
+                        ) {
+                            setActiveNavigation("features");
+                        } else if (
+                            aboutSection &&
+                            aboutSection.getBoundingClientRect().top <= activationPoint
+                        ) {
+                            setActiveNavigation("about");
+                        } else {
+                            setActiveNavigation("top");
+                        }
+                    }
+
+                    window.addEventListener("scroll", updateActiveNavigation, {
+                        passive: true,
+                    });
+                    window.addEventListener("resize", updateActiveNavigation);
+                    sectionLinks.forEach((link) => {
+                        link.addEventListener("click", () => {
+                            setActiveNavigation(link.getAttribute("href").slice(1));
+                        });
+                    });
+
+                    // Set the correct active link as soon as the page loads.
+                    updateActiveNavigation();
+                    updateActiveNavigation();
+
+                    /* =====================================
+                                                     7. FOOTER YEAR
+                                                  ===================================== */
+
+                    document.getElementById("current-year").textContent =
+                        new Date().getFullYear();
+
+                    /* =====================================
+                                                     8. CLOSE MENU WITH ESCAPE
+                                                  ===================================== */
+
+                    document.addEventListener("keydown", function(event) {
+                        if (event.key === "Escape") {
+                            closeMobileMenu();
+                        }
+                    });
+                </script>
+</body>
+
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — الاختبار قيد التقديم</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Focused Task-Flow Header -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/95 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-12 min-h-[5rem] py-2 flex flex-wrap items-center justify-between gap-x-gutter-md gap-y-2">
+                <div class="flex items-center gap-4">
+                    <a href="dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1 shrink-0">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-elegant-teal mt-0.5">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <div class="hidden sm:flex items-center gap-2 pr-4 border-r border-outline-variant">
+                        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white">الاختبار قيد التقديم</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;display:flex;gap:2px;padding:3px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;flex-shrink:0"><button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button><button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button></div>
+                    <a href="my-tests.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                        <span data-design-text-token="label-sm">العودة إلى إعداد الاختبار</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-8 md:py-10 flex flex-col gap-6">
+
+            <!-- Mobile Page Title -->
+            <div class="sm:hidden">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">الاختبار قيد التقديم</h1>
+            </div>
+
+            <!-- TOP INFORMATION BAR -->
+            <section aria-label="معلومات الاختبار" class="rounded-xl bg-navy-card border border-outline-variant p-5 md:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+                    <!-- Selected Course Name & Code -->
+                    <div class="flex items-center gap-3 sm:col-span-2 lg:col-span-1">
+                        <div class="w-10 h-10 rounded-lg bg-primary-container text-champagne-gold flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span id="info-course-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-champagne-gold">SE-201</span>
+                            <span id="info-course-name" data-design-text-token="title-md" class="font-title text-title-md text-pure-white truncate">هندسة البرمجيات وتصميم الأنظمة</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Number of Questions -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">إجمالي الأسئلة</span>
+                        <span id="info-total-questions" data-design-text-token="title-lg" class="font-mono text-title-lg text-pure-white tabular-nums">10</span>
+                    </div>
+
+                    <!-- Current Question Number -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">السؤال الحالي</span>
+                        <span id="info-current-question" data-design-text-token="title-lg" class="font-mono text-title-lg text-elegant-teal tabular-nums">3</span>
+                    </div>
+
+                    <!-- Visible Countdown Timer -->
+                    <div class="rounded-lg bg-midnight-blue border border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-soft-light-gray">
+              <span class="material-symbols-outlined text-body-lg text-champagne-gold" aria-hidden="true">timer</span>
+                        <span data-design-text-token="label-sm">الوقت المتبقي</span>
+                        </span>
+                        <span id="countdown-timer" data-design-text-token="title-lg" class="font-mono text-title-lg text-champagne-gold tabular-nums">14:35</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN TEST WORKSPACE: QUESTION CARD (8 COLS) + NAVIGATION PANEL (4 COLS) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- QUESTION AREA -->
+                <section aria-labelledby="q-number-badge" class="lg:col-span-8 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-8 flex flex-col gap-6 shadow-elevated-dark">
+
+                    <!-- Active Single Question View -->
+                    <div id="question-card-content" class="flex flex-col gap-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant">
+                            <span id="q-number-badge" data-design-text-token="label-lg" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-primary-container text-champagne-gold font-label text-label-lg">
+                السؤال 3 من 10
+              </span>
+                            <span id="q-answer-status" data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-midnight-blue border border-outline-variant font-label text-label-sm text-soft-light-gray">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">radio_button_unchecked</span>
+                            <span>لم يتم اختيار إجابة</span>
+                            </span>
+                        </div>
+
+                        <!-- Question Text -->
+                        <p id="q-text" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white leading-relaxed max-w-prose text-pretty"></p>
+
+                        <!-- Four Multiple-Choice Options -->
+                        <div id="q-options-list" role="radiogroup" aria-label="خيارات الإجابة" class="flex flex-col gap-3"></div>
+
+                        <!-- Bottom Navigation & Actions -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-outline-variant">
+                            <div class="flex items-center gap-2.5">
+                                <button id="prev-question-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue disabled:opacity-45 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                  <span data-design-text-token="label-lg">السؤال السابق</span>
+                </button>
+
+                                <button id="next-question-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue disabled:opacity-45 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">السؤال التالي</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button id="save-next-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-secondary-container border border-elegant-teal/50 text-on-secondary-container hover:border-elegant-teal font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bookmark_added</span>
+                  <span data-design-text-token="label-lg">حفظ الإجابة والانتقال</span>
+                </button>
+
+                                <button id="open-submit-modal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">task_alt</span>
+                  <span data-design-text-token="label-lg">تسليم الاختبار</span>
+                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- QUESTION NAVIGATION PANEL -->
+                <aside aria-label="لوحة التنقل بين الأسئلة" class="lg:col-span-4 rounded-xl bg-navy-card border border-outline-variant p-6 flex flex-col gap-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">أرقام الأسئلة</h2>
+                        <span id="nav-answered-summary" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-light-gray tabular-nums">0 / 0</span>
+                    </div>
+
+                    <div id="question-numbers-grid" class="grid grid-cols-5 gap-2.5"></div>
+
+                    <div class="flex flex-col gap-2 pt-4 border-t border-outline-variant font-label text-label-sm text-soft-light-gray">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-sm bg-royal-blue shrink-0"></span>
+                            <span data-design-text-token="label-sm">السؤال الحالي</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-sm bg-secondary-container border border-elegant-teal shrink-0"></span>
+                            <span data-design-text-token="label-sm">تمت الإجابة عليه</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-sm bg-midnight-blue border border-outline-variant shrink-0"></span>
+                            <span data-design-text-token="label-sm">لم تتم الإجابة بعد</span>
+                        </div>
+                    </div>
+
+                    <button id="sidebar-submit-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-midnight-blue border border-champagne-gold/50 text-champagne-gold hover:bg-tertiary-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg">تسليم الاختبار</span>
+          </button>
+                </aside>
+
+            </div>
+        </main>
+
+        <!-- SUBMISSION CONFIRMATION DIALOG -->
+        <div id="submit-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-navy-canvas/85 flex items-center justify-center p-gutter-lg">
+            <div class="max-w-md w-full rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-5 shadow-elevated-dark">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-tertiary-container text-champagne-gold flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">help</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <h2 id="modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">تأكيد تسليم الاختبار</h2>
+                        <p id="modal-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">
+                            هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟ لن تتمكن من تعديل إجاباتك بعد التسليم.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                    <button id="cancel-submit-btn" type="button" class="px-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            متابعة الاختبار
+          </button>
+                    <button id="confirm-submit-btn" type="button" class="px-5 py-2.5 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+            تأكيد التسليم
+          </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="relative z-10 border-t border-outline-variant bg-navy-canvas/90 mt-auto">
+            <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+          © 2026 YARMEX — كلية الهندسة المعلوماتية والاتصالات، جامعة اليرموك.
+        </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">
+          بيئة جامعية ذكية
+        </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function() {
+                function readJSON(key, fallback) {
+                    try {
+                        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+                        return raw ? JSON.parse(raw) : fallback;
+                    } catch (err) {
+                        return fallback;
+                    }
+                }
+
+                function writeJSON(key, value) {
+                    try {
+                        if (window.localStorage) {
+                            window.localStorage.setItem(key, JSON.stringify(value));
+                        }
+                    } catch (err) {
+                        // Ignore opaque-origin storage errors
+                    }
+                }
+
+                // Demonstration test session used when opened standalone; actual sessions load dynamically from window.YARMEX_ACTIVE_TEST or localStorage
+                const demoActiveTest = {
+                    courseCode: 'SE-201',
+                    courseName: 'هندسة البرمجيات وتصميم الأنظمة',
+                    durationSeconds: 875,
+                    initialIndex: 2,
+                    answers: {
+                        0: 1,
+                        1: 0
+                    },
+                    questions: [{
+                        text: 'ما المرحلة الأولى في دورة حياة تطوير البرمجيات (SDLC)؟',
+                        options: [
+                            'كتابة الشيفرة البرمجية مباشرة',
+                            'جمع وتحليل متطلبات النظام وتحديد أهدافه',
+                            'نشر النظام على الخادم الإنتاجي',
+                            'إجراء اختبارات القبول النهائية'
+                        ]
+                    }, {
+                        text: 'أي نموذج تطوير برمجيات يعتمد على دورات تكرارية قصيرة وتسليمات متزايدة؟',
+                        options: [
+                            'المنهجية الرشيقة (Agile)',
+                            'نموذج الشلال الخطي الصارم',
+                            'النموذج الهرمي المغلق',
+                            'التطوير غير المخطط'
+                        ]
+                    }, {
+                        text: 'أي من التالي يصف الهدف الأساسي من هندسة البرمجيات؟',
+                        options: [
+                            'تطوير برمجيات عالية الجودة ضمن الوقت والميزانية المحددين وبمنهجية منظمة',
+                            'كتابة أكبر عدد ممكن من الأسطر البرمجية دون توثيق',
+                            'الاستغناء عن مرحلة اختبار البرمجيات لتسريع الإطلاق',
+                            'الاعتماد على التصميم العشوائي لمتطلبات المستخدم'
+                        ]
+                    }, {
+                        text: 'ما الغرض الرئيسي من مخطط حالات الاستخدام (Use Case Diagram)؟',
+                        options: [
+                            'توضيح التفاعلات بين المستخدمين والنظام لتحقيق أهداف محددة',
+                            'تحديد أنواع البيانات في قاعدة البيانات فقط',
+                            'حساب استهلاك الذاكرة أثناء التشغيل',
+                            'ترتيب أولويات الصيانة بعد الإطلاق'
+                        ]
+                    }, {
+                        text: 'أي مما يلي يُعد من المتطلبات غير الوظيفية للنظام؟',
+                        options: [
+                            'تسجيل دخول الطالب بالرقم الجامعي',
+                            'زمن استجابة الصفحة لا يتجاوز ثانيتين تحت الضغط',
+                            'إضافة مقرر دراسي إلى القائمة',
+                            'تحميل ملف المحاضرة بصيغة PDF'
+                        ]
+                    }, {
+                        text: 'ما المقصود بمبدأ التماسك العالي (High Cohesion) في تصميم الوحدات البرمجية؟',
+                        options: [
+                            'تركيز الوحدة البرمجية على أداء مسؤولية واحدة مترابطة بوضوح',
+                            'اعتماد كل وحدة على التفاصيل الداخلية لبقية الوحدات',
+                            'دمج جميع وظائف النظام في ملف برمجي واحد',
+                            'تكرار نفس الشيفرة في أكثر من وحدة'
+                        ]
+                    }, {
+                        text: 'أي نوع من الاختبارات يتحقق من عمل الوحدات البرمجية مجتمعة بشكل متكامل؟',
+                        options: [
+                            'اختبار التكامل (Integration Testing)',
+                            'اختبار الوحدة الفردية فقط',
+                            'اختبار واجهة المستخدم المرئية فقط',
+                            'اختبار قابلية القراءة'
+                        ]
+                    }, {
+                        text: 'ما فائدة استخدام أنماط التصميم (Design Patterns) في هندسة البرمجيات؟',
+                        options: [
+                            'توفير حلول مجربة وقابلة لإعادة الاستخدام لمشكلات تصميم متكررة',
+                            'منع استخدام البرمجة الكائنية التوجه',
+                            'زيادة تعقيد الشيفرة دون مبرر',
+                            'إلغاء الحاجة إلى تحليل المتطلبات'
+                        ]
+                    }, {
+                        text: 'أي من الممارسات التالية تساعد على تقليل الاقتران (Low Coupling) بين المكونات؟',
+                        options: [
+                            'التواصل عبر واجهات مجردة ومحددة بوضوح',
+                            'الوصول المباشر للمتغيرات العامة بين الوحدات',
+                            'تضمين منطق قاعدة البيانات داخل واجهة العرض',
+                            'تجاهل فصل المسؤوليات'
+                        ]
+                    }, {
+                        text: 'ما الهدف من مراجعة الشيفرة البرمجية (Code Review) ضمن فريق التطوير؟',
+                        options: [
+                            'اكتشاف الأخطاء مبكراً وتحسين جودة الشيفرة وتبادل المعرفة',
+                            'تأخير تسليم المهام دون سبب تقني',
+                            'استبدال الاختبارات الآلية بالكامل',
+                            'تقليل توثيق المشروع'
+                        ]
+                    }]
+                };
+
+                const storedTest = (window.YARMEX_ACTIVE_TEST && typeof window.YARMEX_ACTIVE_TEST === 'object') ?
+                    window.YARMEX_ACTIVE_TEST :
+                    readJSON('yarmex_active_test', null);
+
+                const activeTest = (storedTest && Array.isArray(storedTest.questions) && storedTest.questions.length > 0) ?
+                    storedTest :
+                    demoActiveTest;
+
+                const questions = activeTest.questions;
+                let currentIndex = Number.isInteger(activeTest.initialIndex) ? activeTest.initialIndex : 0;
+                const answers = activeTest.answers ? Object.assign({}, activeTest.answers) : {};
+                let remainingSeconds = Number(activeTest.durationSeconds) > 0 ?
+                    Number(activeTest.durationSeconds) :
+                    questions.length * 90;
+
+                const courseCodeEl = document.getElementById('info-course-code');
+                const courseNameEl = document.getElementById('info-course-name');
+                const totalQEl = document.getElementById('info-total-questions');
+                const currentQEl = document.getElementById('info-current-question');
+                const timerEl = document.getElementById('countdown-timer');
+                const cardEl = document.getElementById('question-card-content');
+                const navGridEl = document.getElementById('question-numbers-grid');
+                const navSummaryEl = document.getElementById('nav-answered-summary');
+
+                if (courseCodeEl && activeTest.courseCode) courseCodeEl.textContent = activeTest.courseCode;
+                if (courseNameEl && activeTest.courseName) courseNameEl.textContent = activeTest.courseName;
+
+                function formatTime(sec) {
+                    const m = String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0');
+                    const s = String(Math.max(0, sec) % 60).padStart(2, '0');
+                    return m + ':' + s;
+                }
+
+                if (timerEl) timerEl.textContent = formatTime(remainingSeconds);
+                if (questions.length > 0 && remainingSeconds > 0) {
+                    setInterval(() => {
+                        if (remainingSeconds > 0) {
+                            remainingSeconds -= 1;
+                            if (timerEl) timerEl.textContent = formatTime(remainingSeconds);
+                        }
+                    }, 1000);
+                }
+
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+
+                function renderQuestion() {
+                    const total = questions.length;
+                    const answeredCount = Object.keys(answers).length;
+
+                    if (totalQEl) totalQEl.textContent = String(total);
+                    if (navSummaryEl) navSummaryEl.textContent = answeredCount + ' / ' + total;
+                    if (cardEl) {
+                        cardEl.classList.remove('hidden');
+                        cardEl.classList.add('flex');
+                    }
+
+                    if (currentQEl) currentQEl.textContent = String(currentIndex + 1);
+                    document.getElementById('q-number-badge').textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + total;
+
+                    const q = questions[currentIndex];
+                    document.getElementById('q-text').textContent = q.text || '';
+
+                    const isAnswered = answers[currentIndex] !== undefined;
+                    const statusEl = document.getElementById('q-answer-status');
+                    if (statusEl) {
+                        statusEl.innerHTML = isAnswered ?
+                            '<span class="material-symbols-outlined text-label-sm text-elegant-teal" aria-hidden="true">check_circle</span><span class="text-elegant-teal">تم اختيار إجابة</span>' :
+                            '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">radio_button_unchecked</span><span>لم يتم اختيار إجابة</span>';
+                    }
+
+                    const optionsList = document.getElementById('q-options-list');
+                    optionsList.innerHTML = '';
+                    (q.options || []).slice(0, 4).forEach((optText, optIdx) => {
+                        const selected = answers[currentIndex] === optIdx;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.setAttribute('role', 'radio');
+                        btn.setAttribute('aria-checked', String(selected));
+                        btn.className = `w-full text-right px-4 py-4 rounded-lg border flex items-center justify-between gap-3 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold ${
+            selected
+              ? 'bg-primary-container border-royal-blue text-pure-white'
+              : 'bg-midnight-blue border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue/70'
+          }`;
+                        btn.innerHTML = `
+            <span class="flex items-center gap-3.5 min-w-0">
+              <span class="w-8 h-8 rounded-md flex items-center justify-center font-label text-label-lg shrink-0 ${
+                selected ? 'bg-royal-blue text-pure-white' : 'bg-navy-card border border-outline-variant text-champagne-gold'
+              }">${optionLetters[optIdx] || optIdx + 1}</span>
+              <span class="font-body text-body-md text-pretty">${optText}</span>
+            </span>
+            <span class="material-symbols-outlined text-title-md shrink-0 ${selected ? 'text-champagne-gold' : 'text-outline'}" aria-hidden="true">${selected ? 'check_circle' : 'radio_button_unchecked'}</span>
+          `;
+                        btn.addEventListener('click', () => {
+                            answers[currentIndex] = optIdx;
+                            renderQuestion();
+                        });
+                        optionsList.appendChild(btn);
+                    });
+
+                    // Previous / Next disabled states
+                    const prevBtn = document.getElementById('prev-question-btn');
+                    const nextBtn = document.getElementById('next-question-btn');
+                    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+                    if (nextBtn) nextBtn.disabled = currentIndex === total - 1;
+
+                    // Question navigation panel
+                    navGridEl.innerHTML = '';
+                    questions.forEach((_, idx) => {
+                        const isCurrent = idx === currentIndex;
+                        const isDone = answers[idx] !== undefined;
+                        const chip = document.createElement('button');
+                        chip.type = 'button';
+                        chip.textContent = String(idx + 1);
+                        chip.className = `h-10 rounded-md font-mono text-mono-sm border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold ${
+            isCurrent
+              ? 'bg-royal-blue border-royal-blue text-pure-white'
+              : isDone
+                ? 'bg-secondary-container border-elegant-teal text-on-secondary-container'
+                : 'bg-midnight-blue border-outline-variant text-soft-light-gray hover:text-pure-white'
+          }`;
+                        chip.addEventListener('click', () => {
+                            currentIndex = idx;
+                            renderQuestion();
+                        });
+                        navGridEl.appendChild(chip);
+                    });
+                }
+
+                document.getElementById('prev-question-btn') ?.addEventListener('click', () => {
+                    if (currentIndex > 0) {
+                        currentIndex -= 1;
+                        renderQuestion();
+                    }
+                });
+
+                document.getElementById('next-question-btn') ?.addEventListener('click', () => {
+                    if (currentIndex < questions.length - 1) {
+                        currentIndex += 1;
+                        renderQuestion();
+                    }
+                });
+
+                document.getElementById('save-next-btn') ?.addEventListener('click', () => {
+                    if (activeTest) {
+                        activeTest.answers = answers;
+                        writeJSON('yarmex_active_test', activeTest);
+                    }
+                    if (currentIndex < questions.length - 1) {
+                        currentIndex += 1;
+                        renderQuestion();
+                    }
+                });
+
+                // Confirmation modal
+                const modal = document.getElementById('submit-confirm-modal');
+                const modalSummary = document.getElementById('modal-summary-text');
+
+                function openModal() {
+                    if (!modal) return;
+                    const total = questions.length;
+                    const answered = Object.keys(answers).length;
+                    const unanswered = Math.max(0, total - answered);
+                    if (modalSummary) {
+                        modalSummary.textContent = total > 0 ?
+                            `أجبت عن ${answered} من أصل ${total} سؤالاً${unanswered > 0 ? ` (يتبقى ${unanswered} بدون إجابة)` : ''}. هل تريد تسليم الاختبار الآن؟`
+            : 'هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟';
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        if (modal) modal.classList.add('hidden');
+      }
+
+      document.getElementById('open-submit-modal-btn')?.addEventListener('click', openModal);
+      document.getElementById('sidebar-submit-btn')?.addEventListener('click', openModal);
+      document.getElementById('cancel-submit-btn')?.addEventListener('click', closeModal);
+      document.getElementById('confirm-submit-btn')?.addEventListener('click', () => {
+        if (activeTest) {
+          activeTest.answers = answers;
+          activeTest.submitted = true;
+          writeJSON('yarmex_active_test', activeTest);
+        }
+        window.location.href = 'my-tests.html';
+      });
+
+      renderQuestion();
+    })();
+    </script>
+
+
+</body>
+
+</html>

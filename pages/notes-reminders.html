@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — الملاحظات والتذكيرات</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        @media (max-width: 639px) { .yarmex-profile-chevron { display: none !important; } }
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+    <script src="../js/student-profile.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-notes" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-notes)"></rect>
+      </svg>
+        </div>
+
+        <!-- HEADER (Shared YARMEX App Shell) -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/90 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-2 sm:gap-gutter-md">
+
+                <!-- Logo + Nav -->
+                <div class="flex items-center gap-gutter-xl">
+                    <a href="dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1 shrink-0">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-elegant-teal mt-0.5 hidden sm:block">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+                        <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الرئيسية</a>
+                        <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">مقرراتي</a>
+                        <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">اختباراتي</a>
+                        <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">تقدمي الدراسي</a>
+                        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">الملاحظات والتذكيرات</a>
+                    </nav>
+                </div>
+
+                <!-- Actions: Notifications + Profile Menu + Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;display:flex;gap:2px;padding:3px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;flex-shrink:0"><button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button><button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button></div>
+                    <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 left-2.5 w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+          </button>
+
+                    <button type="button" aria-label="قائمة الطالب" class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-md bg-navy-card border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">ط</span>
+            <span id="header-student-name" data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-pure-white">الطالب</span>
+            <span class="material-symbols-outlined text-title-md text-soft-light-gray yarmex-profile-chevron" aria-hidden="true">expand_more</span>
+          </button>
+
+                    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" aria-expanded="false" class="hidden items-center justify-center w-10 h-10 rounded-md bg-navy-card text-pure-white border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="lg:hidden border-t border-outline-variant bg-midnight-blue px-gutter-lg">
+                <nav class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap" aria-label="قائمة الجوال">
+                    <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الرئيسية</a>
+                    <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">مقرراتي</a>
+                    <a href="my-tests.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">اختباراتي</a>
+                    <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">تقدمي الدراسي</a>
+                    <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold py-3 shrink-0">الملاحظات والتذكيرات</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-8 md:py-10 flex flex-col gap-8">
+
+            <!-- PAGE HEADER -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="flex flex-col gap-2 max-w-2xl">
+                    <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                        الملاحظات والتذكيرات
+                    </h1>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-light-gray text-pretty">
+                        دوّن ملاحظاتك الدراسية المرتبطة بمقرراتك ونظّم مواعيدك الأكاديمية في مكان واحد.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="top-add-note-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">note_add</span>
+            <span data-design-text-token="label-lg">إضافة ملاحظة جديدة</span>
+          </button>
+
+                    <button id="top-add-reminder-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-navy-card border border-champagne-gold/50 text-champagne-gold hover:bg-tertiary-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">alarm_add</span>
+            <span data-design-text-token="label-lg">إضافة تذكير</span>
+          </button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: UPCOMING REMINDERS HIGHLIGHT -->
+            <section aria-labelledby="upcoming-heading" class="rounded-xl bg-gradient-to-l from-midnight-blue to-navy-card border border-elegant-teal/40 p-6 flex flex-col gap-4 shadow-elevated-dark">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-secondary-container text-elegant-teal flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <h2 id="upcoming-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">أقرب التذكيرات القادمة</h2>
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">أولوياتك الزمنية القريبة مرتبة حسب الموعد.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="upcoming-highlight-list" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+
+                <div id="upcoming-highlight-empty" class="rounded-lg bg-navy-canvas/60 border border-outline-variant p-4 flex items-center justify-between gap-3">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">لا توجد تذكيرات قادمة مجدولة حالياً.</span>
+                </div>
+            </section>
+
+            <!-- MAIN TWO-COLUMN WORKSPACE: NOTES (7 COLS) & REMINDERS (5 COLS) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- SECTION 1: NOTES SECTION -->
+                <section aria-labelledby="notes-heading" class="lg:col-span-7 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="notes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">الملاحظات</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">ملخصاتك وأفكارك الدراسية مصنّفة حسب المقرر.</p>
+                        </div>
+
+                        <button id="open-note-editor-btn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-md bg-royal-blue text-pure-white font-label text-label-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>إضافة ملاحظة جديدة</span>
+            </button>
+                    </div>
+
+                    <!-- Clean Note Editor (Collapsible) -->
+                    <form id="note-editor-form" class="hidden rounded-lg bg-midnight-blue border border-royal-blue/50 p-5 flex-col gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 id="note-editor-title" data-design-text-token="title-md" class="font-title text-title-md text-pure-white">ملاحظة جديدة</h3>
+                            <button id="close-note-editor-btn" type="button" aria-label="إغلاق محرر الملاحظة" class="text-soft-light-gray hover:text-pure-white">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="note-title-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">عنوان الملاحظة</label>
+                                <input id="note-title-input" type="text" required placeholder="مثال: ملخص الفصل الثالث..." class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white placeholder:text-outline font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="note-course-select" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">المقرر المرتبط</label>
+                                <select id="note-course-select" class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>ملاحظة عامة</option>
+                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="note-content-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">محتوى الملاحظة</label>
+                            <textarea id="note-content-input" rows="4" required placeholder="اكتب ملاحظتك هنا..." class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white placeholder:text-outline font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2.5">
+                            <button id="cancel-note-btn" type="button" class="px-4 py-2 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-sm">إلغاء</button>
+                            <button type="submit" class="px-5 py-2 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-sm">حفظ الملاحظة</button>
+                        </div>
+                    </form>
+
+                    <!-- Search & Filter by Course -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-7 relative">
+                            <label for="notes-search" class="sr-only">ابحث في الملاحظات</label>
+                            <span class="material-symbols-outlined text-body-lg text-outline absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                            <input id="notes-search" type="search" placeholder="ابحث في الملاحظات..." class="w-full pr-10 pl-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white placeholder:text-outline font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                        </div>
+
+                        <div class="sm:col-span-5 relative">
+                            <label for="notes-course-filter" class="sr-only">تصفية حسب المقرر</label>
+                            <span class="material-symbols-outlined text-body-lg text-outline absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">filter_list</span>
+                            <select id="notes-course-filter" class="w-full pr-10 pl-8 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">جميع المقررات</option>
+              </select>
+                        </div>
+                    </div>
+
+                    <!-- Saved Notes Cards -->
+                    <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                    <!-- Notes Empty State -->
+                    <div id="notes-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-8 flex flex-col items-center text-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-primary-container text-champagne-gold flex items-center justify-center">
+                            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span>
+                        </div>
+                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">لا توجد ملاحظات محفوظة بعد</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray max-w-md text-pretty">
+                            أضف ملاحظتك الأولى وربطها بأحد مقرراتك للرجوع إليها في أي وقت.
+                        </p>
+                        <button id="empty-add-note-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-royal-blue text-pure-white font-label text-label-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">note_add</span>
+              <span>إضافة ملاحظة جديدة</span>
+            </button>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: REMINDERS SECTION -->
+                <section aria-labelledby="reminders-heading" class="lg:col-span-5 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="reminders-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">التذكيرات</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">مواعيد التسليم والمراجعة مرتبة زمنياً.</p>
+                        </div>
+
+                        <button id="open-reminder-form-btn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-md bg-midnight-blue border border-champagne-gold/50 text-champagne-gold hover:bg-tertiary-container font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>إضافة تذكير</span>
+            </button>
+                    </div>
+
+                    <!-- Reminder Creation Form (Collapsible) -->
+                    <form id="reminder-form" class="hidden rounded-lg bg-midnight-blue border border-champagne-gold/40 p-5 flex-col gap-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 id="reminder-form-title" data-design-text-token="title-md" class="font-title text-title-md text-pure-white">تذكير جديد</h3>
+                            <button id="close-reminder-form-btn" type="button" aria-label="إغلاق نموذج التذكير" class="text-soft-light-gray hover:text-pure-white">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="rem-title-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">عنوان التذكير</label>
+                            <input id="rem-title-input" type="text" required placeholder="مثال: تسليم مشروع هندسة البرمجيات" class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white placeholder:text-outline font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="rem-desc-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الوصف (اختياري)</label>
+                            <input id="rem-desc-input" type="text" placeholder="تفاصيل إضافية..." class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white placeholder:text-outline font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="rem-course-select" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">المقرر المرتبط (اختياري)</label>
+                            <select id="rem-course-select" class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white font-body text-body-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                <option value>بدون مقرر محدد</option>
+              </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="rem-date-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">التاريخ</label>
+                                <input id="rem-date-input" type="date" required class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white font-mono text-mono-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label for="rem-time-input" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الوقت</label>
+                                <input id="rem-time-input" type="time" required class="w-full px-3.5 py-2.5 rounded-md bg-navy-card border border-outline-variant text-pure-white font-mono text-mono-sm focus:outline-none focus:border-royal-blue focus-visible:ring-2 focus-visible:ring-primary">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2.5 pt-1">
+                            <button id="cancel-reminder-btn" type="button" class="px-4 py-2 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-sm">إلغاء</button>
+                            <button type="submit" class="px-5 py-2 rounded-md bg-royal-blue text-pure-white hover:opacity-95 font-label text-label-sm">حفظ التذكير</button>
+                        </div>
+                    </form>
+
+                    <!-- Chronological Reminders List -->
+                    <div id="reminders-list" class="flex flex-col gap-3"></div>
+
+                    <!-- Reminders Empty State -->
+                    <div id="reminders-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-8 flex flex-col items-center text-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-secondary-container text-elegant-teal flex items-center justify-center">
+                            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_active</span>
+                        </div>
+                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">لا توجد تذكيرات مضافة بعد</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray max-w-md text-pretty">
+                            أضف تذكيرك الأول لتحديد موعد مراجعة أو تسليم مهمتك الدراسية.
+                        </p>
+                        <button id="empty-add-reminder-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-midnight-blue border border-champagne-gold/50 text-champagne-gold hover:bg-tertiary-container font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">alarm_add</span>
+              <span>إضافة تذكير</span>
+            </button>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="relative z-10 border-t border-outline-variant bg-navy-canvas/90 mt-auto">
+            <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+          © 2026 YARMEX — كلية الهندسة المعلوماتية والاتصالات، جامعة اليرموك.
+        </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">
+          بيئة جامعية ذكية
+        </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function() {
+                // Mobile menu toggle
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        const isOpen = !mobileMenu.classList.contains('hidden');
+                        mobileMenu.classList.toggle('hidden', isOpen);
+                        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+                    });
+                }
+
+                // Safe storage helpers
+                function readJSON(key, fallback) {
+                    try {
+                        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+                        return raw ? JSON.parse(raw) : fallback;
+                    } catch (err) {
+                        return fallback;
+                    }
+                }
+
+                // إذا كان التخزين المحلي محجوباً (معاينة داخل إطار، وضع الخصوصية، ...) لا نفشل بصمت:
+                // نُظهر تنبيهاً واضحاً بدل أن تختفي الملاحظة عند تحديث الصفحة.
+                function showStorageWarning() {
+                    if (document.getElementById('storage-warning')) return;
+                    const english = document.documentElement.lang === 'en';
+                    const box = document.createElement('div');
+                    box.id = 'storage-warning';
+                    box.setAttribute('role', 'alert');
+                    box.className = 'fixed bottom-6 right-6 z-50 max-w-sm rounded-lg bg-secondary-container border border-champagne-gold/50 px-4 py-3 font-body text-body-sm text-pure-white shadow-xl';
+                    box.textContent = english ?
+                        'Could not save data in this browser, so it will disappear when the page reloads. Open the site through a local server (e.g. Live Server) or a normal, non-private browser window.' :
+                        'تعذّر حفظ البيانات في هذا المتصفح، لذلك ستختفي عند تحديث الصفحة. افتح الموقع عبر خادم محلي (مثل Live Server) أو من نافذة متصفح عادية بدون وضع الخصوصية.';
+                    document.body.appendChild(box);
+                    window.setTimeout(() => box.remove(), 10000);
+                }
+
+                function writeJSON(key, value) {
+                    try {
+                        if (!window.localStorage) throw new Error('localStorage unavailable');
+                        window.localStorage.setItem(key, JSON.stringify(value));
+                        return true;
+                    } catch (err) {
+                        showStorageWarning();
+                        return false;
+                    }
+                }
+
+                // Student identity scoping
+                const student = readJSON('yarmex_student_profile', {
+                    id: 'default',
+                    name: 'الطالب'
+                });
+                const studentKey = student.id || student.universityNumber || 'default';
+                const NOTES_STORAGE_KEY = 'yarmex_notes_' + studentKey;
+                const REMINDERS_STORAGE_KEY = 'yarmex_saved_reminders_' + studentKey;
+
+                const courses = (window.YARMEX_STATE && Array.isArray(window.YARMEX_STATE.courses)) ?
+                    window.YARMEX_STATE.courses :
+                    readJSON('yarmex_selected_courses', []);
+
+                let notes = readJSON(NOTES_STORAGE_KEY, []);
+                let reminders = readJSON(REMINDERS_STORAGE_KEY, []);
+                let editingNoteId = null;
+                let editingReminderId = null;
+
+                // Populate course dropdowns dynamically from student's selected courses
+                function populateCourseSelects() {
+                    const noteCourseSelect = document.getElementById('note-course-select');
+                    const notesFilter = document.getElementById('notes-course-filter');
+                    const remCourseSelect = document.getElementById('rem-course-select');
+
+                    courses.forEach((c) => {
+                        const label = (c.code ? c.code + ' — ' : '') + (c.nameAr || c.title || '');
+                        const val = c.code || c.nameAr || label;
+                        if (noteCourseSelect) noteCourseSelect.add(new Option(label, val));
+                        if (notesFilter) notesFilter.add(new Option(label, val));
+                        if (remCourseSelect) remCourseSelect.add(new Option(label, val));
+                    });
+                }
+
+                // Note Editor Controls
+                const noteEditorForm = document.getElementById('note-editor-form');
+                const noteTitleInput = document.getElementById('note-title-input');
+                const noteCourseSelect = document.getElementById('note-course-select');
+                const noteContentInput = document.getElementById('note-content-input');
+                const noteEditorTitle = document.getElementById('note-editor-title');
+
+                function openNoteEditor(note) {
+                    if (!noteEditorForm) return;
+                    editingNoteId = note ? note.id : null;
+                    noteEditorTitle.textContent = note ? 'تعديل الملاحظة' : 'ملاحظة جديدة';
+                    noteTitleInput.value = note ? note.title : '';
+                    noteCourseSelect.value = note ? (note.courseCode || '') : '';
+                    noteContentInput.value = note ? note.content : '';
+                    noteEditorForm.classList.remove('hidden');
+                    noteEditorForm.classList.add('flex');
+                    noteTitleInput.focus();
+                }
+
+                function closeNoteEditor() {
+                    if (!noteEditorForm) return;
+                    editingNoteId = null;
+                    noteEditorForm.classList.add('hidden');
+                    noteEditorForm.classList.remove('flex');
+                }
+
+                ['open-note-editor-btn', 'top-add-note-btn', 'empty-add-note-btn'].forEach((id) => {
+                    document.getElementById(id) ?.addEventListener('click', () => openNoteEditor(null));
+                });
+                document.getElementById('close-note-editor-btn') ?.addEventListener('click', closeNoteEditor);
+                document.getElementById('cancel-note-btn') ?.addEventListener('click', closeNoteEditor);
+
+                noteEditorForm ?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const title = noteTitleInput.value.trim();
+                    const content = noteContentInput.value.trim();
+                    if (!title || !content) return;
+
+                    const selectedOpt = noteCourseSelect.options[noteCourseSelect.selectedIndex];
+                    const courseCode = noteCourseSelect.value;
+                    const courseLabel = courseCode ? selectedOpt.text : 'ملاحظة عامة';
+                    const nowStr = new Date().toLocaleDateString('ar-JO', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+
+                    if (editingNoteId) {
+                        notes = notes.map((n) => n.id === editingNoteId ? Object.assign({}, n, {
+                            title,
+                            content,
+                            courseCode,
+                            courseLabel
+                        }) : n);
+                    } else {
+                        notes.unshift({
+                            id: 'note_' + Date.now(),
+                            studentId: studentKey,
+                            title,
+                            content,
+                            courseCode,
+                            courseLabel,
+                            createdAt: nowStr
+                        });
+                    }
+                    writeJSON(NOTES_STORAGE_KEY, notes);
+                    closeNoteEditor();
+                    renderNotes();
+                });
+
+                function renderNotes() {
+                    const gridEl = document.getElementById('notes-grid');
+                    const emptyEl = document.getElementById('notes-empty');
+                    const query = (document.getElementById('notes-search') ?.value || '').trim().toLowerCase();
+                    const courseFilter = document.getElementById('notes-course-filter') ?.value || 'all';
+
+                    const filtered = notes.filter((n) => {
+                        const matchesCourse = courseFilter === 'all' || n.courseCode === courseFilter;
+                        const matchesQuery = !query || (n.title || '').toLowerCase().includes(query) || (n.content || '').toLowerCase().includes(query);
+                        return matchesCourse && matchesQuery;
+                    });
+
+                    gridEl.innerHTML = '';
+                    if (filtered.length === 0) {
+                        emptyEl.classList.remove('hidden');
+                        return;
+                    }
+                    emptyEl.classList.add('hidden');
+
+                    filtered.forEach((n) => {
+                        const card = document.createElement('article');
+                        card.className = 'rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col justify-between gap-3 hover:border-royal-blue/70 transition-colors duration-state-change ease-state-change';
+                        card.innerHTML = `
+            <div class="flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-champagne-gold font-label text-label-sm">${n.courseLabel || 'ملاحظة عامة'}</span>
+                <span class="font-mono text-mono-sm text-soft-light-gray">${n.createdAt || ''}</span>
+              </div>
+              <h3 class="font-title text-title-md text-pure-white text-pretty">${n.title}</h3>
+              <p class="font-body text-body-sm text-soft-light-gray line-clamp-3 text-pretty">${n.content}</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant">
+              <button type="button" data-edit-note="${n.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">edit</span>
+                <span>تعديل</span>
+              </button>
+              <button type="button" data-delete-note="${n.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-navy-card border border-outline-variant text-champagne-gold hover:border-champagne-gold font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">delete</span>
+                <span>حذف</span>
+              </button>
+            </div>
+          `;
+                        gridEl.appendChild(card);
+                    });
+
+                    gridEl.querySelectorAll('[data-edit-note]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const target = notes.find((n) => n.id === btn.getAttribute('data-edit-note'));
+                            if (target) openNoteEditor(target);
+                        });
+                    });
+
+                    gridEl.querySelectorAll('[data-delete-note]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-delete-note');
+                            notes = notes.filter((n) => n.id !== id);
+                            writeJSON(NOTES_STORAGE_KEY, notes);
+                            renderNotes();
+                        });
+                    });
+                }
+
+                document.getElementById('notes-search') ?.addEventListener('input', renderNotes);
+                document.getElementById('notes-course-filter') ?.addEventListener('change', renderNotes);
+
+                // Reminder Form Controls
+                const remForm = document.getElementById('reminder-form');
+                const remTitleInput = document.getElementById('rem-title-input');
+                const remDescInput = document.getElementById('rem-desc-input');
+                const remCourseSelect = document.getElementById('rem-course-select');
+                const remDateInput = document.getElementById('rem-date-input');
+                const remTimeInput = document.getElementById('rem-time-input');
+                const remFormTitle = document.getElementById('reminder-form-title');
+
+                function openReminderForm(rem) {
+                    if (!remForm) return;
+                    editingReminderId = rem ? rem.id : null;
+                    remFormTitle.textContent = rem ? 'تعديل التذكير' : 'تذكير جديد';
+                    remTitleInput.value = rem ? rem.title : '';
+                    remDescInput.value = rem ? (rem.description || '') : '';
+                    remCourseSelect.value = rem ? (rem.courseCode || '') : '';
+                    remDateInput.value = rem ? (rem.date || '') : '';
+                    remTimeInput.value = rem ? (rem.time || '') : '';
+                    remForm.classList.remove('hidden');
+                    remForm.classList.add('flex');
+                    remTitleInput.focus();
+                }
+
+                function closeReminderForm() {
+                    if (!remForm) return;
+                    editingReminderId = null;
+                    remForm.classList.add('hidden');
+                    remForm.classList.remove('flex');
+                }
+
+                ['open-reminder-form-btn', 'top-add-reminder-btn', 'empty-add-reminder-btn'].forEach((id) => {
+                    document.getElementById(id) ?.addEventListener('click', () => openReminderForm(null));
+                });
+                document.getElementById('close-reminder-form-btn') ?.addEventListener('click', closeReminderForm);
+                document.getElementById('cancel-reminder-btn') ?.addEventListener('click', closeReminderForm);
+
+                remForm ?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const title = remTitleInput.value.trim();
+                    const date = remDateInput.value;
+                    const time = remTimeInput.value;
+                    if (!title || !date || !time) return;
+
+                    const description = remDescInput.value.trim();
+                    const courseCode = remCourseSelect.value;
+                    const courseLabel = courseCode ? remCourseSelect.options[remCourseSelect.selectedIndex].text : '';
+
+                    if (editingReminderId) {
+                        reminders = reminders.map((r) => r.id === editingReminderId ? Object.assign({}, r, {
+                            title,
+                            description,
+                            courseCode,
+                            courseLabel,
+                            date,
+                            time
+                        }) : r);
+                    } else {
+                        reminders.push({
+                            id: 'rem_' + Date.now(),
+                            studentId: studentKey,
+                            title,
+                            description,
+                            courseCode,
+                            courseLabel,
+                            date,
+                            time,
+                            completed: false
+                        });
+                    }
+                    writeJSON(REMINDERS_STORAGE_KEY, reminders);
+                    closeReminderForm();
+                    renderReminders();
+                });
+
+                function getReminderStatus(r) {
+                    if (r.completed) return 'completed';
+                    const dt = new Date(r.date + 'T' + (r.time || '00:00'));
+                    if (!isNaN(dt.getTime()) && dt.getTime() < Date.now()) return 'overdue';
+                    return 'upcoming';
+                }
+
+                function renderReminders() {
+                    const listEl = document.getElementById('reminders-list');
+                    const emptyEl = document.getElementById('reminders-empty');
+                    const highlightList = document.getElementById('upcoming-highlight-list');
+                    const highlightEmpty = document.getElementById('upcoming-highlight-empty');
+
+                    const sorted = reminders.slice().sort((a, b) => {
+                        const da = new Date(a.date + 'T' + (a.time || '00:00')).getTime();
+                        const db = new Date(b.date + 'T' + (b.time || '00:00')).getTime();
+                        return da - db;
+                    });
+
+                    // Nearest upcoming reminders highlight
+                    const upcomingOnly = sorted.filter((r) => getReminderStatus(r) === 'upcoming').slice(0, 3);
+                    highlightList.innerHTML = '';
+                    if (upcomingOnly.length === 0) {
+                        highlightEmpty.classList.remove('hidden');
+                    } else {
+                        highlightEmpty.classList.add('hidden');
+                        upcomingOnly.forEach((r) => {
+                                    const card = document.createElement('div');
+                                    card.className = 'rounded-lg bg-navy-canvas/70 border border-outline-variant p-4 flex flex-col gap-1.5';
+                                    card.innerHTML = `
+              <span class="font-title text-title-md text-pure-white truncate">${r.title}</span>
+              <span class="font-mono text-mono-sm text-elegant-teal tabular-nums">${r.date} • ${r.time}</span>
+              ${r.courseLabel ? `<span class="font-label text-label-sm text-champagne-gold truncate">${r.courseLabel}</span>` : ''}
+            `;
+            highlightList.appendChild(card);
+          });
+        }
+
+        // Full chronological reminders list
+        listEl.innerHTML = '';
+        if (sorted.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        sorted.forEach((r) => {
+          const status = getReminderStatus(r);
+          const badgeHtml = status === 'completed'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">مكتمل</span>'
+            : status === 'overdue'
+              ? '<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-champagne-gold font-label text-label-sm">متأخر</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">قادم</span>';
+
+          const row = document.createElement('article');
+          row.className = 'rounded-lg bg-midnight-blue border border-outline-variant p-4 flex flex-col gap-3';
+          row.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" data-toggle-rem="${r.id}" aria-label="${r.completed ? 'إلغاء الإكمال' : 'تحديد كمكتمل'}" class="mt-0.5 text-elegant-teal hover:text-champagne-gold shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">${r.completed ? 'check_circle' : 'radio_button_unchecked'}</span>
+                </button>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 class="font-title text-title-md ${r.completed ? 'line-through text-soft-light-gray' : 'text-pure-white'} text-pretty">${r.title}</h3>
+                  ${r.description ? `<p class="font-body text-body-sm text-soft-light-gray text-pretty">${r.description}</p>` : ''}
+                  <span class="font-mono text-mono-sm text-soft-light-gray tabular-nums">${r.date} • ${r.time}${r.courseLabel ? ' • ' + r.courseLabel : ''}</span>
+                </div>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant">
+              <button type="button" data-edit-rem="${r.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">edit</span>
+                <span>تعديل</span>
+              </button>
+              <button type="button" data-delete-rem="${r.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-navy-card border border-outline-variant text-champagne-gold hover:border-champagne-gold font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">delete</span>
+                <span>حذف</span>
+              </button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        listEl.querySelectorAll('[data-toggle-rem]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-rem');
+            reminders = reminders.map((r) => r.id === id ? Object.assign({}, r, { completed: !r.completed }) : r);
+            writeJSON(REMINDERS_STORAGE_KEY, reminders);
+            renderReminders();
+          });
+        });
+
+        listEl.querySelectorAll('[data-edit-rem]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = reminders.find((r) => r.id === btn.getAttribute('data-edit-rem'));
+            if (target) openReminderForm(target);
+          });
+        });
+
+        listEl.querySelectorAll('[data-delete-rem]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-rem');
+            reminders = reminders.filter((r) => r.id !== id);
+            writeJSON(REMINDERS_STORAGE_KEY, reminders);
+            renderReminders();
+          });
+        });
+      }
+
+      populateCourseSelects();
+      renderNotes();
+      renderReminders();
+    })();
+    </script>
+
+
+</body>
+
+</html>

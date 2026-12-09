@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>YARMEX — تسجيل الدخول</title>
+
+    <script src="../assets/tailwind.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "navy-canvas": "#0B1535",
+                        "midnight-blue": "#101F49",
+                        "navy-card": "#17264D",
+                        "royal-blue": "#3157C8",
+                        "elegant-teal": "#18A6A6",
+                        "soft-light-gray": "#C8D1E5",
+                        "pure-white": "#FFFFFF",
+                        "champagne-gold": "#D6B56D",
+                        "outline": "#818EC4",
+                        "outline-variant": "#263B70",
+                        "secondary-container": "#0B3544",
+                        "primary-container": "#1E346E",
+                    },
+
+                    fontFamily: {
+                        display: ["Cairo", "sans-serif"],
+                        headline: ["Cairo", "sans-serif"],
+                        body: ["Tajawal", "sans-serif"],
+                        label: ["Tajawal", "sans-serif"],
+                        mono: ["Red Hat Mono", "monospace"],
+                    },
+
+                    borderRadius: {
+                        DEFAULT: "10px",
+                        md: "12px",
+                        lg: "16px",
+                        xl: "24px",
+                    },
+
+                    transitionDuration: {
+                        "state-change": "150ms",
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Tajawal", sans-serif;
+        }
+        
+        .material-symbols-outlined {
+            font-family: "Material Symbols Outlined";
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+            -webkit-font-feature-settings: "liga";
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Ambient Background */
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        /* Entrance Animation */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.15s;
+            opacity: 0;
+        }
+        /* Input Focus */
+        
+        .form-input {
+            transition: all 0.25s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #3157c8;
+            box-shadow: 0 0 0 3px rgba(49, 87, 200, 0.2);
+        }
+        
+        .form-input.is-invalid {
+            border-color: #d6b56d;
+        }
+        /* Login Button */
+        
+        .submit-button {
+            background: linear-gradient(110deg, #3157c8, #1e346e);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-button:hover {
+            background: linear-gradient(110deg, #416be0, #3157c8);
+            box-shadow: 0 10px 30px rgba(49, 87, 200, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .submit-button:active {
+            transform: scale(0.99);
+        }
+        /* Autofill Fix */
+        
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-text-fill-color: #ffffff !important;
+            -webkit-box-shadow: 0 0 0 1000px #101f49 inset !important;
+            box-shadow: 0 0 0 1000px #101f49 inset !important;
+            transition: background-color 9999s ease-in-out 0s;
+            caret-color: #ffffff;
+        }
+        
+        select {
+            background-image: none !important;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-white antialiased selection:bg-royal-blue selection:text-white">
+    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;position:fixed;top:12px;left:12px;z-index:9999;display:flex;gap:4px;padding:4px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;box-shadow:0 4px 18px rgba(0,0,0,.25)">
+      <button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button>
+      <button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button>
+    </div>
+
+    <!-- Background -->
+
+    <div class="relative min-h-screen flex flex-col justify-center bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-hidden py-10 px-5 md:px-12">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+
+            <div class="ambient-glow absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s"></div>
+
+            <div class="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-champagne-gold/10 blur-3xl"></div>
+
+            <svg class="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern
+              id="academic-grid-login"
+              width="40"
+              height="40"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+            </pattern>
+          </defs>
+
+          <rect
+            width="100%"
+            height="100%"
+            fill="url(#academic-grid-login)"
+          ></rect>
+        </svg>
+        </div>
+
+        <main class="relative z-10 w-full max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Login Form -->
+
+                <section aria-labelledby="login-title" class="order-2 lg:order-1 lg:col-span-6 fade-up delay-1">
+                    <div class="rounded-xl bg-navy-card border border-outline-variant p-6 sm:p-8 md:p-10 shadow-[0_24px_60px_-15px_rgba(4,10,30,0.7)]">
+                        <header class="mb-8">
+                            <h1 id="login-title" data-i18n="loginTitle" class="font-headline text-3xl md:text-4xl font-bold text-white">
+                                تسجيل الدخول
+                            </h1>
+
+                            <p data-i18n="welcomeBack" class="mt-3 text-soft-light-gray text-base md:text-lg">
+                                أهلاً بعودتك إلى رحلتك الأكاديمية.
+                            </p>
+                        </header>
+
+                        <form id="login-form" novalidate class="flex flex-col gap-6">
+                            <!-- University Email -->
+
+                            <div class="flex flex-col gap-2">
+                                <label for="login-email" class="font-bold text-white">
+                    <span data-i18n="emailLabel">البريد الإلكتروني الجامعي</span>
+                    <span class="text-champagne-gold">*</span>
+                  </label>
+
+                                <input id="login-email" name="email" type="email" required autocomplete="email" dir="ltr" placeholder="example@university.edu" class="form-input w-full text-left rounded-md bg-midnight-blue border border-outline-variant px-4 py-3.5 text-white placeholder:text-outline focus:outline-none"
+                                />
+                                <p id="login-email-error" class="hidden text-sm text-champagne-gold" role="alert"></p>
+                            </div>
+                            <!-- Password -->
+
+                            <div class="flex flex-col gap-2">
+                                <label for="login-password" class="font-bold text-white">
+                    <span data-i18n="passwordLabel">كلمة المرور</span>
+                    <span class="text-champagne-gold">*</span>
+                  </label>
+
+                                <div class="relative">
+                                    <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور" data-i18n-placeholder="passwordPlaceholderLogin" class="form-input w-full rounded-md bg-midnight-blue border border-outline-variant pr-4 pl-12 py-3.5 text-white placeholder:text-outline focus:outline-none"
+                                    />
+
+                                    <button type="button" data-toggle-password="login-password" aria-label="إظهار كلمة المرور" class="absolute inset-y-0 left-2 my-auto w-9 h-9 rounded-md bg-navy-card border border-outline-variant flex items-center justify-center text-soft-light-gray hover:text-champagne-gold transition-colors">
+                      <span class="material-symbols-outlined">visibility</span>
+                    </button>
+                                </div>
+
+                                <p id="login-password-error" class="hidden text-sm text-champagne-gold" role="alert"></p>
+                            </div>
+
+                            <!-- Remember Me & Forgot Password -->
+
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <label for="remember-me" class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input
+                      id="remember-me"
+                      name="remember"
+                      type="checkbox"
+                      class="w-4 h-4 rounded-sm bg-midnight-blue border-outline-variant text-royal-blue focus:ring-royal-blue"
+                    />
+
+                    <span data-i18n="rememberMe" class="text-sm text-soft-light-gray"> تذكرني </span>
+                  </label>
+
+                                <a href="#" id="forgot-password" data-i18n="forgotPassword" class="text-sm text-champagne-gold hover:text-white transition-colors">
+                    نسيت كلمة المرور؟
+                  </a>
+                            </div>
+
+                            <!-- Status -->
+
+                            <div id="login-status" class="hidden rounded-md bg-secondary-container border border-elegant-teal/40 px-4 py-4 text-sm text-white" role="status" aria-live="polite"></div>
+
+                            <!-- Submit Button -->
+
+                            <button id="login-button" type="submit" class="submit-button w-full inline-flex items-center justify-center gap-3 px-7 py-4 rounded-md text-white font-bold text-lg shadow-xl shadow-royal-blue/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+                  <span data-i18n="loginTitle">تسجيل الدخول</span>
+
+                  <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                        </form>
+
+                        <!-- Register Link -->
+
+                        <footer class="mt-8 pt-6 border-t border-outline-variant text-center">
+                            <p class="text-soft-light-gray">
+                                <span data-i18n="noAccount">ليس لديك حساب؟</span>
+
+                                <a href="register.html" class="font-bold text-champagne-gold hover:text-white underline-offset-4 hover:underline transition-colors mr-1">
+                    <span data-i18n="createAccountLink">أنشئ حساباً جديداً</span>
+                  </a>
+                            </p>
+                        </footer>
+                    </div>
+                </section>
+
+                <!-- Branding Section -->
+
+                <aside class="order-1 lg:order-2 lg:col-span-6 flex flex-col items-start gap-6 fade-up">
+                    <!-- Logo -->
+
+                    <a href="../index.html" class="inline-flex items-center gap-3 rounded-md p-1 hover:opacity-80 transition-opacity">
+                        <svg width="42" height="42" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect
+                  width="38"
+                  height="38"
+                  rx="10"
+                  fill="#17264D"
+                  stroke="#263B70"
+                  stroke-width="1.2"
+                ></rect>
+
+                <path
+                  d="M11 11.5L19 20.5L27 11.5"
+                  stroke="#FFFFFF"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+
+                <path
+                  d="M19 20.5V27.5"
+                  stroke="#18A6A6"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                ></path>
+
+                <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+
+                <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+              </svg>
+
+                        <div class="flex flex-col">
+                            <span class="font-mono text-xl tracking-tight text-white leading-none">
+                  YARMEX
+                </span>
+
+                            <span class="text-sm text-elegant-teal mt-1">
+                  المنصة الجامعية الذكية
+                </span>
+                        </div>
+                    </a>
+
+                    <!-- Welcome -->
+
+                    <div class="space-y-4">
+                        <h2 class="font-display text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                            مرحباً بعودتك إلى
+
+                            <span class="text-champagne-gold">YARMEX</span>
+                        </h2>
+
+                        <p class="text-lg text-soft-light-gray leading-relaxed max-w-prose">
+                            تابع محاضراتك ومقرراتك الدراسية، واستفد من المساعد الذكي، وراقب تقدمك الأكاديمي في مكان واحد.
+                        </p>
+                    </div>
+
+                    <!-- Illustration -->
+
+                    <div class="w-full mt-2 rounded-xl bg-navy-card/80 border border-outline-variant p-6 relative overflow-hidden shadow-[0_20px_50px_-15px_rgba(4,10,30,0.65)]">
+                        <div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-royal-blue/25 blur-2xl"></div>
+
+                        <div class="absolute -bottom-12 -right-12 w-36 h-36 rounded-full bg-elegant-teal/20 blur-2xl"></div>
+
+                        <svg viewBox="0 0 380 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative w-full h-auto">
+                <circle
+                  cx="190"
+                  cy="125"
+                  r="102"
+                  stroke="#263B70"
+                  stroke-width="1.2"
+                  stroke-dasharray="5 6"
+                ></circle>
+
+                <circle
+                  cx="190"
+                  cy="125"
+                  r="74"
+                  stroke="#3157C8"
+                  stroke-opacity="0.55"
+                  stroke-width="1.5"
+                ></circle>
+
+                <circle
+                  cx="190"
+                  cy="125"
+                  r="46"
+                  stroke="#18A6A6"
+                  stroke-opacity="0.6"
+                  stroke-width="1.5"
+                ></circle>
+
+                <path
+                  d="M90 78L158 108"
+                  stroke="#3157C8"
+                  stroke-width="1.5"
+                ></path>
+
+                <path
+                  d="M292 78L222 108"
+                  stroke="#D6B56D"
+                  stroke-opacity="0.7"
+                  stroke-width="1.5"
+                ></path>
+
+                <path
+                  d="M104 180L160 144"
+                  stroke="#18A6A6"
+                  stroke-opacity="0.7"
+                  stroke-width="1.5"
+                ></path>
+
+                <path
+                  d="M278 180L220 144"
+                  stroke="#3157C8"
+                  stroke-width="1.5"
+                ></path>
+
+                <rect
+                  x="160"
+                  y="95"
+                  width="60"
+                  height="60"
+                  rx="16"
+                  fill="#101F49"
+                  stroke="#D6B56D"
+                  stroke-opacity="0.7"
+                  stroke-width="1.5"
+                ></rect>
+
+                <path
+                  d="M176 116L190 130L204 116"
+                  stroke="#FFFFFF"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                ></path>
+
+                <path
+                  d="M190 130V141"
+                  stroke="#18A6A6"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                ></path>
+
+                <rect
+                  x="34"
+                  y="54"
+                  width="68"
+                  height="40"
+                  rx="10"
+                  fill="#101F49"
+                  stroke="#263B70"
+                ></rect>
+
+                <rect
+                  x="46"
+                  y="67"
+                  width="32"
+                  height="5"
+                  rx="2.5"
+                  fill="#3157C8"
+                ></rect>
+
+                <rect
+                  x="46"
+                  y="77"
+                  width="44"
+                  height="4"
+                  rx="2"
+                  fill="#C8D1E5"
+                  fill-opacity="0.45"
+                ></rect>
+
+                <rect
+                  x="278"
+                  y="54"
+                  width="68"
+                  height="40"
+                  rx="10"
+                  fill="#101F49"
+                  stroke="#D6B56D"
+                  stroke-opacity="0.45"
+                ></rect>
+
+                <circle
+                  cx="295"
+                  cy="74"
+                  r="7"
+                  fill="#D6B56D"
+                  fill-opacity="0.25"
+                  stroke="#D6B56D"
+                ></circle>
+
+                <rect
+                  x="308"
+                  y="71"
+                  width="26"
+                  height="5"
+                  rx="2.5"
+                  fill="#FFFFFF"
+                  fill-opacity="0.75"
+                ></rect>
+
+                <rect
+                  x="46"
+                  y="164"
+                  width="68"
+                  height="40"
+                  rx="10"
+                  fill="#101F49"
+                  stroke="#18A6A6"
+                  stroke-opacity="0.45"
+                ></rect>
+
+                <rect
+                  x="58"
+                  y="177"
+                  width="40"
+                  height="5"
+                  rx="2.5"
+                  fill="#18A6A6"
+                ></rect>
+
+                <rect
+                  x="58"
+                  y="187"
+                  width="28"
+                  height="4"
+                  rx="2"
+                  fill="#C8D1E5"
+                  fill-opacity="0.45"
+                ></rect>
+
+                <rect
+                  x="266"
+                  y="164"
+                  width="68"
+                  height="40"
+                  rx="10"
+                  fill="#101F49"
+                  stroke="#263B70"
+                ></rect>
+
+                <rect
+                  x="278"
+                  y="177"
+                  width="44"
+                  height="5"
+                  rx="2.5"
+                  fill="#FFFFFF"
+                  fill-opacity="0.8"
+                ></rect>
+
+                <rect
+                  x="278"
+                  y="187"
+                  width="30"
+                  height="4"
+                  rx="2"
+                  fill="#3157C8"
+                ></rect>
+
+                <circle cx="190" cy="23" r="4" fill="#D6B56D"></circle>
+
+                <circle cx="190" cy="227" r="4" fill="#18A6A6"></circle>
+
+                <circle cx="88" cy="125" r="3.5" fill="#3157C8"></circle>
+
+                <circle cx="292" cy="125" r="3.5" fill="#D6B56D"></circle>
+              </svg>
+                    </div>
+
+                    <p class="text-sm text-soft-light-gray">
+                        مخصصة لطلبة كلية هندسة المعلوماتية — جامعة اليرموك
+                    </p>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("login-form");
+    const emailInput = document.getElementById("login-email");
+    const passwordInput = document.getElementById("login-password");
+    const emailError = document.getElementById("login-email-error");
+    const passwordError = document.getElementById("login-password-error");
+    const statusBox = document.getElementById("login-status");
+    const rememberInput = document.getElementById("remember-me");
+    const loginButton = document.getElementById("login-button");
+    const REMEMBER_KEY = "yarmex-remembered-email";
+
+    // "تذكرني": نحفظ البريد فقط (لا نحفظ كلمة المرور أبداً) ونعيد تعبئته عند فتح الصفحة.
+    try {
+        const rememberedEmail = window.localStorage.getItem(REMEMBER_KEY);
+        if (rememberedEmail) {
+            emailInput.value = rememberedEmail;
+            if (rememberInput) rememberInput.checked = true;
+        }
+    } catch (error) {}
+
+
+    function lang() {
+        return window.YARMEX?.getLanguage?.() || document.documentElement.lang || "ar";
+    }
+    function t(key) {
+        return window.YARMEX?.translations?.[lang()]?.[key] || key;
+    }
+    function showError(input, box, message) {
+        box.textContent = message;
+        box.classList.remove("hidden");
+        input.classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
+    }
+    function clearError(input, box) {
+        box.textContent = "";
+        box.classList.add("hidden");
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+    }
+
+    document.querySelectorAll("[data-toggle-password]").forEach(button => {
+        button.addEventListener("click", function () {
+            const input = document.getElementById(this.dataset.togglePassword);
+            const icon = this.querySelector(".material-symbols-outlined");
+            const showing = input.type === "password";
+            input.type = showing ? "text" : "password";
+            icon.textContent = showing ? "visibility_off" : "visibility";
+            this.setAttribute("aria-label", showing ? t("hidePassword") : t("showPassword"));
+        });
+    });
+
+    emailInput.addEventListener("input", () => clearError(emailInput, emailError));
+    passwordInput.addEventListener("input", () => clearError(passwordInput, passwordError));
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        statusBox.classList.add("hidden");
+        let valid = true;
+
+        if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+            showError(emailInput, emailError, t("emailInvalidLogin"));
+            valid = false;
+        } else clearError(emailInput, emailError);
+
+        if (!passwordInput.value) {
+            showError(passwordInput, passwordError, t("passwordRequiredLogin"));
+            valid = false;
+        } else clearError(passwordInput, passwordError);
+
+        if (!valid) {
+            document.querySelector(".is-invalid")?.focus();
+            return;
+        }
+
+        try {
+            if (rememberInput && rememberInput.checked) {
+                window.localStorage.setItem(REMEMBER_KEY, emailInput.value.trim());
+            } else {
+                window.localStorage.removeItem(REMEMBER_KEY);
+            }
+        } catch (error) {}
+
+        // منع الضغط المتكرر أثناء الانتقال
+        if (loginButton) {
+            loginButton.disabled = true;
+            loginButton.classList.add("opacity-70", "cursor-not-allowed");
+        }
+
+        statusBox.className = "rounded-md bg-secondary-container border border-elegant-teal/40 px-4 py-4 text-sm text-white";
+        statusBox.textContent = t("loginDemoRedirect");
+        statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Demo navigation only: real credential verification requires Laravel authentication.
+        window.setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 900);
+    });
+
+    document.getElementById("forgot-password").addEventListener("click", function (event) {
+        event.preventDefault();
+        statusBox.className = "rounded-md bg-secondary-container border border-champagne-gold/40 px-4 py-4 text-sm text-white";
+        statusBox.textContent = t("forgotPasswordUnavailable");
+        statusBox.classList.remove("hidden");
+    });
+
+    document.addEventListener("yarmex-language-changed", function () {
+        if (!emailError.classList.contains("hidden")) emailError.textContent = t("emailInvalidLogin");
+        if (!passwordError.classList.contains("hidden")) passwordError.textContent = t("passwordRequiredLogin");
+    });
+});
+</script>
+</body>
+
+</html>

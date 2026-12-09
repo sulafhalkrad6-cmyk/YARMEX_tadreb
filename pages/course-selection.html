@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — اختيار المقررات الدراسية</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;position:fixed;top:12px;left:12px;z-index:9999;display:flex;gap:4px;padding:4px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;box-shadow:0 4px 18px rgba(0,0,0,.25)">
+        <button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button>
+        <button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button>
+    </div>
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-courses" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-courses)"></rect>
+      </svg>
+        </div>
+
+        <!-- HEADER -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/90 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-gutter-md">
+
+                <div class="flex items-center gap-gutter-xl">
+                    <a href="../index.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-elegant-teal mt-0.5">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-lg">
+                        <a href="../index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الرئيسية</a>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">اختيار المقررات</span>
+                    </nav>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-card border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-elegant-teal" aria-hidden="true"></span>
+                    <span id="major-label-header" data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">التخصص</span>
+                    </span>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-10 md:py-14 flex flex-col gap-10">
+
+            <!-- PAGE TITLE -->
+            <section class="max-w-3xl flex flex-col gap-3">
+                <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-navy-card border border-outline-variant">
+                    <span class="w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+                    <span id="major-label-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">كلية هندسة المعلوماتية والاتصالات</span>
+                </div>
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                    اختر مقرراتك <span class="text-champagne-gold">لهذا الفصل الدراسي</span>
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-light-gray text-pretty">
+                    حدد المقررات التي تدرسها حالياً من الخطة الدراسية الخاصة بتخصصك، مع إمكانية الاختيار من متطلبات الجامعة والكلية والتخصص.
+                </p>
+            </section>
+
+            <!-- TWO-COLUMN WORKSPACE: CATALOG + SELECTED PANEL -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- RIGHT COLUMN (RTL): SEARCH, FILTERS & EXPANDABLE CURRICULUM CATEGORIES -->
+                <section aria-label="دليل الخطة الدراسية لتخصص الطالب" class="lg:col-span-8 flex flex-col gap-8">
+
+                    <!-- Search & Filters Bar -->
+                    <div class="rounded-xl bg-navy-card border border-outline-variant p-gutter-lg md:p-gutter-xl shadow-[0_16px_40px_-12px_rgba(4,10,30,0.55)] flex flex-col gap-6">
+
+                        <!-- Prominent Search Field -->
+                        <div class="relative">
+                            <label for="course-search" class="sr-only">البحث عن مقرر</label>
+                            <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-champagne-gold">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+                            </span>
+                            <input id="course-search" type="search" placeholder="ابحث عن مقرر بالاسم العربي أو الإنجليزي أو الرمز..." class="w-full rounded-lg bg-midnight-blue border border-outline-variant pr-12 pl-4 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                        </div>
+
+                        <!-- Main Category Filters -->
+                        <div class="flex flex-col gap-2.5">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">التصنيف الأكاديمي</span>
+                            <div id="category-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية حسب التصنيف الأكاديمي">
+                                <button type="button" data-category="all" aria-pressed="true" class="filter-category px-3.5 py-2 rounded-md bg-royal-blue text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">جميع التصنيفات</button>
+                                <button type="button" data-category="university" aria-pressed="false" class="filter-category px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-royal-blue hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">متطلبات الجامعة</button>
+                                <button type="button" data-category="faculty" aria-pressed="false" class="filter-category px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-royal-blue hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">متطلبات الكلية</button>
+                                <button type="button" id="department-category-filter" data-category="department" aria-pressed="false" class="filter-category px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-royal-blue hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">قسم هندسة البرمجيات</button>
+                            </div>
+                        </div>
+
+                        <!-- Requirement Type Filters -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-outline-variant/60">
+                            <div class="flex flex-col gap-2">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">نوع المتطلب</span>
+                                <div id="type-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية حسب نوع المتطلب">
+                                    <button type="button" data-reqtype="all" aria-pressed="true" class="filter-type px-3.5 py-2 rounded-md bg-elegant-teal text-on-elegant-teal font-label text-label-sm transition-colors duration-state-change ease-state-change">الكل</button>
+                                    <button type="button" data-reqtype="compulsory" aria-pressed="false" class="filter-type px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-elegant-teal hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">إجباري</button>
+                                    <button type="button" data-reqtype="elective" aria-pressed="false" class="filter-type px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-elegant-teal hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">اختياري</button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 self-end">
+                                <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-champagne-gold/50 font-label text-label-sm transition-colors duration-state-change ease-state-change">توسيع الكل</button>
+                                <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-champagne-gold/50 font-label text-label-sm transition-colors duration-state-change ease-state-change">طي الكل</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Expandable Curriculum Categories Container -->
+                    <div id="catalog-container" class="flex flex-col gap-6"></div>
+
+                    <!-- No Search Results State -->
+                    <div id="no-results-state" class="hidden rounded-xl bg-navy-card border border-outline-variant p-12 text-center flex flex-col items-center gap-4">
+                        <span class="w-14 h-14 rounded-full bg-midnight-blue border border-outline-variant flex items-center justify-center text-champagne-gold">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+                        </span>
+                        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">لا توجد مقررات مطابقة لبحثك</h2>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-soft-light-gray max-w-md">
+                            جرّب البحث بكلمة مختلفة أو أعد ضبط فلاتر التصنيف ونوع المتطلب لعرض جميع مقررات الخطة.
+                        </p>
+                        <button type="button" id="reset-filters-btn" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-midnight-blue border border-champagne-gold/50 text-pure-white font-label text-label-lg hover:border-champagne-gold transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">إعادة ضبط الفلاتر</span>
+            </button>
+                    </div>
+
+                </section>
+
+                <!-- LEFT COLUMN (RTL): STICKY SELECTED COURSES PANEL -->
+                <aside aria-labelledby="selected-panel-title" class="lg:col-span-4 lg:sticky lg:top-28">
+                    <div class="rounded-xl bg-navy-card border border-outline-variant p-gutter-lg md:p-gutter-xl shadow-[0_24px_60px_-15px_rgba(4,10,30,0.7)] flex flex-col gap-6">
+
+                        <header class="flex flex-col gap-2 pb-4 border-b border-outline-variant">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 id="selected-panel-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">
+                                    مقرراتي المختارة
+                                </h2>
+                                <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmarks</span>
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p id="selected-counter" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold tabular-nums">
+                                    عدد المقررات المختارة: 0
+                                </p>
+                                <p id="selected-credits" data-design-text-token="label-sm" class="font-label text-label-sm text-elegant-teal tabular-nums">
+                                    0 ساعة معتمدة
+                                </p>
+                            </div>
+                        </header>
+
+                        <!-- Empty Selected Courses List -->
+                        <div id="selected-empty" class="rounded-lg bg-midnight-blue/70 border border-dashed border-outline-variant p-6 text-center flex flex-col items-center gap-2.5">
+                            <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">library_add</span>
+                            <p data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">لم تقم باختيار أي مقرر بعد</p>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+                                يمكنك اختيار مقررات من أي تصنيف أو مستوى بحرية لتمثيل فصلك الدراسي الحالي.
+                            </p>
+                        </div>
+
+                        <!-- Selected Courses Compact List -->
+                        <ul id="selected-list" class="hidden flex flex-col gap-3 max-h-96 overflow-y-auto pr-1" aria-live="polite"></ul>
+
+                        <!-- Confirmation Feedback -->
+                        <div id="confirm-feedback" class="hidden rounded-md bg-secondary-container border border-elegant-teal/40 px-4 py-3 text-on-secondary-container" role="status" aria-live="polite"></div>
+
+                        <!-- Bottom Action Area -->
+                        <div class="flex flex-col gap-3 pt-2 border-t border-outline-variant">
+                            <!-- COMPONENT: button-with-icon -->
+                            <button id="confirm-courses-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg shadow-xl shadow-royal-blue/25 hover:from-royal-blue hover:to-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-card active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">تأكيد المقررات والمتابعة</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </button>
+
+                            <!-- COMPONENT: button-secondary -->
+                            <button id="clear-selection-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-md bg-transparent text-soft-light-gray border border-outline-variant font-label text-label-lg hover:text-pure-white hover:border-champagne-gold/60 hover:bg-midnight-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">مسح الاختيارات</span>
+              </button>
+                        </div>
+
+                    </div>
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        (function() {
+            // Course records are transcribed from the supplied 2016 study plan.
+            // That source provides Arabic course names only; they are preserved verbatim.
+            var ALL_CURRICULUM_GROUPS = [{
+                "id": "university-compulsory",
+                "category": "university",
+                "major": null,
+                "titleAr": "متطلبات الجامعة الإجبارية",
+                "titleEn": "Compulsory University Requirements",
+                "subgroups": [{
+                    "id": "university-compulsory-list",
+                    "reqType": "compulsory",
+                    "titleAr": "متطلبات الجامعة الإجبارية",
+                    "titleEn": "Compulsory University Requirements",
+                    "courses": [{
+                        "id": "university-compulsory-1-urq121",
+                        "nameAr": "مهارات اللغة العربية",
+                        "nameEn": "مهارات اللغة العربية",
+                        "code": "URQ121",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الإجبارية"
+                    }, {
+                        "id": "university-compulsory-2-urq220",
+                        "nameAr": "الحضارة العربية",
+                        "nameEn": "الحضارة العربية",
+                        "code": "URQ220",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الإجبارية"
+                    }, {
+                        "id": "university-compulsory-3-urq111",
+                        "nameAr": "مهارات الحاسوب (1)",
+                        "nameEn": "مهارات الحاسوب (1)",
+                        "code": "URQ111",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الإجبارية"
+                    }, {
+                        "id": "university-compulsory-4-urq115",
+                        "nameAr": "مهارات الحاسوب (2)",
+                        "nameEn": "مهارات الحاسوب (2)",
+                        "code": "URQ115",
+                        "credits": 1,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الإجبارية"
+                    }, {
+                        "id": "university-compulsory-5-urq211",
+                        "nameAr": "مهارات الكتابة باللغة الإنكليزية (1)",
+                        "nameEn": "مهارات الكتابة باللغة الإنكليزية (1)",
+                        "code": "URQ211",
+                        "credits": 2,
+                        "prerequisite": "نهاية المستوى 3 إنكليزي",
+                        "categoryLabel": "متطلبات الجامعة الإجبارية"
+                    }]
+                }]
+            }, {
+                "id": "university-elective",
+                "category": "university",
+                "major": null,
+                "titleAr": "متطلبات الجامعة الاختيارية",
+                "titleEn": "Elective University Requirements",
+                "subgroups": [{
+                    "id": "university-elective-list",
+                    "reqType": "elective",
+                    "titleAr": "متطلبات الجامعة الاختيارية",
+                    "titleEn": "Elective University Requirements",
+                    "courses": [{
+                        "id": "university-elective-1-urq213",
+                        "nameAr": "مهارات التواصل والفكر الناقد",
+                        "nameEn": "مهارات التواصل والفكر الناقد",
+                        "code": "URQ213",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-2-urq223",
+                        "nameAr": "مهارات الكتابة باللغة الإنكليزية (2)",
+                        "nameEn": "مهارات الكتابة باللغة الإنكليزية (2)",
+                        "code": "URQ223",
+                        "credits": 2,
+                        "prerequisite": "URQ211",
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-3-urq227",
+                        "nameAr": "مقدمة في علوم البيئة",
+                        "nameEn": "مقدمة في علوم البيئة",
+                        "code": "URQ227",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-4-urq225",
+                        "nameAr": "مقدمة في علم النفس",
+                        "nameEn": "مقدمة في علم النفس",
+                        "code": "URQ225",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-5-urq314",
+                        "nameAr": "تاريخ العرب الحديث",
+                        "nameEn": "تاريخ العرب الحديث",
+                        "code": "URQ314",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-6-urq312",
+                        "nameAr": "التربية البدنية",
+                        "nameEn": "التربية البدنية",
+                        "code": "URQ312",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }, {
+                        "id": "university-elective-7-urq325",
+                        "nameAr": "لغة أجنبية ثانية",
+                        "nameEn": "لغة أجنبية ثانية",
+                        "code": "URQ325",
+                        "credits": 2,
+                        "prerequisite": "نهاية المستوى 3 إنكليزي",
+                        "categoryLabel": "متطلبات الجامعة الاختيارية"
+                    }]
+                }]
+            }, {
+                "id": "faculty-compulsory",
+                "category": "faculty",
+                "major": null,
+                "titleAr": "متطلبات الكلية الإجبارية",
+                "titleEn": "Compulsory Faculty Requirements",
+                "subgroups": [{
+                    "id": "faculty-compulsory-list",
+                    "reqType": "compulsory",
+                    "titleAr": "متطلبات الكلية الإجبارية",
+                    "titleEn": "Compulsory Faculty Requirements",
+                    "courses": [{
+                        "id": "faculty-compulsory-1-swe111",
+                        "nameAr": "مدخل إلى الخوارزميات والبرمجة",
+                        "nameEn": "مدخل إلى الخوارزميات والبرمجة",
+                        "code": "SWE111",
+                        "credits": 3,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }, {
+                        "id": "faculty-compulsory-2-mat111",
+                        "nameAr": "رياضيات (1)",
+                        "nameEn": "رياضيات (1)",
+                        "code": "MAT111",
+                        "credits": 3,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }, {
+                        "id": "faculty-compulsory-3-phy111",
+                        "nameAr": "فيزياء (1)",
+                        "nameEn": "فيزياء (1)",
+                        "code": "PHY111",
+                        "credits": 3,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }, {
+                        "id": "faculty-compulsory-4-icf526",
+                        "nameAr": "إدارة المشاريع",
+                        "nameEn": "إدارة المشاريع",
+                        "code": "ICF526",
+                        "credits": 2,
+                        "prerequisite": "موافقة القسم (140 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }, {
+                        "id": "faculty-compulsory-5-icf411",
+                        "nameAr": "أسس الوثوقية والنوعية",
+                        "nameEn": "أسس الوثوقية والنوعية",
+                        "code": "ICF411",
+                        "credits": 2,
+                        "prerequisite": "موافقة القسم (140 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }, {
+                        "id": "faculty-compulsory-6-icf121",
+                        "nameAr": "اللغة الإنكليزية التخصصية (1)",
+                        "nameEn": "اللغة الإنكليزية التخصصية (1)",
+                        "code": "ICF121",
+                        "credits": 2,
+                        "prerequisite": "نهاية المستوى 3 إنكليزي",
+                        "categoryLabel": "متطلبات الكلية الإجبارية"
+                    }]
+                }]
+            }, {
+                "id": "faculty-elective",
+                "category": "faculty",
+                "major": null,
+                "titleAr": "متطلبات الكلية الاختيارية",
+                "titleEn": "Elective Faculty Requirements",
+                "subgroups": [{
+                    "id": "faculty-elective-list",
+                    "reqType": "elective",
+                    "titleAr": "متطلبات الكلية الاختيارية",
+                    "titleEn": "Elective Faculty Requirements",
+                    "courses": [{
+                        "id": "faculty-elective-1-icf325",
+                        "nameAr": "مشروع تطبيقي",
+                        "nameEn": "مشروع تطبيقي",
+                        "code": "ICF325",
+                        "credits": 2,
+                        "prerequisite": "90 ساعة معتمدة",
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-2-cse111",
+                        "nameAr": "أساسيات الكهرباء",
+                        "nameEn": "أساسيات الكهرباء",
+                        "code": "CSE111",
+                        "credits": 2,
+                        "prerequisite": "PHY111",
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-3-cse112",
+                        "nameAr": "أساسيات الإلكترونيات",
+                        "nameEn": "أساسيات الإلكترونيات",
+                        "code": "CSE112",
+                        "credits": 2,
+                        "prerequisite": "CSE111",
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-4-icf325",
+                        "nameAr": "أسس القانون",
+                        "nameEn": "أسس القانون",
+                        "code": "ICF325*",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-5-icf215",
+                        "nameAr": "أدبيات الحاسوب والإنترنت",
+                        "nameEn": "أدبيات الحاسوب والإنترنت",
+                        "code": "ICF215",
+                        "credits": 2,
+                        "prerequisite": "URQ111 + URQ115",
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-6-icf413",
+                        "nameAr": "إدارة الشركات",
+                        "nameEn": "إدارة الشركات",
+                        "code": "ICF413",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-7-icf321",
+                        "nameAr": "مدخل إلى المحاسبة والتمويل",
+                        "nameEn": "مدخل إلى المحاسبة والتمويل",
+                        "code": "ICF321",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-8-icf226",
+                        "nameAr": "مدخل إلى الأعمال",
+                        "nameEn": "مدخل إلى الأعمال",
+                        "code": "ICF226",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-9-icf315",
+                        "nameAr": "مدخل إلى الاقتصاد",
+                        "nameEn": "مدخل إلى الاقتصاد",
+                        "code": "ICF315",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-10-icf224",
+                        "nameAr": "مدخل إلى التسويق",
+                        "nameEn": "مدخل إلى التسويق",
+                        "code": "ICF224",
+                        "credits": 2,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }, {
+                        "id": "faculty-elective-11-icf211",
+                        "nameAr": "اللغة الإنكليزية التخصصية (2)",
+                        "nameEn": "اللغة الإنكليزية التخصصية (2)",
+                        "code": "ICF211",
+                        "credits": 2,
+                        "prerequisite": "ICF121",
+                        "categoryLabel": "متطلبات الكلية الاختيارية"
+                    }]
+                }]
+            }, {
+                "id": "cie-compulsory",
+                "category": "department",
+                "major": "cie",
+                "titleAr": "متطلبات هندسة الاتصالات والمعلومات الإجبارية",
+                "titleEn": "Compulsory Information & Communications Engineering",
+                "subgroups": [{
+                    "id": "cie-compulsory-list",
+                    "reqType": "compulsory",
+                    "titleAr": "متطلبات هندسة الاتصالات والمعلومات الإجبارية",
+                    "titleEn": "Compulsory Information & Communications Engineering",
+                    "courses": [{
+                        "id": "cie-compulsory-1-swe219",
+                        "nameAr": "الخوارزميات وبنى المعطيات",
+                        "nameEn": "الخوارزميات وبنى المعطيات",
+                        "code": "SWE219",
+                        "credits": 4,
+                        "prerequisite": "SWE121",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-2-cie415",
+                        "nameAr": "الاتصالات التماثلية",
+                        "nameEn": "الاتصالات التماثلية",
+                        "code": "CIE415",
+                        "credits": 4,
+                        "prerequisite": "CIE326",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-3-swe322",
+                        "nameAr": "الذكاء الصنعي والشبكات العصبونية",
+                        "nameEn": "الذكاء الصنعي والشبكات العصبونية",
+                        "code": "SWE322",
+                        "credits": 3,
+                        "prerequisite": "SWE219 + MAT311",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-4-cie511",
+                        "nameAr": "شبكات الاتصالات",
+                        "nameEn": "شبكات الاتصالات",
+                        "code": "CIE511",
+                        "credits": 3,
+                        "prerequisite": "CIE423 + CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-5-cie411",
+                        "nameAr": "شبكات الحاسوب (1)",
+                        "nameEn": "شبكات الحاسوب (1)",
+                        "code": "CIE411",
+                        "credits": 3,
+                        "prerequisite": "CIE324",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-6-cse223",
+                        "nameAr": "بنية الحاسوب وتنظيمه",
+                        "nameEn": "بنية الحاسوب وتنظيمه",
+                        "code": "CSE223",
+                        "credits": 4,
+                        "prerequisite": "CSE121",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-7-cie324",
+                        "nameAr": "تراسل المعطيات",
+                        "nameEn": "تراسل المعطيات",
+                        "code": "CIE324",
+                        "credits": 3,
+                        "prerequisite": "CSE121 + MAT311",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-8-cie423",
+                        "nameAr": "الاتصالات الرقمية",
+                        "nameEn": "الاتصالات الرقمية",
+                        "code": "CIE423",
+                        "credits": 3,
+                        "prerequisite": "CIE415",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-9-cse221",
+                        "nameAr": "تصميم نظم رقمية",
+                        "nameEn": "تصميم نظم رقمية",
+                        "code": "CSE221",
+                        "credits": 3,
+                        "prerequisite": "CSE121",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-10-cse225",
+                        "nameAr": "دارات كهربائية (1)",
+                        "nameEn": "دارات كهربائية (1)",
+                        "code": "CSE225",
+                        "credits": 4,
+                        "prerequisite": "PHY212 + MAT221",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-11-cse315",
+                        "nameAr": "دارات كهربائية (2)",
+                        "nameEn": "دارات كهربائية (2)",
+                        "code": "CSE315",
+                        "credits": 3,
+                        "prerequisite": "CSE225",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-12-phy221",
+                        "nameAr": "نظرية الحقول الكهرطيسية",
+                        "nameEn": "نظرية الحقول الكهرطيسية",
+                        "code": "PHY221",
+                        "credits": 3,
+                        "prerequisite": "PHY212 + MAT314",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-13-cse322",
+                        "nameAr": "دارات إلكترونية (1)",
+                        "nameEn": "دارات إلكترونية (1)",
+                        "code": "CSE322",
+                        "credits": 4,
+                        "prerequisite": "CSE317",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-14-cse413",
+                        "nameAr": "دارات إلكترونية (2)",
+                        "nameEn": "دارات إلكترونية (2)",
+                        "code": "CSE413",
+                        "credits": 3,
+                        "prerequisite": "CSE322",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-15-cse317",
+                        "nameAr": "أسس الإلكترونيات",
+                        "nameEn": "أسس الإلكترونيات",
+                        "code": "CSE317",
+                        "credits": 4,
+                        "prerequisite": "CSE315",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-16-cse211",
+                        "nameAr": "التصميم الهندسي",
+                        "nameEn": "التصميم الهندسي",
+                        "code": "CSE211",
+                        "credits": 1,
+                        "prerequisite": "CSE322",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-17-cie530",
+                        "nameAr": "أمن الشبكات والمعلومات",
+                        "nameEn": "أمن الشبكات والمعلومات",
+                        "code": "CIE530",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-18-cie326",
+                        "nameAr": "نظرية المعلومات",
+                        "nameEn": "نظرية المعلومات",
+                        "code": "CIE326",
+                        "credits": 3,
+                        "prerequisite": "MAT311",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-19-cie429",
+                        "nameAr": "مشروع ما قبل التخرج",
+                        "nameEn": "مشروع ما قبل التخرج",
+                        "code": "CIE429",
+                        "credits": 3,
+                        "prerequisite": "موافقة القسم (120 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-20-cse121",
+                        "nameAr": "تصميم الدارات المنطقية",
+                        "nameEn": "تصميم الدارات المنطقية",
+                        "code": "CSE121",
+                        "credits": 4,
+                        "prerequisite": "MAT111",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-21-mat121",
+                        "nameAr": "رياضيات (2)",
+                        "nameEn": "رياضيات (2)",
+                        "code": "MAT121",
+                        "credits": 4,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-22-mat211",
+                        "nameAr": "رياضيات (3)",
+                        "nameEn": "رياضيات (3)",
+                        "code": "MAT211",
+                        "credits": 4,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-23-mat221",
+                        "nameAr": "رياضيات (4)",
+                        "nameEn": "رياضيات (4)",
+                        "code": "MAT221",
+                        "credits": 4,
+                        "prerequisite": "MAT211",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-24-mat314",
+                        "nameAr": "رياضيات (5)",
+                        "nameEn": "رياضيات (5)",
+                        "code": "MAT314",
+                        "credits": 3,
+                        "prerequisite": "MAT221",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-25-cse515",
+                        "nameAr": "المعالجات والمتحكمات الصغرية",
+                        "nameEn": "المعالجات والمتحكمات الصغرية",
+                        "code": "CSE515",
+                        "credits": 3,
+                        "prerequisite": "CSE223",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-26-cie521",
+                        "nameAr": "شبكات الاتصال النقالة",
+                        "nameEn": "شبكات الاتصال النقالة",
+                        "code": "CIE521",
+                        "credits": 3,
+                        "prerequisite": "CIE423 + CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-27-cse428",
+                        "nameAr": "نظم التحكم الحديث",
+                        "nameEn": "نظم التحكم الحديث",
+                        "code": "CSE428",
+                        "credits": 3,
+                        "prerequisite": "CSE322",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-28-phy212",
+                        "nameAr": "الفيزياء (2)",
+                        "nameEn": "الفيزياء (2)",
+                        "code": "PHY212",
+                        "credits": 3,
+                        "prerequisite": "PHY111",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-29-mat311",
+                        "nameAr": "الاحتمالات والإحصاء",
+                        "nameEn": "الاحتمالات والإحصاء",
+                        "code": "MAT311",
+                        "credits": 3,
+                        "prerequisite": "MAT221",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-30-swe121",
+                        "nameAr": "برمجة (1)",
+                        "nameEn": "برمجة (1)",
+                        "code": "SWE121",
+                        "credits": 4,
+                        "prerequisite": "SWE111",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-31-cie529",
+                        "nameAr": "مشروع التخرج",
+                        "nameEn": "مشروع التخرج",
+                        "code": "CIE529",
+                        "credits": 5,
+                        "prerequisite": "موافقة القسم (130 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-32-cie312",
+                        "nameAr": "معالجة إشارة",
+                        "nameEn": "معالجة إشارة",
+                        "code": "CIE312",
+                        "credits": 3,
+                        "prerequisite": "MAT314",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }, {
+                        "id": "cie-compulsory-33-cie413",
+                        "nameAr": "انتشار الأمواج والهوائيات",
+                        "nameEn": "انتشار الأمواج والهوائيات",
+                        "code": "CIE413",
+                        "credits": 3,
+                        "prerequisite": "PHY221",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الإجبارية"
+                    }]
+                }]
+            }, {
+                "id": "cie-elective",
+                "category": "department",
+                "major": "cie",
+                "titleAr": "متطلبات هندسة الاتصالات والمعلومات الاختيارية",
+                "titleEn": "Elective Information & Communications Engineering",
+                "subgroups": [{
+                    "id": "cie-elective-list",
+                    "reqType": "elective",
+                    "titleAr": "متطلبات هندسة الاتصالات والمعلومات الاختيارية",
+                    "titleEn": "Elective Information & Communications Engineering",
+                    "courses": [{
+                        "id": "cie-elective-1-cie512",
+                        "nameAr": "شبكات الحاسوب (2)",
+                        "nameEn": "شبكات الحاسوب (2)",
+                        "code": "CIE512",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-2-cie522",
+                        "nameAr": "شبكات الحاسوب (3)",
+                        "nameEn": "شبكات الحاسوب (3)",
+                        "code": "CIE522",
+                        "credits": 3,
+                        "prerequisite": "CIE512",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-3-cse412",
+                        "nameAr": "الآلات الكهربائية",
+                        "nameEn": "الآلات الكهربائية",
+                        "code": "CSE412",
+                        "credits": 3,
+                        "prerequisite": "CSE315",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-4-cie514",
+                        "nameAr": "التداخل الكهرطيسي",
+                        "nameEn": "التداخل الكهرطيسي",
+                        "code": "CIE514",
+                        "credits": 3,
+                        "prerequisite": "PHY221",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-5-cie528",
+                        "nameAr": "معالجة الصور",
+                        "nameEn": "معالجة الصور",
+                        "code": "CIE528",
+                        "credits": 3,
+                        "prerequisite": "CIE312",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-6-cie518",
+                        "nameAr": "الشبكات الصناعية",
+                        "nameEn": "الشبكات الصناعية",
+                        "code": "CIE518",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-7-cie524",
+                        "nameAr": "إدارة موارد الاتصال",
+                        "nameEn": "إدارة موارد الاتصال",
+                        "code": "CIE524",
+                        "credits": 3,
+                        "prerequisite": "CIE511",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-8-cse516",
+                        "nameAr": "نظم القياس",
+                        "nameEn": "نظم القياس",
+                        "code": "CSE516",
+                        "credits": 3,
+                        "prerequisite": "CSE413",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-9-cie513",
+                        "nameAr": "النظم الميكروية",
+                        "nameEn": "النظم الميكروية",
+                        "code": "CIE513",
+                        "credits": 3,
+                        "prerequisite": "CSE413",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-10-cie532",
+                        "nameAr": "الاتصالات متعددة الأنماط",
+                        "nameEn": "الاتصالات متعددة الأنماط",
+                        "code": "CIE532",
+                        "credits": 3,
+                        "prerequisite": "CIE423",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-11-cie523",
+                        "nameAr": "إدارة الشبكات",
+                        "nameEn": "إدارة الشبكات",
+                        "code": "CIE523",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-12-mat225",
+                        "nameAr": "التحليل العددي",
+                        "nameEn": "التحليل العددي",
+                        "code": "MAT225",
+                        "credits": 3,
+                        "prerequisite": "MAT211",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-13-cie525",
+                        "nameAr": "الاتصالات الضوئية",
+                        "nameEn": "الاتصالات الضوئية",
+                        "code": "CIE525",
+                        "credits": 3,
+                        "prerequisite": "CSE317",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-14-swe531",
+                        "nameAr": "التعرف على الأشكال",
+                        "nameEn": "التعرف على الأشكال",
+                        "code": "SWE531",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-15-cse426",
+                        "nameAr": "إلكترونيات الطاقة",
+                        "nameEn": "إلكترونيات الطاقة",
+                        "code": "CSE426",
+                        "credits": 3,
+                        "prerequisite": "CSE413",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-16-swe423",
+                        "nameAr": "البرمجة (2)",
+                        "nameEn": "البرمجة (2)",
+                        "code": "SWE423",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-17-cie517",
+                        "nameAr": "الاتصالات الفضائية",
+                        "nameEn": "الاتصالات الفضائية",
+                        "code": "CIE517",
+                        "credits": 3,
+                        "prerequisite": "CIE423",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }, {
+                        "id": "cie-elective-18-cie527",
+                        "nameAr": "هندسة الحركة",
+                        "nameEn": "هندسة الحركة",
+                        "code": "CIE527",
+                        "credits": 3,
+                        "prerequisite": "CIE511",
+                        "categoryLabel": "متطلبات هندسة الاتصالات والمعلومات الاختيارية"
+                    }]
+                }]
+            }, {
+                "id": "se-compulsory",
+                "category": "department",
+                "major": "se",
+                "titleAr": "متطلبات هندسة البرمجيات الإجبارية",
+                "titleEn": "Compulsory Software Engineering",
+                "subgroups": [{
+                    "id": "se-compulsory-list",
+                    "reqType": "compulsory",
+                    "titleAr": "متطلبات هندسة البرمجيات الإجبارية",
+                    "titleEn": "Compulsory Software Engineering",
+                    "courses": [{
+                        "id": "se-compulsory-1-swe318",
+                        "nameAr": "تحليل وتصميم الخوارزميات",
+                        "nameEn": "تحليل وتصميم الخوارزميات",
+                        "code": "SWE318",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-2-swe219",
+                        "nameAr": "الخوارزميات وبنى المعطيات",
+                        "nameEn": "الخوارزميات وبنى المعطيات",
+                        "code": "SWE219",
+                        "credits": 4,
+                        "prerequisite": "SWE121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-3-swe322",
+                        "nameAr": "الذكاء الصنعي والشبكات العصبونية",
+                        "nameEn": "الذكاء الصنعي والشبكات العصبونية",
+                        "code": "SWE322",
+                        "credits": 3,
+                        "prerequisite": "SWE219 + MAT311",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-4-swe421",
+                        "nameAr": "تصميم المترجمات",
+                        "nameEn": "تصميم المترجمات",
+                        "code": "SWE421",
+                        "credits": 3,
+                        "prerequisite": "SWE315",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-5-cie411",
+                        "nameAr": "شبكات الحاسوب (1)",
+                        "nameEn": "شبكات الحاسوب (1)",
+                        "code": "CIE411",
+                        "credits": 3,
+                        "prerequisite": "CIE324",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-6-cse223",
+                        "nameAr": "بنية الحاسوب وتنظيمه",
+                        "nameEn": "بنية الحاسوب وتنظيمه",
+                        "code": "CSE223",
+                        "credits": 4,
+                        "prerequisite": "CSE121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-7-cie324",
+                        "nameAr": "تراسل المعطيات",
+                        "nameEn": "تراسل المعطيات",
+                        "code": "CIE324",
+                        "credits": 3,
+                        "prerequisite": "CSE121 + MAT311",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-8-swe224",
+                        "nameAr": "قواعد المعطيات (1)",
+                        "nameEn": "قواعد المعطيات (1)",
+                        "code": "SWE224",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-9-swe321",
+                        "nameAr": "قواعد المعطيات (2)",
+                        "nameEn": "قواعد المعطيات (2)",
+                        "code": "SWE321",
+                        "credits": 3,
+                        "prerequisite": "SWE224",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-10-ise315",
+                        "nameAr": "تحليل وتصميم نظم المعلومات",
+                        "nameEn": "تحليل وتصميم نظم المعلومات",
+                        "code": "ISE315",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-11-swe215",
+                        "nameAr": "تقانات الإنترنت وبرمجة الوب",
+                        "nameEn": "تقانات الإنترنت وبرمجة الوب",
+                        "code": "SWE215",
+                        "credits": 3,
+                        "prerequisite": "SWE224",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-12-swe429",
+                        "nameAr": "مشروع ما قبل التخرج",
+                        "nameEn": "مشروع ما قبل التخرج",
+                        "code": "SWE429",
+                        "credits": 3,
+                        "prerequisite": "موافقة القسم (120 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-13-cse121",
+                        "nameAr": "تصميم الدارات المنطقية",
+                        "nameEn": "تصميم الدارات المنطقية",
+                        "code": "CSE121",
+                        "credits": 4,
+                        "prerequisite": "MAT111",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-14-mat121",
+                        "nameAr": "رياضيات (2)",
+                        "nameEn": "رياضيات (2)",
+                        "code": "MAT121",
+                        "credits": 4,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-15-mat211",
+                        "nameAr": "رياضيات (3)",
+                        "nameEn": "رياضيات (3)",
+                        "code": "MAT211",
+                        "credits": 4,
+                        "prerequisite": null,
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-16-mat221",
+                        "nameAr": "رياضيات (4)",
+                        "nameEn": "رياضيات (4)",
+                        "code": "MAT221",
+                        "credits": 4,
+                        "prerequisite": "MAT211",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-17-mat225",
+                        "nameAr": "التحليل العددي",
+                        "nameEn": "التحليل العددي",
+                        "code": "MAT225",
+                        "credits": 3,
+                        "prerequisite": "MAT211",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-18-swe417",
+                        "nameAr": "نظم التشغيل (1)",
+                        "nameEn": "نظم التشغيل (1)",
+                        "code": "SWE417",
+                        "credits": 3,
+                        "prerequisite": "SWE311",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-19-mat325",
+                        "nameAr": "بحوث العمليات",
+                        "nameEn": "بحوث العمليات",
+                        "code": "MAT325",
+                        "credits": 3,
+                        "prerequisite": "MAT311 + MAT121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-20-mat311",
+                        "nameAr": "الاحتمالات والإحصاء",
+                        "nameEn": "الاحتمالات والإحصاء",
+                        "code": "MAT311",
+                        "credits": 3,
+                        "prerequisite": "MAT221",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-21-swe121",
+                        "nameAr": "البرمجة (1)",
+                        "nameEn": "البرمجة (1)",
+                        "code": "SWE121",
+                        "credits": 4,
+                        "prerequisite": "SWE111",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-22-swe315",
+                        "nameAr": "لغات البرمجة",
+                        "nameEn": "لغات البرمجة",
+                        "code": "SWE315",
+                        "credits": 3,
+                        "prerequisite": "SWE219 + SWE211",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-23-swe423",
+                        "nameAr": "البرمجة (2)",
+                        "nameEn": "البرمجة (2)",
+                        "code": "SWE423",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-24-swe529",
+                        "nameAr": "مشروع التخرج",
+                        "nameEn": "مشروع التخرج",
+                        "code": "SWE529",
+                        "credits": 5,
+                        "prerequisite": "موافقة القسم (130 ساعة معتمدة)",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-25-swe410",
+                        "nameAr": "هندسة البرمجيات (1)",
+                        "nameEn": "هندسة البرمجيات (1)",
+                        "code": "SWE410",
+                        "credits": 3,
+                        "prerequisite": "ISE315",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-26-swe511",
+                        "nameAr": "هندسة البرمجيات (2)",
+                        "nameEn": "هندسة البرمجيات (2)",
+                        "code": "SWE511",
+                        "credits": 3,
+                        "prerequisite": "SWE410",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-27-swe521",
+                        "nameAr": "هندسة البرمجيات (3)",
+                        "nameEn": "هندسة البرمجيات (3)",
+                        "code": "SWE521",
+                        "credits": 3,
+                        "prerequisite": "SWE410",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-28-swe311",
+                        "nameAr": "برمجة النظم",
+                        "nameEn": "برمجة النظم",
+                        "code": "SWE311",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }, {
+                        "id": "se-compulsory-29-swe211",
+                        "nameAr": "نظرية الاحتساب",
+                        "nameEn": "نظرية الاحتساب",
+                        "code": "SWE211",
+                        "credits": 3,
+                        "prerequisite": "MAT111 + SWE121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الإجبارية"
+                    }]
+                }]
+            }, {
+                "id": "se-elective",
+                "category": "department",
+                "major": "se",
+                "titleAr": "متطلبات هندسة البرمجيات الاختيارية",
+                "titleEn": "Elective Software Engineering",
+                "subgroups": [{
+                    "id": "se-elective-list",
+                    "reqType": "elective",
+                    "titleAr": "متطلبات هندسة البرمجيات الاختيارية",
+                    "titleEn": "Elective Software Engineering",
+                    "courses": [{
+                        "id": "se-elective-1-cie512",
+                        "nameAr": "شبكات الحاسوب (2)",
+                        "nameEn": "شبكات الحاسوب (2)",
+                        "code": "CIE512",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-2-cie522",
+                        "nameAr": "شبكات الحاسوب (3)",
+                        "nameEn": "شبكات الحاسوب (3)",
+                        "code": "CIE522",
+                        "credits": 3,
+                        "prerequisite": "CIE512",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-3-swe534",
+                        "nameAr": "التنقيب عن المعطيات",
+                        "nameEn": "التنقيب عن المعطيات",
+                        "code": "SWE534",
+                        "credits": 3,
+                        "prerequisite": "SWE321",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-4-swe518",
+                        "nameAr": "النظم المساعدة في اتخاذ القرار",
+                        "nameEn": "النظم المساعدة في اتخاذ القرار",
+                        "code": "SWE518",
+                        "credits": 3,
+                        "prerequisite": "SWE318",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-5-cse221",
+                        "nameAr": "تصميم نظم رقمية",
+                        "nameEn": "تصميم نظم رقمية",
+                        "code": "CSE221",
+                        "credits": 3,
+                        "prerequisite": "CSE121 + SWE121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-6-swe526",
+                        "nameAr": "النظم الموزعة",
+                        "nameEn": "النظم الموزعة",
+                        "code": "SWE526",
+                        "credits": 3,
+                        "prerequisite": "SWE417",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-7-swe533",
+                        "nameAr": "الخوارزميات الوراثية",
+                        "nameEn": "الخوارزميات الوراثية",
+                        "code": "SWE533",
+                        "credits": 3,
+                        "prerequisite": "SWE318",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-8-swe532",
+                        "nameAr": "معالجة الصورة والفيديو",
+                        "nameEn": "معالجة الصورة والفيديو",
+                        "code": "SWE532",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-9-swe529",
+                        "nameAr": "نظم البحث الذكية",
+                        "nameEn": "نظم البحث الذكية",
+                        "code": "SWE529*",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-10-swe415",
+                        "nameAr": "مدخل إلى البيانيات",
+                        "nameEn": "مدخل إلى البيانيات",
+                        "code": "SWE415",
+                        "credits": 3,
+                        "prerequisite": "MAT221 + SWE121",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-11-swe515",
+                        "nameAr": "نظم المعرفة",
+                        "nameEn": "نظم المعرفة",
+                        "code": "SWE515",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-12-swe517",
+                        "nameAr": "استكشاف المعرفة",
+                        "nameEn": "استكشاف المعرفة",
+                        "code": "SWE517",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-13-swe535",
+                        "nameAr": "التخاطب البشري الحاسوبي",
+                        "nameEn": "التخاطب البشري الحاسوبي",
+                        "code": "SWE535",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-14-cse515",
+                        "nameAr": "المعالجات والمتحكمات الصغرية",
+                        "nameEn": "المعالجات والمتحكمات الصغرية",
+                        "code": "CSE515",
+                        "credits": 3,
+                        "prerequisite": "CSE223",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-15-swe425",
+                        "nameAr": "النمذجة والمحاكاة",
+                        "nameEn": "النمذجة والمحاكاة",
+                        "code": "SWE425",
+                        "credits": 3,
+                        "prerequisite": "MAT311 + SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-16-swe514",
+                        "nameAr": "النظم متعددة الأنماط",
+                        "nameEn": "النظم متعددة الأنماط",
+                        "code": "SWE514",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-17-swe516",
+                        "nameAr": "معالجة اللغات الطبيعية",
+                        "nameEn": "معالجة اللغات الطبيعية",
+                        "code": "SWE516",
+                        "credits": 3,
+                        "prerequisite": "SWE318",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-18-cie523",
+                        "nameAr": "إدارة الشبكات",
+                        "nameEn": "إدارة الشبكات",
+                        "code": "CIE523",
+                        "credits": 3,
+                        "prerequisite": "CIE411",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-19-swe530",
+                        "nameAr": "الشبكات العصبونية",
+                        "nameEn": "الشبكات العصبونية",
+                        "code": "SWE530",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-20-swe513",
+                        "nameAr": "نظم التشغيل (2)",
+                        "nameEn": "نظم التشغيل (2)",
+                        "code": "SWE513",
+                        "credits": 3,
+                        "prerequisite": "SWE417",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-21-swe524",
+                        "nameAr": "البرمجة المتوازية",
+                        "nameEn": "البرمجة المتوازية",
+                        "code": "SWE524",
+                        "credits": 3,
+                        "prerequisite": "SWE417",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-22-swe531",
+                        "nameAr": "التعرف على الأشكال",
+                        "nameEn": "التعرف على الأشكال",
+                        "code": "SWE531",
+                        "credits": 3,
+                        "prerequisite": "SWE322",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-23-swe525",
+                        "nameAr": "نظم الزمن الحقيقي",
+                        "nameEn": "نظم الزمن الحقيقي",
+                        "code": "SWE525",
+                        "credits": 3,
+                        "prerequisite": "SWE417",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-24-swe527",
+                        "nameAr": "أمن النظم",
+                        "nameEn": "أمن النظم",
+                        "code": "SWE527",
+                        "credits": 3,
+                        "prerequisite": "SWE417",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }, {
+                        "id": "se-elective-25-swe528",
+                        "nameAr": "الحقيقة الافتراضية",
+                        "nameEn": "الحقيقة الافتراضية",
+                        "code": "SWE528",
+                        "credits": 3,
+                        "prerequisite": "SWE219",
+                        "categoryLabel": "متطلبات هندسة البرمجيات الاختيارية"
+                    }]
+                }]
+            }];
+
+            var studentMajor = null;
+            try {
+                studentMajor = localStorage.getItem('yarmex-student-major');
+            } catch (error) {
+                console.warn('YARMEX: Unable to read the saved student major.', error);
+            }
+            if (studentMajor !== 'se' && studentMajor !== 'cie') studentMajor = null;
+
+            // Keep the four shared groups and only the two groups belonging to the saved major.
+            var CURRICULUM_GROUPS = studentMajor ?
+                ALL_CURRICULUM_GROUPS.filter(function(group) {
+                    return !group.major || group.major === studentMajor;
+                }) : [];
+
+            var ALL_COURSES = [];
+            CURRICULUM_GROUPS.forEach(function(grp) {
+                grp.subgroups.forEach(function(sub) {
+                    sub.courses.forEach(function(c) {
+                        ALL_COURSES.push(c);
+                    });
+                });
+            });
+
+            function createExpandedGroups(expanded) {
+                var state = {};
+                CURRICULUM_GROUPS.forEach(function(group) {
+                    state[group.id] = !!expanded;
+                });
+                return state;
+            }
+            var expandedGroups = createExpandedGroups(true);
+            var selectedIds = [];
+
+            // استعادة المقررات المحفوظة عند فتح الصفحة
+            try {
+                var savedSelection = JSON.parse(
+                    localStorage.getItem('yarmex-selected-courses')
+                );
+
+                if (
+                    savedSelection &&
+                    savedSelection.major === studentMajor &&
+                    Array.isArray(savedSelection.courses)
+                ) {
+                    selectedIds = savedSelection.courses
+                        .map(function(course) {
+                            return course.id;
+                        })
+                        .filter(function(id) {
+                            return ALL_COURSES.some(function(course) {
+                                return course.id === id;
+                            });
+                        });
+                }
+            } catch (error) {
+                console.error(
+                    'YARMEX: Unable to restore selected courses.',
+                    error
+                );
+            }
+
+            var activeCategory = 'all';
+            var activeReqType = 'all';
+            var searchQuery = '';
+
+            var catalogEl = document.getElementById('catalog-container');
+            var majorHeader = document.getElementById('major-label-header');
+            var majorBadge = document.getElementById('major-label-badge');
+            var pageDescription = document.querySelector('main section p');
+            var departmentCategoryFilter = document.getElementById('department-category-filter');
+
+            function getPageLanguage() {
+                try {
+                    if (window.YARMEX && typeof window.YARMEX.getLanguage === 'function') return window.YARMEX.getLanguage();
+                    return localStorage.getItem('yarmex-language') || document.documentElement.lang || 'ar';
+                } catch (error) {
+                    return document.documentElement.lang || 'ar';
+                }
+            }
+
+            function isEnglishPage() {
+                return getPageLanguage() === 'en';
+            }
+
+            function pageText(ar, en) {
+                return isEnglishPage() ? en : ar;
+            }
+
+            function updateStaticTranslations() {
+                var en = isEnglishPage();
+                var set = function(selector, ar, english) {
+                    var el = document.querySelector(selector);
+                    if (el) el.textContent = en ? english : ar;
+                };
+                set('nav[aria-label="التنقل الرئيسي"] a', 'الرئيسية', 'Home');
+                set('nav[aria-label="التنقل الرئيسي"] span', 'اختيار المقررات', 'Course Selection');
+                set('.yarmex-language-switch button[data-language="ar"]', 'AR', 'AR');
+                set('.yarmex-language-switch button[data-language="en"]', 'EN', 'EN');
+                set('a[href="../index.html"] span.font-label', 'المنصة الجامعية الذكية', 'Smart Academic University Platform');
+                var pageHeading = document.querySelector('main h1');
+                if (pageHeading) pageHeading.innerHTML = en ? 'Choose Your Courses <span class="text-champagne-gold">for This Semester</span>' : 'اختر مقرراتك <span class="text-champagne-gold">لهذا الفصل الدراسي</span>';
+                set('main section p', 'حدد المقررات التي تدرسها حالياً من الخطة الدراسية الخاصة بتخصصك، مع إمكانية الاختيار من متطلبات الجامعة والكلية والتخصص.', 'Select the courses you are currently taking from your major study plan, including university, faculty, and major requirements.');
+                set('section[aria-label="دليل الخطة الدراسية لتخصص الطالب"] label[for="course-search"]', 'البحث عن مقرر', 'Search for a course');
+                var search = document.getElementById('course-search');
+                if (search) search.placeholder = pageText('ابحث عن مقرر بالاسم العربي أو الإنجليزي أو الرمز...', 'Search by course name in Arabic or English, or by course code...');
+                set('#category-filters + span', 'التصنيف الأكاديمي', 'Academic Category');
+
+                var categoryFilters = document.querySelector('#category-filters');
+                var categoryLabel = categoryFilters ? categoryFilters.previousElementSibling : null;
+
+                if (categoryLabel) categoryLabel.textContent = pageText('التصنيف الأكاديمي', 'Academic Category');
+
+                var categoryNames = {
+                    all: ['جميع التصنيفات', 'All Categories'],
+                    university: ['متطلبات الجامعة', 'University Requirements'],
+                    faculty: ['متطلبات الكلية', 'Faculty Requirements']
+                };
+                document.querySelectorAll('.filter-category').forEach(function(btn) {
+                    var key = btn.getAttribute('data-category');
+                    if (categoryNames[key]) btn.textContent = pageText(categoryNames[key][0], categoryNames[key][1]);
+                });
+                var typeFilters = document.querySelector('#type-filters');
+                var typeLabel = typeFilters ? typeFilters.previousElementSibling : null;
+                if (typeLabel) typeLabel.textContent = pageText('نوع المتطلب', 'Requirement Type');
+                var typeNames = {
+                    all: ['الكل', 'All'],
+                    compulsory: ['إجباري', 'Compulsory'],
+                    elective: ['اختياري', 'Elective']
+                };
+                document.querySelectorAll('.filter-type').forEach(function(btn) {
+                    var key = btn.getAttribute('data-reqtype');
+                    if (typeNames[key]) btn.textContent = pageText(typeNames[key][0], typeNames[key][1]);
+                });
+                set('#expand-all-btn', 'توسيع الكل', 'Expand All');
+                set('#collapse-all-btn', 'طي الكل', 'Collapse All');
+                set('#no-results-state h2', 'لا توجد مقررات مطابقة لبحثك', 'No courses match your search');
+                set('#no-results-state p', 'جرّب البحث بكلمة مختلفة أو أعد ضبط فلاتر التصنيف ونوع المتطلب لعرض جميع مقررات الخطة.', 'Try a different search term or reset the category and requirement filters to view all courses.');
+                set('#reset-filters-btn span', 'إعادة ضبط الفلاتر', 'Reset Filters');
+                set('#selected-panel-title', 'مقرراتي المختارة', 'My Selected Courses');
+                set('#selected-empty p:first-of-type', 'لم تقم باختيار أي مقرر بعد', 'You have not selected any courses yet');
+                set('#selected-empty p:last-of-type', 'يمكنك اختيار مقررات من أي تصنيف أو مستوى بحرية لتمثيل فصلك الدراسي الحالي.', 'You can freely select courses from any category or level to represent your current semester.');
+                set('#confirm-courses-btn span[data-design-text-token]', 'تأكيد المقررات والمتابعة', 'Confirm Courses & Continue');
+                set('#clear-selection-btn span[data-design-text-token]', 'مسح الاختيارات', 'Clear Selection');
+                var noMajor = document.querySelector('#catalog-container > div[data-no-major]');
+                if (noMajor) noMajor.textContent = pageText('لم يتم العثور على التخصص المحفوظ. يرجى العودة إلى صفحة إنشاء الحساب واختيار التخصص أولاً.', 'The saved major was not found. Please return to registration and select your major first.');
+            }
+
+            function updateMajorLabels() {
+                var lang = getPageLanguage();
+                var isEnglish = lang === 'en';
+
+                var majorNames = {
+                    se: {
+                        ar: 'هندسة البرمجيات',
+                        en: 'Software Engineering'
+                    },
+                    cie: {
+                        ar: 'هندسة الاتصالات والمعلومات',
+                        en: 'Information & Communications Engineering'
+                    }
+                };
+
+                var selectedMajor = studentMajor ?
+                    majorNames[studentMajor] :
+                    null;
+
+                var majorText = selectedMajor ?
+                    (isEnglish ? selectedMajor.en : selectedMajor.ar) :
+                    (isEnglish ? 'Major not specified' : 'التخصص غير محدد');
+
+                if (majorHeader) {
+                    majorHeader.textContent = majorText;
+                }
+
+                if (majorBadge) {
+                    majorBadge.textContent = majorText;
+                }
+
+                if (departmentCategoryFilter) {
+                    departmentCategoryFilter.textContent = selectedMajor ?
+                        majorText :
+                        (isEnglish ? 'Department Requirements' : 'متطلبات التخصص');
+                }
+
+                if (pageDescription) {
+                    pageDescription.textContent = isEnglish ?
+                        'Select the courses you are currently studying from your major study plan, including university, faculty, and major requirements.' :
+                        'حدد المقررات التي تدرسها حالياً من الخطة الدراسية الخاصة بتخصصك، مع إمكانية الاختيار من متطلبات الجامعة والكلية والتخصص.';
+                }
+            }
+            updateMajorLabels();
+
+            if (!studentMajor) {
+                var noMajorMessageAr = 'لم يتم العثور على التخصص المحفوظ. يرجى العودة إلى صفحة إنشاء الحساب واختيار التخصص أولاً.';
+                var noMajorMessageEn = 'The saved major was not found. Please return to registration and select your major first.';
+                catalogEl.innerHTML = '<div data-no-major class="rounded-xl bg-navy-card border border-champagne-gold/50 p-6 text-center text-soft-light-gray">' + pageText(noMajorMessageAr, noMajorMessageEn) + '</div>';
+                var confirmDisabled = document.getElementById('confirm-courses-btn');
+                if (confirmDisabled) confirmDisabled.disabled = true;
+                updateStaticTranslations();
+                document.addEventListener('yarmex-language-changed', function() {
+                    updateStaticTranslations();
+                    var messageEl = catalogEl.querySelector('[data-no-major]');
+                    if (messageEl) messageEl.textContent = pageText(noMajorMessageAr, noMajorMessageEn);
+                });
+                return;
+            }
+            var noResultsEl = document.getElementById('no-results-state');
+            var selectedListEl = document.getElementById('selected-list');
+            var selectedEmptyEl = document.getElementById('selected-empty');
+            var selectedCounterEl = document.getElementById('selected-counter');
+            var selectedCreditsEl = document.getElementById('selected-credits');
+            var searchInput = document.getElementById('course-search');
+            var confirmFeedback = document.getElementById('confirm-feedback');
+
+            function toggleCourse(courseId) {
+                var idx = selectedIds.indexOf(courseId);
+                if (idx === -1) {
+                    selectedIds.push(courseId);
+                } else {
+                    selectedIds.splice(idx, 1);
+                }
+                if (confirmFeedback) confirmFeedback.classList.add('hidden');
+                renderCatalog();
+                renderSelectedPanel();
+            }
+
+            function renderSelectedPanel() {
+                var totalCredits = 0;
+                selectedIds.forEach(function(id) {
+                    var c = ALL_COURSES.find(function(item) {
+                        return item.id === id;
+                    });
+                    if (c) totalCredits += c.credits;
+                });
+
+                selectedCounterEl.textContent = pageText('عدد المقررات المختارة: ', 'Selected courses: ') + selectedIds.length;
+                selectedCreditsEl.textContent = totalCredits + pageText(' ساعة معتمدة', ' credit hours');
+
+                if (selectedIds.length === 0) {
+                    selectedEmptyEl.classList.remove('hidden');
+                    selectedListEl.classList.add('hidden');
+                    selectedListEl.innerHTML = '';
+                    return;
+                }
+                selectedEmptyEl.classList.add('hidden');
+                selectedListEl.classList.remove('hidden');
+
+                var html = '';
+                selectedIds.forEach(function(id) {
+                    var course = ALL_COURSES.find(function(c) {
+                        return c.id === id;
+                    });
+                    if (!course) return;
+                    html +=
+                        '<li class="flex items-center justify-between gap-3 p-3 rounded-lg bg-midnight-blue border border-outline-variant">' +
+                        '<div class="min-w-0">' +
+                        '<p data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white truncate">' + getCourseDisplayName(course) + '</p>' + '<p data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">' +
+                        '<span class="font-mono text-champagne-gold" dir="ltr">' + course.code + '</span>' +
+                        ' · ' + course.credits + (isEnglishPage() ? ' credit hours' : ' ساعات معتمدة') +
+                        '</p>' +
+                        '</div>' +
+                        '<button type="button" data-remove-id="' + course.id + '" aria-label="' + (isEnglishPage() ? 'Remove ' + getCourseDisplayName(course) : 'إزالة ' + course.nameAr) + '" class="shrink-0 w-8 h-8 rounded-sm bg-navy-card border border-outline-variant flex items-center justify-center text-soft-light-gray hover:text-champagne-gold hover:border-champagne-gold/50 transition-colors duration-state-change ease-state-change">' +
+                        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>' +
+                        '</button>' +
+                        '</li>';
+                });
+                selectedListEl.innerHTML = html;
+
+                selectedListEl.querySelectorAll('[data-remove-id]').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        toggleCourse(btn.getAttribute('data-remove-id'));
+                    });
+                });
+            }
+            /* =====================================================
+               YARMEX — COURSE NAMES TRANSLATION DICTIONARY
+               Arabic / English
+            ===================================================== */
+
+            var COURSE_TRANSLATIONS = {
+
+                // University Requirements
+                'مهارات اللغة العربية': 'Arabic Language Skills',
+                'الحضارة العربية': 'Arab Civilization',
+                'مهارات الحاسوب (1)': 'Computer Skills (1)',
+                'مهارات الحاسوب (2)': 'Computer Skills (2)',
+                'مهارات الكتابة باللغة الإنكليزية (1)': 'English Writing Skills (1)',
+                'مهارات التواصل والفكر الناقد': 'Communication and Critical Thinking Skills',
+                'مهارات الكتابة باللغة الإنكليزية (2)': 'English Writing Skills (2)',
+                'مقدمة في علوم البيئة': 'Introduction to Environmental Science',
+                'مقدمة في علم النفس': 'Introduction to Psychology',
+                'تاريخ العرب الحديث': 'Modern Arab History',
+                'التربية البدنية': 'Physical Education',
+                'لغة أجنبية ثانية': 'Second Foreign Language',
+
+                // Faculty Requirements
+                'مدخل إلى الخوارزميات والبرمجة': 'Introduction to Algorithms and Programming',
+                'رياضيات (1)': 'Mathematics (1)',
+                'فيزياء (1)': 'Physics (1)',
+                'إدارة المشاريع': 'Project Management',
+                'أسس الوثوقية والنوعية': 'Fundamentals of Reliability and Quality',
+                'اللغة الإنكليزية التخصصية (1)': 'English for Specific Purposes (1)',
+                'مشروع تطبيقي': 'Applied Project',
+                'أساسيات الكهرباء': 'Fundamentals of Electricity',
+                'أساسيات الإلكترونيات': 'Fundamentals of Electronics',
+                'أسس القانون': 'Fundamentals of Law',
+                'أدبيات الحاسوب والإنترنت': 'Computer and Internet Literacy',
+                'إدارة الشركات': 'Business Management',
+                'مدخل إلى المحاسبة والتمويل': 'Introduction to Accounting and Finance',
+                'مدخل إلى الأعمال': 'Introduction to Business',
+                'مدخل إلى الاقتصاد': 'Introduction to Economics',
+                'مدخل إلى التسويق': 'Introduction to Marketing',
+                'اللغة الإنكليزية التخصصية (2)': 'English for Specific Purposes (2)',
+
+                // Shared and Major Courses
+                'الخوارزميات وبنى المعطيات': 'Algorithms and Data Structures',
+                'الذكاء الصنعي والشبكات العصبونية': 'Artificial Intelligence and Neural Networks',
+                'شبكات الاتصالات': 'Communication Networks',
+                'شبكات الحاسوب (1)': 'Computer Networks (1)',
+                'بنية الحاسوب وتنظيمه': 'Computer Architecture and Organization',
+                'تراسل المعطيات': 'Data Communications',
+                'الاتصالات الرقمية': 'Digital Communications',
+                'تصميم نظم رقمية': 'Digital Systems Design',
+                'دارات كهربائية (1)': 'Electrical Circuits (1)',
+                'دارات كهربائية (2)': 'Electrical Circuits (2)',
+                'نظرية الحقول الكهرطيسية': 'Electromagnetic Field Theory',
+                'دارات إلكترونية (1)': 'Electronic Circuits (1)',
+                'دارات إلكترونية (2)': 'Electronic Circuits (2)',
+                'أسس الإلكترونيات': 'Fundamentals of Electronics',
+                'التصميم الهندسي': 'Engineering Design',
+                'أمن الشبكات والمعلومات': 'Network and Information Security',
+                'نظرية المعلومات': 'Information Theory',
+                'مشروع ما قبل التخرج': 'Pre-Graduation Project',
+                'تصميم الدارات المنطقية': 'Logic Circuit Design',
+                'رياضيات (2)': 'Mathematics (2)',
+                'رياضيات (3)': 'Mathematics (3)',
+                'رياضيات (4)': 'Mathematics (4)',
+                'رياضيات (5)': 'Mathematics (5)',
+                'المعالجات والمتحكمات الصغرية': 'Microprocessors and Microcontrollers',
+                'شبكات الاتصال النقالة': 'Mobile Communication Networks',
+                'نظم التحكم الحديث': 'Modern Control Systems',
+                'الفيزياء (2)': 'Physics (2)',
+                'الاحتمالات والإحصاء': 'Probability and Statistics',
+                'برمجة (1)': 'Programming (1)',
+                'مشروع التخرج': 'Graduation Project',
+                'معالجة إشارة': 'Signal Processing',
+                'انتشار الأمواج والهوائيات': 'Wave Propagation and Antennas',
+
+                // Information and Communications Engineering
+                'الاتصالات التماثلية': 'Analog Communications',
+                'شبكات الحاسوب (2)': 'Computer Networks (2)',
+                'شبكات الحاسوب (3)': 'Computer Networks (3)',
+                'الآلات الكهربائية': 'Electrical Machines',
+                'التداخل الكهرطيسي': 'Electromagnetic Interference',
+                'معالجة الصور': 'Image Processing',
+                'الشبكات الصناعية': 'Industrial Networks',
+                'إدارة موارد الاتصال': 'Communication Resource Management',
+                'نظم القياس': 'Measurement Systems',
+                'النظم الميكروية': 'Microwave Systems',
+                'الاتصالات متعددة الأنماط': 'Multimode Communications',
+                'إدارة الشبكات': 'Network Management',
+                'التحليل العددي': 'Numerical Analysis',
+                'الاتصالات الضوئية': 'Optical Communications',
+                'التعرف على الأشكال': 'Pattern Recognition',
+                'إلكترونيات الطاقة': 'Power Electronics',
+                'البرمجة (2)': 'Programming (2)',
+                'الاتصالات الفضائية': 'Satellite Communications',
+                'هندسة الحركة': 'Traffic Engineering',
+
+                // Software Engineering
+                'تحليل وتصميم الخوارزميات': 'Algorithm Analysis and Design',
+                'تصميم المترجمات': 'Compiler Design',
+                'قواعد المعطيات (1)': 'Database Systems (1)',
+                'قواعد المعطيات (2)': 'Database Systems (2)',
+                'تحليل وتصميم نظم المعلومات': 'Information Systems Analysis and Design',
+                'تقانات الإنترنت وبرمجة الوب': 'Internet Technologies and Web Programming',
+                'نظم التشغيل (1)': 'Operating Systems (1)',
+                'بحوث العمليات': 'Operations Research',
+                'لغات البرمجة': 'Programming Languages',
+                'هندسة البرمجيات (1)': 'Software Engineering (1)',
+                'هندسة البرمجيات (2)': 'Software Engineering (2)',
+                'هندسة البرمجيات (3)': 'Software Engineering (3)',
+                'برمجة النظم': 'Systems Programming',
+                'نظرية الاحتساب': 'Theory of Computation',
+                'التنقيب عن المعطيات': 'Data Mining',
+                'النظم المساعدة في اتخاذ القرار': 'Decision Support Systems',
+                'النظم الموزعة': 'Distributed Systems',
+                'الخوارزميات الوراثية': 'Genetic Algorithms',
+                'معالجة الصورة والفيديو': 'Image and Video Processing',
+                'نظم البحث الذكية': 'Intelligent Search Systems',
+                'مدخل إلى البيانيات': 'Introduction to Computer Graphics',
+                'نظم المعرفة': 'Knowledge Systems',
+                'استكشاف المعرفة': 'Knowledge Discovery',
+                'التخاطب البشري الحاسوبي': 'Human-Computer Interaction',
+                'النمذجة والمحاكاة': 'Modeling and Simulation',
+                'النظم متعددة الأنماط': 'Multimodal Systems',
+                'معالجة اللغات الطبيعية': 'Natural Language Processing',
+                'الشبكات العصبونية': 'Neural Networks',
+                'نظم التشغيل (2)': 'Operating Systems (2)',
+                'البرمجة المتوازية': 'Parallel Programming',
+                'نظم الزمن الحقيقي': 'Real-Time Systems',
+                'أمن النظم': 'Systems Security',
+                'الحقيقة الافتراضية': 'Virtual Reality',
+                'البرمجة (1)': 'Programming (1)'
+            };
+
+
+            /* =====================================================
+               COURSE DISPLAY NAME
+            ===================================================== */
+
+            function getCourseDisplayName(course) {
+                if (!isEnglishPage()) {
+                    return course.nameAr;
+                }
+
+                return COURSE_TRANSLATIONS[course.nameAr] ||
+                    course.nameEn ||
+                    course.nameAr;
+            }
+
+            function renderCatalog() {
+                var q = searchQuery.trim().toLowerCase();
+                var totalMatches = 0;
+                var html = '';
+
+                CURRICULUM_GROUPS.forEach(function(group) {
+                    if (activeCategory !== 'all' && group.category !== activeCategory) return;
+
+                    var matchingSubgroups = [];
+                    var groupCount = 0;
+
+                    group.subgroups.forEach(function(sub) {
+                        if (activeReqType !== 'all' && sub.reqType !== activeReqType) return;
+                        var filteredCourses = sub.courses.filter(function(c) {
+                            return !q ||
+                                c.nameAr.toLowerCase().indexOf(q) !== -1 ||
+                                c.nameEn.toLowerCase().indexOf(q) !== -1 ||
+                                getCourseDisplayName(c).toLowerCase().indexOf(q) !== -1 ||
+                                c.code.toLowerCase().indexOf(q) !== -1 ||
+                                c.categoryLabel.toLowerCase().indexOf(q) !== -1;
+                        });
+                        if (filteredCourses.length > 0) {
+                            groupCount += filteredCourses.length;
+                            totalMatches += filteredCourses.length;
+                            matchingSubgroups.push({
+                                sub: sub,
+                                courses: filteredCourses
+                            });
+                        }
+                    });
+
+                    if (matchingSubgroups.length === 0) return;
+
+                    var isOpen = !!expandedGroups[group.id];
+                    html += '<section class="rounded-xl bg-navy-card/85 border border-outline-variant overflow-hidden shadow-[0_16px_40px_-12px_rgba(4,10,30,0.55)]">';
+
+                    // Expandable Category Header
+                    html +=
+                        '<button type="button" data-toggle-group="' + group.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" class="w-full px-gutter-lg py-5 flex items-center justify-between gap-4 bg-navy-card hover:bg-midnight-blue/70 transition-colors duration-state-change ease-state-change text-right">' +
+                        '<div class="flex items-center gap-3">' +
+                        '<span class="w-2.5 h-2.5 rounded-full bg-champagne-gold shrink-0" aria-hidden="true"></span>' +
+                        '<div class="flex flex-col">' +
+                        '<h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">' + (isEnglishPage() ? group.titleEn : group.titleAr) + '</h2>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-3">' +
+                        '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-midnight-blue border border-outline-variant text-champagne-gold tabular-nums">' + groupCount + (isEnglishPage() ? (groupCount === 1 ? ' courses' : ' courses') : ' مقررات') + '</span>' +
+                        '<span class="w-8 h-8 rounded-sm bg-midnight-blue border border-outline-variant flex items-center justify-center text-pure-white">' +
+                        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + (isOpen ? 'expand_less' : 'expand_more') + '</span>' +
+                        '</span>' +
+                        '</div>' +
+                        '</button>';
+
+                    if (isOpen) {
+                        html += '<div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-8">';
+
+                        matchingSubgroups.forEach(function(entry) {
+                            var sub = entry.sub;
+                            html += '<div class="flex flex-col gap-4">';
+                            html += '<div class="flex flex-wrap items-center justify-between gap-2">';
+                            html += '<h3 data-design-text-token="label-lg" class="font-label text-label-lg text-elegant-teal">' + (isEnglishPage() ? sub.titleEn : sub.titleAr) + '</h3>';
+                            if (!isEnglishPage()) html += '<span data-design-text-token="mono-sm" dir="ltr" class="font-mono text-mono-sm text-soft-light-gray">' + sub.titleEn + '</span>';
+                            html += '</div>';
+
+                            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">';
+                            entry.courses.forEach(function(course) {
+                                var isSelected = selectedIds.indexOf(course.id) !== -1;
+                                var cardClasses = isSelected ?
+                                    'h-full text-right rounded-lg p-5 bg-primary-container/60 border border-royal-blue ring-1 ring-royal-blue/60 shadow-[0_12px_30px_-10px_rgba(49,87,200,0.35)] transition-colors transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 cursor-pointer' :
+                                    'h-full text-right rounded-lg p-5 bg-midnight-blue border border-outline-variant hover:border-royal-blue/70 hover:-translate-y-0.5 shadow-[0_12px_30px_-12px_rgba(4,10,30,0.5)] transition-colors transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 cursor-pointer';
+
+                                var btnClasses = isSelected ?
+                                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-royal-blue text-pure-white font-label text-label-sm' :
+                                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray font-label text-label-sm';
+
+                                var iconName = isSelected ? 'check_circle' : 'radio_button_unchecked';
+                                var btnLabel = isEnglishPage() ? (isSelected ? 'Selected' : 'Select Course') : (isSelected ? 'تم الاختيار' : 'اختيار المقرر');
+                                var prerequisiteValue = course.prerequisite || '';
+                                if (isEnglishPage()) {
+                                    var prerequisiteTranslations = {
+                                        '90 ساعة معتمدة': '90 completed credit hours',
+                                        'موافقة القسم (120 ساعة معتمدة)': 'Department approval (120 credit hours)',
+                                        'موافقة القسم (130 ساعة معتمدة)': 'Department approval (130 credit hours)',
+                                        'موافقة القسم (140 ساعة معتمدة)': 'Department approval (140 credit hours)',
+                                        'نهاية المستوى 3 إنكليزي': 'Completion of English Level 3'
+                                    };
+                                    prerequisiteValue = prerequisiteTranslations[prerequisiteValue] || prerequisiteValue;
+                                }
+                                var prereqText = prerequisiteValue ? (pageText('المتطلب السابق: ', 'Prerequisite: ') + prerequisiteValue) : pageText('بدون متطلب سابق', 'No prerequisite');
+                                var categoryText = isEnglishPage() ? sub.titleEn : course.categoryLabel;
+
+                                html +=
+                                    '<button type="button" data-course-id="' + course.id + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '" class="' + cardClasses + '">' +
+                                    '<div class="flex items-start justify-between gap-2 w-full">' +
+                                    '<div class="flex flex-wrap items-center gap-2">' +
+                                    '<span data-design-text-token="mono-sm" dir="ltr" class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-navy-card border border-outline-variant text-champagne-gold">' + course.code + '</span>' +
+                                    '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container tabular-nums">' + course.credits + (isEnglishPage() ? ' credits' : ' ساعات') + '</span>' +
+                                    '</div>' +
+                                    '<span class="' + btnClasses + ' shrink-0">' +
+                                    '<span class="material-symbols-outlined text-body-md" aria-hidden="true">' + iconName + '</span>' +
+                                    '<span data-design-text-token="label-sm">' + btnLabel + '</span>' +
+                                    '</span>' +
+                                    '</div>' +
+                                    '<div class="flex flex-col gap-1 w-full">' +
+                                    '<h4 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">' +
+                                    getCourseDisplayName(course) +
+                                    '</h4>' + (course.nameEn && course.nameEn !== course.nameAr ? '<p data-design-text-token="body-sm" dir="ltr" class="font-body text-body-sm text-soft-light-gray text-right">' + course.nameEn + '</p>' : '') +
+                                    '</div>' +
+                                    '<div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 w-full">' +
+                                    '<span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">' + categoryText + '</span>' +
+                                    '<span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold/90">' + prereqText + '</span>' +
+                                    '</div>' +
+                                    '</button>';
+                            });
+                            html += '</div></div>';
+                        });
+
+                        html += '</div>';
+                    }
+
+                    html += '</section>';
+                });
+
+                if (totalMatches === 0) {
+                    catalogEl.innerHTML = '';
+                    noResultsEl.classList.remove('hidden');
+                    return;
+                }
+                noResultsEl.classList.add('hidden');
+                catalogEl.innerHTML = html;
+
+                catalogEl.querySelectorAll('[data-toggle-group]').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var gid = btn.getAttribute('data-toggle-group');
+                        expandedGroups[gid] = !expandedGroups[gid];
+                        renderCatalog();
+                    });
+                });
+
+                catalogEl.querySelectorAll('[data-course-id]').forEach(function(card) {
+                    card.addEventListener('click', function() {
+                        toggleCourse(card.getAttribute('data-course-id'));
+                    });
+                });
+            }
+
+            document.querySelectorAll('.filter-category').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    activeCategory = btn.getAttribute('data-category');
+                    document.querySelectorAll('.filter-category').forEach(function(b) {
+                        var active = b === btn;
+                        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        b.className = active ?
+                            'filter-category px-3.5 py-2 rounded-md bg-royal-blue text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change' :
+                            'filter-category px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-royal-blue hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change';
+                    });
+                    renderCatalog();
+                });
+            });
+
+            document.querySelectorAll('.filter-type').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    activeReqType = btn.getAttribute('data-reqtype');
+                    document.querySelectorAll('.filter-type').forEach(function(b) {
+                        var active = b === btn;
+                        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        b.className = active ?
+                            'filter-type px-3.5 py-2 rounded-md bg-elegant-teal text-on-elegant-teal font-label text-label-sm transition-colors duration-state-change ease-state-change' :
+                            'filter-type px-3.5 py-2 rounded-md bg-midnight-blue text-soft-light-gray border border-outline-variant hover:border-elegant-teal hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change';
+                    });
+                    renderCatalog();
+                });
+            });
+
+            var expandAllBtn = document.getElementById('expand-all-btn');
+            var collapseAllBtn = document.getElementById('collapse-all-btn');
+            if (expandAllBtn) {
+                expandAllBtn.addEventListener('click', function() {
+                    expandedGroups = createExpandedGroups(true);
+                    renderCatalog();
+                });
+            }
+            if (collapseAllBtn) {
+                collapseAllBtn.addEventListener('click', function() {
+                    expandedGroups = createExpandedGroups(false);
+                    renderCatalog();
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    searchQuery = searchInput.value;
+                    expandedGroups = createExpandedGroups(true);
+                    renderCatalog();
+                });
+            }
+
+            var resetBtn = document.getElementById('reset-filters-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    searchQuery = '';
+                    if (searchInput) searchInput.value = '';
+                    expandedGroups = createExpandedGroups(true);
+                    document.querySelector('.filter-category[data-category="all"]').click();
+                    document.querySelector('.filter-type[data-reqtype="all"]').click();
+                });
+            }
+
+            var clearBtn = document.getElementById('clear-selection-btn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    selectedIds = [];
+                    if (confirmFeedback) confirmFeedback.classList.add('hidden');
+                    renderCatalog();
+                    renderSelectedPanel();
+                });
+            }
+
+            var confirmBtn = document.getElementById('confirm-courses-btn');
+
+            if (confirmBtn && confirmFeedback) {
+                confirmBtn.addEventListener('click', function() {
+
+                    confirmFeedback.classList.remove('hidden');
+
+                    // التحقق من وجود مقررات مختارة
+                    if (selectedIds.length === 0) {
+                        confirmFeedback.innerHTML =
+                            '<p class="font-body text-body-sm text-champagne-gold">' +
+                            pageText(
+                                'يرجى اختيار مقرر واحد على الأقل للمتابعة.',
+                                'Please select at least one course to continue.'
+                            ) +
+                            '</p>';
+                        return;
+                    }
+
+                    // استخراج بيانات المقررات المختارة
+                    var selectedCourses = ALL_COURSES.filter(function(course) {
+                        return selectedIds.indexOf(course.id) !== -1;
+                    });
+
+                    // حساب مجموع الساعات المعتمدة
+                    var totalCredits = selectedCourses.reduce(function(total, course) {
+                        return total + Number(course.credits || 0);
+                    }, 0);
+
+                    // تجهيز بيانات الحفظ
+                    var savedSelection = {
+                        major: studentMajor,
+                        courses: selectedCourses.map(function(course) {
+                            return {
+                                id: course.id,
+                                code: course.code,
+                                nameAr: course.nameAr,
+                                nameEn: course.nameEn,
+                                credits: Number(course.credits || 0)
+                            };
+                        }),
+                        totalCourses: selectedCourses.length,
+                        totalCredits: totalCredits,
+                        savedAt: new Date().toISOString()
+                    };
+
+                    // حفظ الاختيارات محلياً
+                    try {
+                        localStorage.setItem(
+                            'yarmex-selected-courses',
+                            JSON.stringify(savedSelection)
+                        );
+
+                        // نسخة مشتركة بالصيغة التي تقرؤها باقي الصفحات
+                        // (تفاصيل المقرر، اختباراتي، التقدم، الملاحظات، لوحة التحكم).
+                        // نحافظ على المحاضرات ومحاولات الاختبار المحفوظة سابقاً للمقررات الباقية.
+                        var previousShared = [];
+                        try {
+                            var previousRaw = JSON.parse(localStorage.getItem('yarmex_selected_courses'));
+                            if (Array.isArray(previousRaw)) previousShared = previousRaw;
+                        } catch (parseError) {
+                            previousShared = [];
+                        }
+                        var sharedCourses = selectedCourses.map(function(course) {
+                            var previous = previousShared.filter(function(item) {
+                                return item && (item.id === course.id || item.code === course.code);
+                            })[0] || {};
+                            return Object.assign({}, previous, {
+                                id: course.id,
+                                code: course.code,
+                                nameAr: course.nameAr,
+                                nameEn: course.nameEn,
+                                title: course.nameAr,
+                                credits: Number(course.credits || 0),
+                                category: course.categoryLabel || previous.category || '',
+                                lectures: Array.isArray(previous.lectures) ? previous.lectures : [],
+                                testAttempts: Array.isArray(previous.testAttempts) ? previous.testAttempts : []
+                            });
+                        });
+                        localStorage.setItem('yarmex_selected_courses', JSON.stringify(sharedCourses));
+
+                        confirmFeedback.innerHTML =
+                            '<p class="font-body text-body-sm">' +
+                            (isEnglishPage() ?
+                                selectedCourses.length +
+                                ' courses saved successfully for your current semester.' :
+                                'تم حفظ ' + selectedCourses.length +
+                                ' مقرراً بنجاح لفصلك الدراسي الحالي.') +
+                            '</p>';
+                        setTimeout(function() {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    } catch (error) {
+                        console.error('YARMEX: Unable to save selected courses.', error);
+
+                        confirmFeedback.innerHTML =
+                            '<p class="font-body text-body-sm text-champagne-gold">' +
+                            pageText(
+                                'تعذر حفظ المقررات. يرجى المحاولة مرة أخرى.',
+                                'Unable to save courses. Please try again.'
+                            ) +
+                            '</p>';
+                    }
+                });
+            }
+
+            updateStaticTranslations();
+            updateMajorLabels();
+            document.addEventListener('yarmex-language-changed', function() {
+                updateStaticTranslations();
+                updateMajorLabels();
+                renderCatalog();
+                renderSelectedPanel();
+            });
+            renderCatalog();
+            renderSelectedPanel();
+        })();
+    </script>
+
+
+</body>
+
+</html>

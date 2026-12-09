@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — اختباراتي</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config" data-stitch-original-src="916e3b1569e0bd28===../../tailwind.config.js">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        @media (max-width: 639px) { .yarmex-profile-chevron { display: none !important; } }
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+    <script src="../js/student-profile.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+
+
+    <div class="relative min-h-[1024px] flex flex-col bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-tests" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-tests)"></rect>
+      </svg>
+        </div>
+
+        <!-- HEADER (Shared YARMEX App Shell) -->
+        <header class="sticky top-0 z-40 bg-navy-canvas/90 border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-2 sm:gap-gutter-md">
+
+                <!-- Logo + Nav -->
+                <div class="flex items-center gap-gutter-xl">
+                    <a href="dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1 shrink-0">
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="hidden sm:block font-label text-label-sm text-elegant-teal mt-0.5 hidden sm:block">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+                        <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الرئيسية</a>
+                        <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">مقرراتي</a>
+                        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">اختباراتي</a>
+                        <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">تقدمي الدراسي</a>
+                        <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray hover:text-pure-white transition-colors duration-state-change ease-state-change">الملاحظات والتذكيرات</a>
+                    </nav>
+                </div>
+
+                <!-- Actions: Notifications + Profile Menu + Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;display:flex;gap:2px;padding:3px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;flex-shrink:0"><button type="button" data-language="ar" aria-label="العربية" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button><button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button></div>
+                    <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-navy-card border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 left-2.5 w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+          </button>
+
+                    <button type="button" aria-label="قائمة الطالب" class="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-md bg-navy-card border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">ط</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-pure-white">الطالب</span>
+            <span class="material-symbols-outlined text-title-md text-soft-light-gray yarmex-profile-chevron" aria-hidden="true">expand_more</span>
+          </button>
+
+                    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" aria-expanded="false" class="hidden items-center justify-center w-10 h-10 rounded-md bg-navy-card text-pure-white border border-outline-variant hover:border-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="lg:hidden border-t border-outline-variant bg-midnight-blue px-gutter-lg">
+                <nav class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap" aria-label="قائمة الجوال">
+                    <a href="dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الرئيسية</a>
+                    <a href="dashboard.html#courses" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">مقرراتي</a>
+                    <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold py-3 shrink-0">اختباراتي</a>
+                    <a href="progress.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">تقدمي الدراسي</a>
+                    <a href="notes-reminders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-soft-light-gray py-3 shrink-0">الملاحظات والتذكيرات</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-12 py-8 md:py-10 flex flex-col gap-8">
+
+            <!-- PAGE HEADER & STAGE SWITCHER -->
+            <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="flex flex-col gap-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
+                        <span data-design-text-token="label-sm">اختبارات ذكية مولّدة من محاضراتك</span>
+                    </div>
+                    <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                        اختباراتي
+                    </h1>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-light-gray text-pretty">
+                        اختبر فهمك للمقررات وتعرّف على مستواك الأكاديمي.
+                    </p>
+                </div>
+
+                <!-- Stage Navigation Indicator -->
+                <div role="tablist" aria-label="مراحل الاختبار" class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-lg bg-navy-card border border-outline-variant self-start lg:self-auto">
+                    <button id="stage-btn-setup" type="button" role="tab" aria-selected="true" data-stage="setup" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-royal-blue text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span class="font-mono text-mono-sm">1</span>
+            <span>إعداد الاختبار</span>
+          </button>
+                    <button id="stage-btn-taking" type="button" role="tab" aria-selected="false" data-stage="taking" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-soft-light-gray hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span class="font-mono text-mono-sm">2</span>
+            <span>واجهة الاختبار</span>
+          </button>
+                    <button id="stage-btn-results" type="button" role="tab" aria-selected="false" data-stage="results" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-soft-light-gray hover:text-pure-white font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span class="font-mono text-mono-sm">3</span>
+            <span>النتائج والتحليل الذكي</span>
+          </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- STAGE 1: COURSE SELECTION & CREATE A TEST                 -->
+            <!-- ========================================================= -->
+            <div id="stage-setup" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- SECTION 1: SELECT COURSE -->
+                <section aria-labelledby="select-course-heading" class="lg:col-span-7 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="select-course-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">1. اختر المقرر الدراسي</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-balance">اختر أحد مقرراتك المسجلة لهذا الفصل لإنشاء اختبار من محاضراته المرفوعة.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-headline-md text-champagne-gold shrink-0" aria-hidden="true">library_books</span>
+                    </div>
+
+                    <!-- Dynamic Enrolled Courses Grid -->
+                    <div id="enrolled-courses-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+                    <!-- Empty State when no courses are enrolled -->
+                    <div id="enrolled-courses-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-8 flex flex-col items-center justify-center text-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-primary-container text-champagne-gold flex items-center justify-center">
+                            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+                        </div>
+                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">لا توجد مقررات مسجلة بعد</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray max-w-md text-pretty">
+                            حدّد مقرراتك الدراسية أولاً ليتمكن النظام الذكي من توليد الاختبارات اعتماداً على ملفات محاضرات كل مقرر.
+                        </p>
+                        <a href="course-selection.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-royal-blue text-pure-white font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+                            <span data-design-text-token="label-lg">اختيار مقررات الفصل</span>
+                            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: CREATE A TEST -->
+                <section aria-labelledby="create-test-heading" class="lg:col-span-5 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-7 flex flex-col gap-6 shadow-elevated-dark">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="create-test-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">2. إعدادات الاختبار</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">يتم توليد الأسئلة تلقائياً من محتوى محاضرات المقرر المحدد فقط.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-headline-md text-elegant-teal shrink-0" aria-hidden="true">tune</span>
+                    </div>
+
+                    <form id="test-config-form" class="flex flex-col gap-5">
+                        <!-- Selected Course Summary -->
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-4 flex items-center justify-between gap-3">
+                            <div class="flex flex-col gap-0.5 min-w-0">
+                                <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">المقرر المحدد</span>
+                                <span id="selected-course-name" data-design-text-token="title-md" class="font-title text-title-md text-pure-white truncate">لم يتم اختيار مقرر بعد</span>
+                            </div>
+                            <span id="selected-course-code" data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-md bg-navy-card border border-outline-variant font-mono text-mono-sm text-champagne-gold shrink-0">—</span>
+                        </div>
+
+                        <!-- Lectures Selection -->
+                        <div id="lecture-picker" class="flex flex-col gap-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">المحاضرات المشمولة بالاختبار</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="lecture-picker-count" class="font-mono text-mono-sm text-champagne-gold">0 / 0</span>
+                                    <button type="button" id="lecture-select-all" class="px-3 py-1.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-champagne-gold/50 font-label text-label-sm transition-colors duration-state-change ease-state-change">تحديد الكل</button>
+                                    <button type="button" id="lecture-clear-all" class="px-3 py-1.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-champagne-gold/50 font-label text-label-sm transition-colors duration-state-change ease-state-change">إلغاء التحديد</button>
+                                </div>
+                            </div>
+                            <div id="lecture-picker-list" role="group" aria-label="المحاضرات المشمولة بالاختبار" class="flex flex-col gap-2 max-h-72 overflow-y-auto"></div>
+                            <p id="lecture-picker-empty" class="hidden rounded-lg bg-midnight-blue/70 border border-dashed border-outline-variant p-4 text-center font-body text-body-sm text-soft-light-gray">لا توجد محاضرات مرفوعة لهذا المقرر حالياً.</p>
+                        </div>
+
+                        <!-- Number of Questions: 5, 10, 15, 20 -->
+                        <div class="flex flex-col gap-2">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">عدد الأسئلة</span>
+                            <div role="radiogroup" aria-label="عدد الأسئلة" class="grid grid-cols-4 gap-2.5">
+                                <button type="button" data-count="5" class="qcount-btn py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white font-mono text-title-md transition-colors duration-state-change ease-state-change">5</button>
+                                <button type="button" data-count="10" class="qcount-btn py-2.5 rounded-md bg-royal-blue border border-royal-blue text-pure-white font-mono text-title-md transition-colors duration-state-change ease-state-change">10</button>
+                                <button type="button" data-count="15" class="qcount-btn py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white font-mono text-title-md transition-colors duration-state-change ease-state-change">15</button>
+                                <button type="button" data-count="20" class="qcount-btn py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white font-mono text-title-md transition-colors duration-state-change ease-state-change">20</button>
+                            </div>
+                        </div>
+
+                        <!-- Difficulty: سهل، متوسط، صعب -->
+                        <div class="flex flex-col gap-2">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">مستوى الصعوبة</span>
+                            <div role="radiogroup" aria-label="مستوى الصعوبة" class="grid grid-cols-3 gap-2.5">
+                                <button type="button" data-diff="سهل" class="diff-btn py-2.5 px-3 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-lg transition-colors duration-state-change ease-state-change">سهل</button>
+                                <button type="button" data-diff="متوسط" class="diff-btn py-2.5 px-3 rounded-md bg-royal-blue border border-royal-blue text-pure-white font-label text-label-lg transition-colors duration-state-change ease-state-change">متوسط</button>
+                                <button type="button" data-diff="صعب" class="diff-btn py-2.5 px-3 rounded-md bg-midnight-blue border border-outline-variant text-soft-light-gray hover:text-pure-white font-label text-label-lg transition-colors duration-state-change ease-state-change">صعب</button>
+                            </div>
+                        </div>
+
+                        <div id="config-feedback" class="hidden rounded-md bg-tertiary-container border border-champagne-gold/40 px-4 py-3 font-body text-body-sm text-champagne-gold"></div>
+
+                        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">إنشاء اختبار</span>
+            </button>
+                    </form>
+                </section>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- STAGE 2: SEPARATE TEST-TAKING INTERFACE                   -->
+            <!-- ========================================================= -->
+            <section id="stage-taking" aria-labelledby="test-taking-heading" class="hidden flex-col gap-6">
+
+                <!-- Test Top Bar: Course, Question Counter, Timer -->
+                <div class="rounded-xl bg-navy-card border border-outline-variant p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-col gap-1">
+                        <h2 id="test-taking-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">واجهة الاختبار التفاعلي</h2>
+                        <span id="taking-course-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">مولّد تلقائياً من محاضرات المقرر</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-midnight-blue border border-outline-variant">
+                            <span class="material-symbols-outlined text-body-lg text-champagne-gold" aria-hidden="true">help_outline</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">السؤال</span>
+                            <span id="taking-q-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pure-white tabular-nums">0 / 0</span>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-midnight-blue border border-outline-variant">
+                            <span class="material-symbols-outlined text-body-lg text-elegant-teal" aria-hidden="true">timer</span>
+                            <span id="taking-timer" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-champagne-gold tabular-nums">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Card + Navigation Indicator -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- Question & Options -->
+                    <div class="lg:col-span-8 rounded-xl bg-navy-card border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+                        <div id="taking-empty" class="rounded-lg bg-midnight-blue border border-outline-variant p-8 flex flex-col items-center text-center gap-3">
+                            <span class="material-symbols-outlined text-headline-md text-champagne-gold" aria-hidden="true">quiz</span>
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">لم يبدأ أي اختبار بعد</h3>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray max-w-md text-pretty">
+                                اختر مقرراً يحتوي على محاضرات مرفوعة من تبويب &#34;إعداد الاختبار&#34; واضغط على &#34;إنشاء اختبار&#34; لتوليد الأسئلة وعرضها هنا.
+                            </p>
+                        </div>
+
+                        <div id="taking-question-box" class="hidden flex-col gap-6">
+                            <div class="flex flex-col gap-2">
+                                <span id="taking-q-topic" data-design-text-token="label-sm" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"></span>
+                                <h3 id="taking-q-text" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white text-pretty"></h3>
+                            </div>
+
+                            <div id="taking-options" class="flex flex-col gap-3"></div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant">
+                                <div class="flex items-center gap-2.5">
+                                    <button id="prev-q-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                    <span>السابق</span>
+                  </button>
+                                    <button id="next-q-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span>التالي</span>
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+                  </button>
+                                </div>
+
+                                <button id="submit-test-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-royal-blue text-pure-white font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">task_alt</span>
+                  <span>تسليم الاختبار</span>
+                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Navigation Indicator -->
+                    <aside class="lg:col-span-4 rounded-xl bg-navy-card border border-outline-variant p-6 flex flex-col gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">مؤشر الأسئلة</h3>
+                            <span class="material-symbols-outlined text-title-md text-soft-light-gray" aria-hidden="true">grid_view</span>
+                        </div>
+                        <div id="question-nav-grid" class="grid grid-cols-5 gap-2"></div>
+                        <div class="flex flex-wrap items-center gap-4 pt-3 border-t border-outline-variant font-label text-label-sm text-soft-light-gray">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-royal-blue"></span>الحالي</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-elegant-teal"></span>مُجاب</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>غير مُجاب</span>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- STAGE 3: TEST RESULTS & AI PERFORMANCE ANALYSIS           -->
+            <!-- ========================================================= -->
+            <div id="stage-results" class="hidden flex-col gap-8">
+
+                <!-- SECTION 4: TEST RESULTS -->
+                <section aria-labelledby="results-heading" class="rounded-xl bg-navy-card border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h2 id="results-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">نتيجة الاختبار</h2>
+                            <p id="results-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">ملخص أدائك في الاختبار المولّد من محاضرات المقرر.</p>
+                        </div>
+                        <span id="results-performance-badge" data-design-text-token="label-lg" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tertiary-container text-champagne-gold font-label text-label-lg self-start sm:self-auto">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">workspace_premium</span>
+                        <span>بانتظار إتمام اختبار</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-1">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">النتيجة النهائية</span>
+                            <span id="res-final-score" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-champagne-gold tabular-nums">—</span>
+                        </div>
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-1">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الإجابات الصحيحة</span>
+                            <span id="res-correct-count" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-elegant-teal tabular-nums">0</span>
+                        </div>
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-1">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">الإجابات الخاطئة</span>
+                            <span id="res-incorrect-count" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-pure-white tabular-nums">0</span>
+                        </div>
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-1">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">نسبة الإنجاز</span>
+                            <span id="res-completion-pct" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-pure-white tabular-nums">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button id="review-answers-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-midnight-blue border border-outline-variant text-pure-white hover:border-royal-blue font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fact_check</span>
+              <span>مراجعة الإجابات</span>
+            </button>
+                        <button id="new-test-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-royal-blue text-pure-white font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_circle</span>
+              <span>إنشاء اختبار آخر</span>
+            </button>
+                    </div>
+
+                    <!-- Collapsible Answer Review -->
+                    <div id="answer-review-list" class="hidden flex-col gap-3 pt-4 border-t border-outline-variant"></div>
+                </section>
+
+                <!-- SECTION 5: AI PERFORMANCE ANALYSIS -->
+                <section aria-labelledby="ai-analysis-heading" class="rounded-xl bg-navy-card border border-elegant-teal/40 p-6 md:p-8 flex flex-col gap-6">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-lg bg-secondary-container text-elegant-teal flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <h2 id="ai-analysis-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">التحليل الذكي للأداء</h2>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray text-pretty">تحليل الموضوعات التي تحتاج إلى تعزيز بناءً على إجاباتك الخاطئة مع المحاضرات المقترحة للمراجعة.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">troubleshoot</span>
+                                <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">الموضوعات التي تحتاج مراجعة</h3>
+                            </div>
+                            <div id="weak-topics-list" class="flex flex-col gap-2.5">
+                                <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">سيظهر هنا تحليل نقاط الضعف تلقائياً فور إتمام الاختبار.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg bg-midnight-blue border border-outline-variant p-5 flex flex-col gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-title-md text-elegant-teal" aria-hidden="true">menu_book</span>
+                                <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">المحاضرات المقترحة للمراجعة</h3>
+                            </div>
+                            <div id="recommended-lectures-list" class="flex flex-col gap-2.5">
+                                <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">سيتم ترشيح المحاضرات المرتبطة بالأسئلة الخاطئة فور تسليم الاختبار.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="relative z-10 border-t border-outline-variant bg-navy-canvas/90 mt-auto">
+            <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-soft-light-gray">
+          © 2026 YARMEX — كلية الهندسة المعلوماتية والاتصالات، جامعة اليرموك.
+        </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold">
+          بيئة جامعية ذكية
+        </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function() {
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden', isOpen);
+                    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+                });
+            }
+
+            // Safe storage helpers for sandboxed previews
+            function readJSON(key, fallback) {
+                try {
+                    const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            }
+
+            // Stage switching
+            const stageMap = {
+                setup: document.getElementById('stage-setup'),
+                taking: document.getElementById('stage-taking'),
+                results: document.getElementById('stage-results')
+            };
+            const stageTabs = document.querySelectorAll('.stage-tab');
+
+            function setStage(target) {
+                Object.keys(stageMap).forEach((key) => {
+                    const el = stageMap[key];
+                    if (!el) return;
+                    const active = key === target;
+                    el.classList.toggle('hidden', !active);
+                    if (key !== 'setup') {
+                        el.classList.toggle('flex', active);
+                    }
+                });
+
+                stageTabs.forEach((btn) => {
+                    const active = btn.dataset.stage === target;
+                    btn.setAttribute('aria-selected', String(active));
+                    btn.classList.toggle('bg-royal-blue', active);
+                    btn.classList.toggle('text-pure-white', active);
+                    btn.classList.toggle('text-soft-light-gray', !active);
+                });
+            }
+
+            stageTabs.forEach((btn) => {
+                btn.addEventListener('click', () => setStage(btn.dataset.stage));
+            });
+
+            // Load enrolled courses dynamically
+            const enrolledCourses = (window.YARMEX_STATE && Array.isArray(window.YARMEX_STATE.courses)) ?
+                window.YARMEX_STATE.courses :
+                readJSON('yarmex_selected_courses', []);
+
+            let selectedCourse = enrolledCourses.length > 0 ? enrolledCourses[0] : null;
+            let questionCount = 10;
+            let difficulty = 'متوسط';
+            let activeQuestions = [];
+            let currentQIndex = 0;
+            let userAnswers = {};
+            let timerSeconds = 0;
+            let timerInterval = null;
+
+            const coursesListEl = document.getElementById('enrolled-courses-list');
+            const coursesEmptyEl = document.getElementById('enrolled-courses-empty');
+            const selectedCourseNameEl = document.getElementById('selected-course-name');
+            const selectedCourseCodeEl = document.getElementById('selected-course-code');
+
+            function renderEnrolledCourses() {
+                if (!coursesListEl || !coursesEmptyEl) return;
+                coursesListEl.innerHTML = '';
+
+                if (!Array.isArray(enrolledCourses) || enrolledCourses.length === 0) {
+                    coursesEmptyEl.classList.remove('hidden');
+                    return;
+                }
+                coursesEmptyEl.classList.add('hidden');
+
+                enrolledCourses.forEach((course) => {
+                    const isSelected = selectedCourse && (selectedCourse.code === course.code);
+                    const lectureCount = Array.isArray(course.lectures) ? course.lectures.length : (course.totalLectures || 0);
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = `text-right rounded-lg p-4 border transition-colors duration-state-change ease-state-change flex flex-col gap-2 ${isSelected ? 'bg-primary-container/60 border-royal-blue' : 'bg-midnight-blue border-outline-variant hover:border-royal-blue/70'}`;
+                    card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="font-mono text-mono-sm text-champagne-gold">${course.code || ''}</span>
+              <span class="font-label text-label-sm text-soft-light-gray">${lectureCount} محاضرة</span>
+            </div>
+            <span class="font-title text-title-md text-pure-white text-pretty">${course.nameAr || course.title || ''}</span>
+          `;
+                    card.addEventListener('click', () => {
+                        selectedCourse = course;
+                        updateSelectedCourseSummary();
+                        resetLectureSelection();
+                        renderEnrolledCourses();
+                    });
+                    coursesListEl.appendChild(card);
+                });
+            }
+
+            function updateSelectedCourseSummary() {
+                if (!selectedCourseNameEl || !selectedCourseCodeEl) return;
+                if (!selectedCourse) {
+                    selectedCourseNameEl.textContent = 'لم يتم اختيار مقرر بعد';
+                    selectedCourseCodeEl.textContent = '—';
+                    return;
+                }
+                selectedCourseNameEl.textContent = selectedCourse.nameAr || selectedCourse.title || '';
+                selectedCourseCodeEl.textContent = selectedCourse.code || '—';
+            }
+
+
+            // ===== اختيار المحاضرات المشمولة بالاختبار =====
+            function isEnglish() {
+                try {
+                    return window.YARMEX && typeof window.YARMEX.getLanguage === 'function' ?
+                        window.YARMEX.getLanguage() === 'en' :
+                        document.documentElement.lang === 'en';
+                } catch (err) {
+                    return false;
+                }
+            }
+            function tr(ar, en) {
+                return isEnglish() ? en : ar;
+            }
+
+            const lecturePickerListEl = document.getElementById('lecture-picker-list');
+            const lecturePickerEmptyEl = document.getElementById('lecture-picker-empty');
+            const lecturePickerCountEl = document.getElementById('lecture-picker-count');
+            const lectureSelectAllBtn = document.getElementById('lecture-select-all');
+            const lectureClearAllBtn = document.getElementById('lecture-clear-all');
+            let selectedLectureKeys = new Set();
+
+            function getCourseLectures(course) {
+                return course && Array.isArray(course.lectures) ? course.lectures : [];
+            }
+
+            function lectureKey(lecture, index) {
+                if (lecture && lecture.id !== undefined && lecture.id !== null && lecture.id !== '') return String(lecture.id);
+                return String((lecture && lecture.title) || ('lecture-' + index));
+            }
+
+            function resetLectureSelection() {
+                // عند تغيير المقرر تُحدَّد كل محاضراته افتراضياً ويمكن للطالب إلغاء ما لا يريده
+                selectedLectureKeys = new Set(getCourseLectures(selectedCourse).map(lectureKey));
+                renderLecturePicker();
+            }
+
+            function renderLecturePicker() {
+                if (!lecturePickerListEl) return;
+                const lectures = getCourseLectures(selectedCourse);
+                lecturePickerListEl.innerHTML = '';
+
+                if (lecturePickerEmptyEl) lecturePickerEmptyEl.classList.toggle('hidden', lectures.length > 0);
+                if (lectureSelectAllBtn) lectureSelectAllBtn.disabled = lectures.length === 0;
+                if (lectureClearAllBtn) lectureClearAllBtn.disabled = lectures.length === 0;
+                if (lecturePickerCountEl) lecturePickerCountEl.textContent = selectedLectureKeys.size + ' / ' + lectures.length;
+
+                lectures.forEach((lecture, index) => {
+                    const key = lectureKey(lecture, index);
+                    const checked = selectedLectureKeys.has(key);
+                    const isPractical = String(lecture.type || '').toLowerCase().indexOf('prac') === 0 || lecture.type === 'عملي';
+
+                    const label = document.createElement('label');
+                    label.className = 'flex items-center gap-3 px-3.5 py-3 rounded-lg border cursor-pointer transition-colors duration-state-change ease-state-change ' +
+                        (checked ? 'bg-primary-container/60 border-royal-blue' : 'bg-midnight-blue border-outline-variant hover:border-royal-blue/70');
+
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.checked = checked;
+                    input.className = 'w-4 h-4 rounded-sm bg-midnight-blue border-outline text-royal-blue focus:ring-royal-blue shrink-0';
+                    input.addEventListener('change', () => {
+                        if (input.checked) selectedLectureKeys.add(key);
+                        else selectedLectureKeys.delete(key);
+                        renderLecturePicker();
+                    });
+
+                    const number = document.createElement('span');
+                    number.className = 'font-mono text-mono-sm text-champagne-gold shrink-0';
+                    number.textContent = String(lecture.number !== undefined && lecture.number !== null ? lecture.number : index + 1);
+
+                    const title = document.createElement('span');
+                    title.className = 'font-body text-body-sm text-pure-white flex-1 min-w-0 truncate';
+                    title.textContent = lecture.title || tr('محاضرة ' + (index + 1), 'Lecture ' + (index + 1));
+
+                    const badge = document.createElement('span');
+                    badge.className = 'px-2 py-0.5 rounded-md bg-navy-card border border-outline-variant font-label text-label-sm text-soft-light-gray shrink-0';
+                    badge.textContent = isPractical ? tr('عملي', 'Practical') : tr('نظري', 'Theory');
+
+                    label.appendChild(input);
+                    label.appendChild(number);
+                    label.appendChild(title);
+                    label.appendChild(badge);
+                    lecturePickerListEl.appendChild(label);
+                });
+            }
+
+            if (lectureSelectAllBtn) {
+                lectureSelectAllBtn.addEventListener('click', () => {
+                    selectedLectureKeys = new Set(getCourseLectures(selectedCourse).map(lectureKey));
+                    renderLecturePicker();
+                });
+            }
+            if (lectureClearAllBtn) {
+                lectureClearAllBtn.addEventListener('click', () => {
+                    selectedLectureKeys = new Set();
+                    renderLecturePicker();
+                });
+            }
+            document.addEventListener('yarmex-language-changed', renderLecturePicker);
+
+            // Question count & difficulty selection
+            document.querySelectorAll('.qcount-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    questionCount = Number(btn.dataset.count);
+                    document.querySelectorAll('.qcount-btn').forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-royal-blue', active);
+                        b.classList.toggle('border-royal-blue', active);
+                        b.classList.toggle('text-pure-white', active);
+                        b.classList.toggle('bg-midnight-blue', !active);
+                        b.classList.toggle('border-outline-variant', !active);
+                        b.classList.toggle('text-soft-light-gray', !active);
+                    });
+                });
+            });
+
+            document.querySelectorAll('.diff-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    difficulty = btn.dataset.diff;
+                    document.querySelectorAll('.diff-btn').forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-royal-blue', active);
+                        b.classList.toggle('border-royal-blue', active);
+                        b.classList.toggle('text-pure-white', active);
+                        b.classList.toggle('bg-midnight-blue', !active);
+                        b.classList.toggle('border-outline-variant', !active);
+                        b.classList.toggle('text-soft-light-gray', !active);
+                    });
+                });
+            });
+
+            // Generate test ONLY from selected course's uploaded lecture materials
+            const configForm = document.getElementById('test-config-form');
+            const configFeedback = document.getElementById('config-feedback');
+
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                timerSeconds = questionCount * 60;
+                const timerEl = document.getElementById('taking-timer');
+
+                function tick() {
+                    const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                    const secs = String(timerSeconds % 60).padStart(2, '0');
+                    if (timerEl) timerEl.textContent = mins + ':' + secs;
+                    if (timerSeconds > 0) timerSeconds -= 1;
+                }
+                tick();
+                timerInterval = setInterval(tick, 1000);
+            }
+
+            if (configForm) {
+                configForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!selectedCourse) {
+                        configFeedback.textContent = 'يرجى اختيار مقرر دراسي مسجل أولاً.';
+                        configFeedback.classList.remove('hidden');
+                        return;
+                    }
+                    const lectures = Array.isArray(selectedCourse.lectures) ? selectedCourse.lectures : [];
+                    const bank = Array.isArray(selectedCourse.generatedQuestions) ? selectedCourse.generatedQuestions : [];
+
+                    if (lectures.length === 0 && bank.length === 0) {
+                        configFeedback.textContent = 'لا توجد ملفات محاضرات مرفوعة لهذا المقرر حالياً. تُولّد الأسئلة حصرياً من محتوى محاضرات المقرر.';
+                        configFeedback.classList.remove('hidden');
+                        return;
+                    }
+
+                    if (lectures.length > 0 && selectedLectureKeys.size === 0) {
+                        configFeedback.textContent = tr('اختر محاضرة واحدة على الأقل لإنشاء الاختبار.', 'Select at least one lecture to generate the test.');
+                        configFeedback.classList.remove('hidden');
+                        return;
+                    }
+
+                    // المحاضرات التي اختارها الطالب
+                    const chosenLectures = lectures.filter((lecture, index) => selectedLectureKeys.has(lectureKey(lecture, index)));
+                    const chosenIds = new Set(chosenLectures.filter((l) => l.id !== undefined && l.id !== null).map((l) => String(l.id)));
+                    const chosenTitles = new Set(chosenLectures.map((l) => l.title).filter(Boolean));
+
+                    // الأسئلة المرتبطة بمحاضرة (lectureId أو lectureTitle) تُؤخذ من المحاضرات المختارة فقط
+                    const filteredBank = lectures.length === 0 ? bank : bank.filter((q) => {
+                        const hasRef = (q.lectureId !== undefined && q.lectureId !== null) || q.lectureTitle;
+                        if (!hasRef) return true;
+                        return (q.lectureId !== undefined && q.lectureId !== null && chosenIds.has(String(q.lectureId))) ||
+                            (q.lectureTitle && chosenTitles.has(q.lectureTitle));
+                    });
+
+                    if (bank.length > 0 && filteredBank.length === 0) {
+                        configFeedback.textContent = tr('لا توجد أسئلة جاهزة للمحاضرات المحددة. جرّب اختيار محاضرات أخرى.', 'No questions are available for the selected lectures. Try selecting other lectures.');
+                        configFeedback.classList.remove('hidden');
+                        return;
+                    }
+
+                    configFeedback.classList.add('hidden');
+
+                    // طلب الاختبار: يمكن لـ Laravel/الذكاء الاصطناعي الاستماع إليه وتوليد الأسئلة من المحاضرات المحددة
+                    const testRequest = {
+                        courseId: selectedCourse.id || null,
+                        courseCode: selectedCourse.code || null,
+                        lectureIds: chosenLectures.map((l, i) => (l.id !== undefined && l.id !== null ? l.id : (l.title || i))),
+                        lectures: chosenLectures.map((l) => ({
+                            id: l.id !== undefined ? l.id : null,
+                            number: l.number !== undefined ? l.number : null,
+                            title: l.title || '',
+                            type: l.type || ''
+                        })),
+                        questionCount: questionCount,
+                        difficulty: difficulty
+                    };
+                    window.YARMEX_TEST_REQUEST = testRequest;
+                    document.dispatchEvent(new CustomEvent('yarmex-test-requested', { detail: testRequest }));
+
+                    const metaEl = document.getElementById('taking-course-meta');
+                    if (metaEl && chosenLectures.length > 0) {
+                        metaEl.textContent = tr(
+                            'مولّد من ' + chosenLectures.length + ' محاضرة محددة',
+                            'Generated from ' + chosenLectures.length + ' selected lecture(s)'
+                        );
+                    }
+
+                    // Use dynamic generatedQuestions if provided by backend/AI service
+                    activeQuestions = filteredBank.slice(0, questionCount);
+                    currentQIndex = 0;
+                    userAnswers = {};
+                    renderTakingInterface();
+                    startTimer();
+                    setStage('taking');
+                });
+            }
+
+            function renderTakingInterface() {
+                const emptyEl = document.getElementById('taking-empty');
+                const boxEl = document.getElementById('taking-question-box');
+                const counterEl = document.getElementById('taking-q-counter');
+                const navGrid = document.getElementById('question-nav-grid');
+
+                if (activeQuestions.length === 0) {
+                    emptyEl.classList.remove('hidden');
+                    boxEl.classList.add('hidden');
+                    if (counterEl) counterEl.textContent = '0 / 0';
+                    if (navGrid) navGrid.innerHTML = '';
+                    return;
+                }
+
+                emptyEl.classList.add('hidden');
+                boxEl.classList.remove('hidden');
+                boxEl.classList.add('flex');
+
+                const q = activeQuestions[currentQIndex];
+                if (counterEl) counterEl.textContent = (currentQIndex + 1) + ' / ' + activeQuestions.length;
+                document.getElementById('taking-q-topic').textContent = q.topic || 'محتوى المحاضرة';
+                document.getElementById('taking-q-text').textContent = q.text || '';
+
+                const optionsEl = document.getElementById('taking-options');
+                optionsEl.innerHTML = '';
+                (q.options || []).forEach((opt, idx) => {
+                    const isPicked = userAnswers[currentQIndex] === idx;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `text-right w-full px-4 py-3.5 rounded-lg border font-body text-body-md transition-colors duration-state-change ease-state-change flex items-center gap-3 ${isPicked ? 'bg-primary-container border-royal-blue text-pure-white' : 'bg-midnight-blue border-outline-variant text-soft-light-gray hover:text-pure-white hover:border-royal-blue/70'}`;
+                    btn.innerHTML = `<span class="w-6 h-6 rounded-full border ${isPicked ? 'border-champagne-gold bg-royal-blue text-pure-white' : 'border-outline text-soft-light-gray'} flex items-center justify-center font-mono text-mono-sm shrink-0">${idx + 1}</span><span>${opt}</span>`;
+                    btn.addEventListener('click', () => {
+                        userAnswers[currentQIndex] = idx;
+                        renderTakingInterface();
+                    });
+                    optionsEl.appendChild(btn);
+                });
+
+                // Navigation indicator
+                navGrid.innerHTML = '';
+                activeQuestions.forEach((_, idx) => {
+                    const isCurrent = idx === currentQIndex;
+                    const isAnswered = userAnswers[idx] !== undefined;
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.textContent = String(idx + 1);
+                    dot.className = `h-9 rounded-md font-mono text-mono-sm border transition-colors duration-state-change ease-state-change ${isCurrent ? 'bg-royal-blue border-royal-blue text-pure-white' : isAnswered ? 'bg-secondary-container border-elegant-teal text-on-secondary-container' : 'bg-midnight-blue border-outline-variant text-soft-light-gray'}`;
+                    dot.addEventListener('click', () => {
+                        currentQIndex = idx;
+                        renderTakingInterface();
+                    });
+                    navGrid.appendChild(dot);
+                });
+            }
+
+            document.getElementById('prev-q-btn') ?.addEventListener('click', () => {
+                if (currentQIndex > 0) {
+                    currentQIndex -= 1;
+                    renderTakingInterface();
+                }
+            });
+
+            document.getElementById('next-q-btn') ?.addEventListener('click', () => {
+                if (currentQIndex < activeQuestions.length - 1) {
+                    currentQIndex += 1;
+                    renderTakingInterface();
+                }
+            });
+
+            document.getElementById('submit-test-btn') ?.addEventListener('click', () => {
+                if (timerInterval) clearInterval(timerInterval);
+                if (activeQuestions.length === 0) {
+                    setStage('results');
+                    return;
+                }
+                let correct = 0;
+                const weakTopics = [];
+                const recLectures = [];
+
+                activeQuestions.forEach((q, idx) => {
+                    if (userAnswers[idx] === q.correctIndex) {
+                        correct += 1;
+                    } else {
+                        if (q.topic && !weakTopics.includes(q.topic)) weakTopics.push(q.topic);
+                        if (q.lectureTitle && !recLectures.includes(q.lectureTitle)) recLectures.push(q.lectureTitle);
+                    }
+                });
+
+                const total = activeQuestions.length;
+                const incorrect = total - correct;
+                const pct = Math.round((correct / total) * 100);
+
+                document.getElementById('res-final-score').textContent = correct + ' / ' + total;
+                document.getElementById('res-correct-count').textContent = String(correct);
+                document.getElementById('res-incorrect-count').textContent = String(incorrect);
+                document.getElementById('res-completion-pct').textContent = pct + '%';
+
+                const badge = document.getElementById('results-performance-badge');
+                if (badge) {
+                    badge.querySelector('span:last-child').textContent = pct >= 85 ? 'أداء متميز' : pct >= 60 ? 'أداء جيد' : 'يحتاج مراجعة مركّزة';
+                }
+
+                const weakEl = document.getElementById('weak-topics-list');
+                weakEl.innerHTML = weakTopics.length ?
+                    weakTopics.map((t) => `<div class="px-3.5 py-2 rounded-md bg-navy-card border border-outline-variant font-body text-body-sm text-pure-white">${t}</div>`).join('') :
+                    '<p class="font-body text-body-sm text-elegant-teal">لم تُسجل نقاط ضعف في هذا الاختبار.</p>';
+
+                const recEl = document.getElementById('recommended-lectures-list');
+                recEl.innerHTML = recLectures.length ?
+                    recLectures.map((l) => `<div class="px-3.5 py-2 rounded-md bg-navy-card border border-outline-variant font-body text-body-sm text-pure-white">${l}</div>`).join('') :
+                    '<p class="font-body text-body-sm text-elegant-teal">جميع المحاضرات متقنة في هذا الاختبار.</p>';
+
+                setStage('results');
+            });
+
+            document.getElementById('new-test-btn') ?.addEventListener('click', () => setStage('setup'));
+
+            document.getElementById('review-answers-btn') ?.addEventListener('click', () => {
+                const list = document.getElementById('answer-review-list');
+                if (!list) return;
+                list.classList.toggle('hidden');
+                list.classList.toggle('flex');
+                if (activeQuestions.length === 0) {
+                    list.innerHTML = '<p class="font-body text-body-sm text-soft-light-gray">لا توجد إجابات مسجلة للمراجعة بعد.</p>';
+                    return;
+                }
+                list.innerHTML = activeQuestions.map((q, idx) => {
+                    const picked = userAnswers[idx];
+                    const isOk = picked === q.correctIndex;
+                    return `<div class="rounded-lg bg-midnight-blue border ${isOk ? 'border-elegant-teal/50' : 'border-champagne-gold/50'} p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm ${isOk ? 'text-elegant-teal' : 'text-champagne-gold'}">سؤال ${idx + 1} • ${isOk ? 'إجابة صحيحة' : 'إجابة خاطئة'}</span>
+            <p class="font-body text-body-sm text-pure-white">${q.text || ''}</p>
+          </div>`;
+                }).join('');
+            });
+
+            // Initialize
+            renderEnrolledCourses();
+            updateSelectedCourseSummary();
+            resetLectureSelection();
+        })();
+    </script>
+
+
+</body>
+
+</html>

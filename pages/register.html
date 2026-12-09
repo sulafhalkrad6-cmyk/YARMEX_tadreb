@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARMEX — إنشاء حساب طالب</title>
+    <script src="../assets/tailwind.js"></script>
+    <script id="tailwind-config">
+        /** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-canvas': '#0B1535',
+                        'on-navy-canvas': '#FFFFFF',
+                        'midnight-blue': '#101F49',
+                        'on-midnight-blue': '#FFFFFF',
+                        'navy-card': '#17264D',
+                        'on-navy-card': '#FFFFFF',
+                        'royal-blue': '#3157C8',
+                        'on-royal-blue': '#FFFFFF',
+                        'deep-navy': '#172554',
+                        'on-deep-navy': '#FFFFFF',
+                        'elegant-teal': '#18A6A6',
+                        'on-elegant-teal': '#002020',
+                        'soft-light-gray': '#C8D1E5',
+                        'pure-white': '#FFFFFF',
+                        'on-pure-white': '#172554',
+                        'champagne-gold': '#D6B56D',
+                        'on-champagne-gold': '#251A00',
+                        'primary': '#3157C8',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#1E346E',
+                        'on-primary-container': '#DCE1FF',
+                        'secondary': '#18A6A6',
+                        'on-secondary': '#002020',
+                        'secondary-container': '#0B3544',
+                        'on-secondary-container': '#7FF5F4',
+                        'tertiary-container': '#2B251E',
+                        'on-tertiary-container': '#D6B56D',
+                        'surface': '#0B1535',
+                        'on-surface': '#FFFFFF',
+                        'surface-container-lowest': '#17264D',
+                        'surface-container-low': '#101F49',
+                        'on-surface-variant': '#C8D1E5',
+                        'outline': '#818EC4',
+                        'outline-variant': '#263B70',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-lg': '80px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cairo"', 'sans-serif'],
+                        'headline': ['"Cairo"', 'sans-serif'],
+                        'title': ['"Tajawal"', 'sans-serif'],
+                        'body': ['"Tajawal"', 'sans-serif'],
+                        'label': ['"Tajawal"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', {
+                            lineHeight: '62px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '44px',
+                            letterSpacing: '0px',
+                            fontWeight: '800'
+                        }],
+                        'headline-lg': ['36px', {
+                            lineHeight: '48px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-lg-mobile': ['28px', {
+                            lineHeight: '38px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'headline-md': ['24px', {
+                            lineHeight: '34px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-lg': ['20px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'title-md': ['18px', {
+                            lineHeight: '28px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '30px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-md': ['16px', {
+                            lineHeight: '26px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'body-sm': ['14px', {
+                            lineHeight: '22px',
+                            letterSpacing: '0px',
+                            fontWeight: '400'
+                        }],
+                        'label-lg': ['15px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0px',
+                            fontWeight: '700'
+                        }],
+                        'label-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                        'mono-sm': ['13px', {
+                            lineHeight: '18px',
+                            letterSpacing: '0px',
+                            fontWeight: '500'
+                        }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '280ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../assets/fonts/fonts.css" rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        
+        @keyframes ambientGlow {
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1.06);
+            }
+        }
+        
+        .ambient-glow {
+            animation: ambientGlow 9s ease-in-out infinite;
+        }
+        
+        select {
+            background-image: none !important;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        /* Keep Chrome/Edge autofill consistent with the YARMEX dark theme. */
+        
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px #101F49 inset !important;
+            box-shadow: 0 0 0 1000px #101F49 inset !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            caret-color: #FFFFFF;
+            transition: background-color 9999s ease-out 0s;
+        }
+        
+        #university-email {
+            direction: ltr;
+        }
+        
+        html[lang="en"] #university-email {
+            text-align: left;
+        }
+        
+        html[lang="ar"] #university-email {
+            text-align: right;
+        }
+        
+        .password-strength-segment {
+            transition: background-color 180ms ease, opacity 180ms ease;
+        }
+    </style>
+    <script src="../js/language.js" defer></script>
+    <script src="../assets/icons.js" defer></script>
+</head>
+
+<body class="bg-navy-canvas text-pure-white font-body antialiased selection:bg-royal-blue selection:text-pure-white">
+    <div class="yarmex-language-switch" role="group" aria-label="Language" style="direction:ltr;position:fixed;top:12px;left:12px;z-index:9999;display:flex;gap:4px;padding:4px;border:1px solid rgba(214,181,109,.45);border-radius:10px;background:#101F49;box-shadow:0 4px 18px rgba(0,0,0,.25)">
+        <button type="button" data-language="ar" aria-label="Arabic" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">AR</button>
+        <button type="button" data-language="en" aria-label="English" style="padding:6px 10px;border-radius:7px;color:#fff;font:600 12px sans-serif">EN</button>
+    </div>
+
+
+    <div class="relative min-h-[1024px] flex flex-col justify-center bg-gradient-to-b from-navy-canvas via-midnight-blue to-navy-canvas overflow-hidden py-10 md:py-14 px-gutter-lg md:px-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Subtle ambient architectural lighting & geometric pattern -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="ambient-glow absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-royal-blue/20 blur-3xl"></div>
+            <div class="ambient-glow absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-elegant-teal/15 blur-3xl" style="animation-delay: 2.5s;"></div>
+            <div class="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-champagne-gold/10 blur-3xl"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="academic-grid-reg" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#C8D1E5"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#academic-grid-reg)"></rect>
+      </svg>
+        </div>
+
+        <main class="relative z-10 w-full max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- RIGHT SIDE (Desktop) / SECOND (Mobile): Student Registration Form -->
+                <section aria-labelledby="register-title" class="order-2 lg:order-1 lg:col-span-7">
+                    <div class="rounded-xl bg-navy-card border border-outline-variant p-gutter-lg sm:p-gutter-xl md:p-10 shadow-[0_24px_60px_-15px_rgba(4,10,30,0.7)]">
+
+                        <header class="mb-gutter-xl flex flex-col gap-2">
+                            <h1 id="register-title" data-i18n="registerTitle" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white">
+                                إنشاء حساب الطالب
+                            </h1>
+                            <p data-i18n="registerSubtitle" class="font-body text-body-md text-soft-light-gray">
+                                أدخل بياناتك الأكاديمية لإنشاء حسابك.
+                            </p>
+                            <p data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray/90 flex items-center gap-1.5 pt-1">
+                                <span class="text-champagne-gold font-bold" aria-hidden="true">*</span>
+                                <span data-i18n="requiredFields">تشير إلى الحقول المطلوبة</span>
+                            </p>
+                        </header>
+
+                        <form id="register-form" novalidate class="flex flex-col gap-gutter-lg">
+
+                            <!-- 1. Full Name -->
+                            <div class="flex flex-col gap-2.5">
+                                <label for="full-name" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-1.5">
+                    <span>الاسم الكامل</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold/90">مطلوب</span>
+                </label>
+                                <input id="full-name" name="fullName" type="text" required autocomplete="name" data-i18n-placeholder="fullNamePlaceholder" placeholder="أدخل اسمك الثلاثي" class="w-full rounded-md bg-midnight-blue border border-outline-variant px-4 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                                <p id="full-name-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                            </div>
+
+                            <!-- 2. University ID & 3. University Email -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="university-id" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center gap-1.5">
+                    <span>الرقم الجامعي</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </label>
+                                    <input id="university-id" name="universityId" type="text" inputmode="numeric" required data-i18n-placeholder="universityIdPlaceholder" placeholder="أدخل رقمك الجامعي" class="w-full rounded-md bg-midnight-blue border border-outline-variant px-4 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    <p id="university-id-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                                </div>
+
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="university-email" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center gap-1.5">
+                    <span>البريد الإلكتروني الجامعي</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </label>
+                                    <input id="university-email" name="email" type="email" required autocomplete="email" dir="ltr" placeholder="example@university.edu" class="w-full text-right rounded-md bg-midnight-blue border border-outline-variant px-4 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    <p id="university-email-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                                </div>
+                            </div>
+
+                            <!-- 4. Major & 5. Academic Year -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="major" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center gap-1.5">
+                    <span>الاختصاص</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </label>
+                                    <div class="relative">
+                                        <select id="major" name="major" required class="w-full appearance-none rounded-md bg-midnight-blue border border-outline-variant pr-4 pl-12 py-3.5 text-body-md font-body text-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                      <option value="" disabled selected data-i18n="majorPlaceholder">اختر تخصصك الجامعي</option>
+                      <option value="se" data-i18n="softwareEngineering">هندسة البرمجيات</option>
+                      <option value="cie" data-i18n="networkCommunications">هندسة الاتصالات والمعلومات</option>
+                    </select>
+                                        <span class="pointer-events-none absolute inset-y-0 left-2.5 flex items-center">
+                      <span class="w-8 h-8 rounded-sm bg-navy-card border border-outline-variant flex items-center justify-center text-champagne-gold">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                                        </span>
+                                        </span>
+                                    </div>
+                                    <p id="major-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                                </div>
+
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="academic-year" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center justify-between gap-2">
+                    <span>السنة الدراسية الحالية</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-midnight-blue border border-outline-variant text-soft-light-gray">اختياري</span>
+                  </label>
+                                    <div class="relative">
+                                        <select id="academic-year" name="academicYear" class="w-full appearance-none rounded-md bg-midnight-blue border border-outline-variant pr-4 pl-12 py-3.5 text-body-md font-body text-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                      <option value="" selected data-i18n="academicYearPlaceholder">اختر السنة الدراسية</option>
+                      <option value="1" data-i18n="firstYear">السنة الأولى</option>
+                      <option value="2" data-i18n="secondYear">السنة الثانية</option>
+                      <option value="3" data-i18n="thirdYear">السنة الثالثة</option>
+                      <option value="4" data-i18n="fourthYear">السنة الرابعة</option>
+                      <option value="5" data-i18n="fifthYear">السنة الخامسة</option>
+                    </select>
+                                        <span class="pointer-events-none absolute inset-y-0 left-2.5 flex items-center">
+                      <span class="w-8 h-8 rounded-sm bg-navy-card border border-outline-variant flex items-center justify-center text-soft-light-gray">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                                        </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 6. Password & 7. Confirm Password -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="password" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center gap-1.5">
+                    <span>كلمة المرور</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </label>
+                                    <div class="relative">
+                                        <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" data-i18n-placeholder="passwordPlaceholder" placeholder="٨ أحرف على الأقل" class="w-full rounded-md bg-midnight-blue border border-outline-variant pr-4 pl-12 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                                        <button type="button" data-toggle-password="password" aria-label="إظهار كلمة المرور" class="absolute inset-y-0 left-2 my-auto w-8 h-8 rounded-sm bg-navy-card border border-outline-variant flex items-center justify-center text-soft-light-gray hover:text-champagne-gold hover:border-champagne-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                                    </div>
+                                    <div id="password-strength" class="mt-1 flex flex-col gap-2" aria-live="polite">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <span data-i18n="passwordStrengthLabel" class="text-soft-light-gray text-label-sm">قوة كلمة المرور</span>
+                                            <span id="password-strength-text" class="text-label-sm text-soft-light-gray">—</span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-1.5" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="password-strength-meter">
+                                            <span class="password-strength-segment h-1.5 rounded-full bg-outline-variant"></span>
+                                            <span class="password-strength-segment h-1.5 rounded-full bg-outline-variant"></span>
+                                            <span class="password-strength-segment h-1.5 rounded-full bg-outline-variant"></span>
+                                        </div>
+                                    </div>
+                                    <p id="password-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                                </div>
+
+                                <div class="flex flex-col gap-2.5">
+                                    <label for="confirm-password" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white flex items-center gap-1.5">
+                    <span>تأكيد كلمة المرور</span>
+                    <span class="text-champagne-gold" aria-hidden="true">*</span>
+                  </label>
+                                    <div class="relative">
+                                        <input id="confirm-password" name="confirmPassword" type="password" required minlength="8" autocomplete="new-password" data-i18n-placeholder="confirmPasswordPlaceholder" placeholder="أعد كتابة كلمة المرور" class="w-full rounded-md bg-midnight-blue border border-outline-variant pr-4 pl-12 py-3.5 text-body-md font-body text-pure-white placeholder:text-outline focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/40 focus:outline-none transition-colors duration-state-change ease-state-change">
+                                        <button type="button" data-toggle-password="confirm-password" aria-label="إظهار تأكيد كلمة المرور" class="absolute inset-y-0 left-2 my-auto w-8 h-8 rounded-sm bg-navy-card border border-outline-variant flex items-center justify-center text-soft-light-gray hover:text-champagne-gold hover:border-champagne-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                                    </div>
+                                    <p id="confirm-password-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-champagne-gold" role="alert"></p>
+                                </div>
+                            </div>
+
+                            <!-- Status Message -->
+                            <div id="form-status" class="hidden rounded-md bg-secondary-container border border-elegant-teal/40 px-4 py-3 text-on-secondary-container" role="status" aria-live="polite">
+                                <p data-design-text-token="body-sm" class="font-body text-body-sm">تم التحقق من بياناتك الأكاديمية بنجاح، جارٍ تجهيز حسابك...</p>
+                            </div>
+
+                            <!-- Primary Submit Button -->
+                            <div class="pt-2">
+                                <!-- COMPONENT: button-with-icon -->
+                                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-7 py-4 rounded-md bg-gradient-to-l from-royal-blue to-primary-container text-pure-white font-label text-label-lg shadow-xl shadow-royal-blue/25 hover:from-royal-blue hover:to-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-card active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">إنشاء الحساب</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                </button>
+                            </div>
+
+                        </form>
+
+                        <!-- Login Link Below Form -->
+                        <footer class="mt-gutter-lg pt-gutter-lg border-t border-outline-variant text-center">
+                            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-light-gray">
+                                لديك حساب بالفعل؟
+                                <a href="login.html" class="font-label text-label-lg text-champagne-gold hover:text-pure-white underline-offset-4 hover:underline transition-colors duration-state-change ease-state-change mr-1">تسجيل الدخول</a>
+                            </p>
+                        </footer>
+
+                    </div>
+                </section>
+
+                <!-- LEFT SIDE (Desktop) / FIRST (Mobile): Brand Welcome & Abstract Academic Illustration -->
+                <aside class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+
+                    <!-- YARMEX Logo -->
+                    <a href="../index.html" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-md p-1">
+                        <svg width="42" height="42" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <rect width="38" height="38" rx="10" fill="#17264D" stroke="#263B70" stroke-width="1.2"></rect>
+              <path d="M11 11.5L19 20.5L27 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19 20.5V27.5" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="27" cy="11.5" r="2.2" fill="#D6B56D"></circle>
+              <circle cx="11" cy="11.5" r="2.2" fill="#3157C8"></circle>
+            </svg>
+                        <div class="flex flex-col">
+                            <span data-design-text-token="title-lg" class="font-mono text-title-lg tracking-tight text-pure-white leading-none">YARMEX</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-elegant-teal mt-0.5">المنصة الجامعية الذكية</span>
+                        </div>
+                    </a>
+
+                    <!-- Welcome Heading -->
+                    <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+                        انضم إلى <span class="text-champagne-gold">YARMEX</span>
+                    </h2>
+
+                    <!-- Supporting Text -->
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-light-gray max-w-prose text-pretty">
+                        ابدأ رحلتك الأكاديمية مع منصة تجمع مقرراتك ومحاضراتك وأدواتك الذكية في مكان واحد.
+                    </p>
+
+                    <!-- Sophisticated Abstract Academic Technology Illustration -->
+                    <div class="w-full mt-2 rounded-xl bg-navy-card/80 border border-outline-variant p-6 relative overflow-hidden shadow-[0_20px_50px_-15px_rgba(4,10,30,0.65)]">
+                        <div aria-hidden="true" class="pointer-events-none absolute -top-12 -left-12 w-40 h-40 rounded-full bg-royal-blue/25 blur-2xl"></div>
+                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-12 -right-12 w-36 h-36 rounded-full bg-elegant-teal/20 blur-2xl"></div>
+
+                        <svg viewBox="0 0 380 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي تجريدي يمثل البيئة الأكاديمية الذكية" class="relative w-full h-auto">
+              <!-- Outer Orbital Geometry -->
+              <circle cx="190" cy="125" r="102" stroke="#263B70" stroke-width="1.2" stroke-dasharray="5 6"></circle>
+              <circle cx="190" cy="125" r="74" stroke="#3157C8" stroke-opacity="0.55" stroke-width="1.5"></circle>
+              <circle cx="190" cy="125" r="46" stroke="#18A6A6" stroke-opacity="0.6" stroke-width="1.5"></circle>
+
+              <!-- Connection Beams -->
+              <path d="M90 78L158 108" stroke="#3157C8" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M292 78L222 108" stroke="#D6B56D" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M104 180L160 144" stroke="#18A6A6" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M278 180L220 144" stroke="#3157C8" stroke-width="1.5" stroke-linecap="round"></path>
+
+              <!-- Central Academic Core -->
+              <rect x="160" y="95" width="60" height="60" rx="16" fill="#101F49" stroke="#D6B56D" stroke-opacity="0.7" stroke-width="1.5"></rect>
+              <path d="M176 116L190 130L204 116" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M190 130V141" stroke="#18A6A6" stroke-width="2.6" stroke-linecap="round"></path>
+
+              <!-- Floating Abstract Academic Nodes -->
+              <g>
+                <rect x="34" y="54" width="68" height="40" rx="10" fill="#101F49" stroke="#263B70" stroke-width="1.2"></rect>
+                <rect x="46" y="67" width="32" height="5" rx="2.5" fill="#3157C8"></rect>
+                <rect x="46" y="77" width="44" height="4" rx="2" fill="#C8D1E5" fill-opacity="0.45"></rect>
+              </g>
+
+              <g>
+                <rect x="278" y="54" width="68" height="40" rx="10" fill="#101F49" stroke="#D6B56D" stroke-opacity="0.45" stroke-width="1.2"></rect>
+                <circle cx="295" cy="74" r="7" fill="#D6B56D" fill-opacity="0.25" stroke="#D6B56D" stroke-width="1.2"></circle>
+                <rect x="308" y="71" width="26" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.75"></rect>
+              </g>
+
+              <g>
+                <rect x="46" y="164" width="68" height="40" rx="10" fill="#101F49" stroke="#18A6A6" stroke-opacity="0.45" stroke-width="1.2"></rect>
+                <rect x="58" y="177" width="40" height="5" rx="2.5" fill="#18A6A6"></rect>
+                <rect x="58" y="187" width="28" height="4" rx="2" fill="#C8D1E5" fill-opacity="0.45"></rect>
+              </g>
+
+              <g>
+                <rect x="266" y="164" width="68" height="40" rx="10" fill="#101F49" stroke="#263B70" stroke-width="1.2"></rect>
+                <rect x="278" y="177" width="44" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.8"></rect>
+                <rect x="278" y="187" width="30" height="4" rx="2" fill="#3157C8"></rect>
+              </g>
+
+              <!-- Accent Nodes -->
+              <circle cx="190" cy="23" r="4" fill="#D6B56D"></circle>
+              <circle cx="190" cy="227" r="4" fill="#18A6A6"></circle>
+              <circle cx="88" cy="125" r="3.5" fill="#3157C8"></circle>
+              <circle cx="292" cy="125" r="3.5" fill="#D6B56D"></circle>
+            </svg>
+                    </div>
+
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-soft-light-gray">
+                        مخصصة لطلبة كلية هندسة المعلوماتية — جامعة اليرموك
+                    </p>
+
+                </aside>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            var form = document.getElementById("register-form");
+            if (!form) return;
+
+            var statusBox = document.getElementById("form-status");
+            var passwordInput = document.getElementById("password");
+            var confirmInput = document.getElementById("confirm-password");
+            var strengthText = document.getElementById("password-strength-text");
+            var strengthMeter = document.getElementById("password-strength-meter");
+            var strengthSegments = strengthMeter ?
+                Array.from(strengthMeter.querySelectorAll(".password-strength-segment")) : [];
+
+            function getLanguage() {
+                return window.YARMEX && typeof window.YARMEX.getLanguage === "function" ?
+                    window.YARMEX.getLanguage() :
+                    (document.documentElement.lang === "en" ? "en" : "ar");
+            }
+
+            function getDictionary() {
+                var api = window.YARMEX;
+                var language = getLanguage();
+                return api && api.translations && api.translations[language] ?
+                    api.translations[language] : {};
+            }
+
+            function message(key) {
+                var dictionary = getDictionary();
+                return dictionary[key] || key;
+            }
+
+            function setError(id, key) {
+                var errorElement = document.getElementById(id + "-error");
+                var input = document.getElementById(id);
+                if (errorElement) {
+                    errorElement.dataset.errorKey = key || "";
+                    errorElement.textContent = key ? message(key) : "";
+                    errorElement.classList.toggle("hidden", !key);
+                }
+                if (input) {
+                    input.classList.toggle("border-champagne-gold", Boolean(key));
+                    input.classList.toggle("border-outline-variant", !key);
+                    input.setAttribute("aria-invalid", key ? "true" : "false");
+                }
+            }
+
+            function refreshLocalizedMessages() {
+                document.querySelectorAll("[data-error-key]").forEach(function(element) {
+                    var key = element.dataset.errorKey;
+                    if (key) element.textContent = message(key);
+                });
+
+                document.querySelectorAll("[data-toggle-password]").forEach(function(button) {
+                    var target = document.getElementById(button.dataset.togglePassword);
+                    if (!target) return;
+                    var visible = target.type === "text";
+                    button.setAttribute(
+                        "aria-label",
+                        visible ? message("hidePassword") : message("showPassword")
+                    );
+                });
+
+                updatePasswordStrength();
+            }
+
+            // Show / hide password fields without changing the translated labels.
+            document.querySelectorAll("[data-toggle-password]").forEach(function(button) {
+                button.addEventListener("click", function() {
+                    var target = document.getElementById(button.dataset.togglePassword);
+                    var icon = button.querySelector(".material-symbols-outlined");
+                    if (!target || !icon) return;
+
+                    var isHidden = target.type === "password";
+                    target.type = isHidden ? "text" : "password";
+                    icon.textContent = isHidden ? "visibility_off" : "visibility";
+                    button.setAttribute(
+                        "aria-label",
+                        isHidden ? message("hidePassword") : message("showPassword")
+                    );
+                });
+            });
+
+            function updatePasswordStrength() {
+                if (!passwordInput || !strengthText || !strengthMeter) return;
+
+                var value = passwordInput.value;
+                var score = 0;
+
+                if (value.length >= 8) score++;
+                if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+                if (/\d/.test(value)) score++;
+                if (/[^A-Za-z0-9]/.test(value)) score++;
+
+                // Convert the 0–4 score into a 0–3 visual scale.
+                var level = value.length === 0 ? 0 : (score <= 1 ? 1 : (score <= 2 ? 2 : 3));
+                var labelKey = level === 0 ?
+                    "passwordStrengthEmpty" :
+                    (level === 1 ? "passwordStrengthWeak" :
+                        (level === 2 ? "passwordStrengthMedium" : "passwordStrengthStrong"));
+
+                strengthText.textContent = message(labelKey);
+                strengthMeter.setAttribute("aria-valuenow", String(level));
+                strengthMeter.setAttribute("aria-label", message("passwordStrengthLabel"));
+
+                strengthSegments.forEach(function(segment, index) {
+                    segment.classList.remove("bg-rose-500", "bg-amber-400", "bg-elegant-teal");
+                    if (index < level) {
+                        var colorClass = level === 1 ?
+                            "bg-rose-500" :
+                            (level === 2 ? "bg-amber-400" : "bg-elegant-teal");
+                        segment.classList.add(colorClass);
+                    }
+                });
+            }
+
+            if (passwordInput) {
+                passwordInput.addEventListener("input", function() {
+                    updatePasswordStrength();
+                    if (passwordInput.value.length >= 8) setError("password", "");
+                    if (confirmInput && confirmInput.value) {
+                        setError(
+                            "confirm-password",
+                            confirmInput.value === passwordInput.value ? "" : "confirmPasswordMismatch"
+                        );
+                    }
+                });
+            }
+
+            if (confirmInput) {
+                confirmInput.addEventListener("input", function() {
+                    if (!confirmInput.value) {
+                        setError("confirm-password", "");
+                    } else {
+                        setError(
+                            "confirm-password",
+                            confirmInput.value === passwordInput.value ? "" : "confirmPasswordMismatch"
+                        );
+                    }
+                });
+            }
+
+            var redirecting = false;
+
+            form.addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                var valid = true;
+                var fullName = document.getElementById("full-name").value.trim();
+                var nameParts = fullName.split(/\s+/).filter(Boolean);
+                var universityId = document.getElementById("university-id").value.trim();
+                var email = document.getElementById("university-email").value.trim();
+                var major = document.getElementById("major").value;
+                var password = passwordInput.value;
+                var confirmPassword = confirmInput.value;
+
+                if (nameParts.length !== 3) {
+                    setError("full-name", "fullNameThreeParts");
+                    valid = false;
+                } else {
+                    setError("full-name", "");
+                }
+
+                if (!universityId) {
+                    setError("university-id", "universityIdRequired");
+                    valid = false;
+                } else {
+                    setError("university-id", "");
+                }
+
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    setError("university-email", "emailInvalid");
+                    valid = false;
+                } else {
+                    setError("university-email", "");
+                }
+
+                if (!major) {
+                    setError("major", "majorRequired");
+                    valid = false;
+                } else {
+                    setError("major", "");
+                }
+
+                if (password.length < 8) {
+                    setError("password", "passwordMinLength");
+                    valid = false;
+                } else {
+                    setError("password", "");
+                }
+
+                if (!confirmPassword || confirmPassword !== password) {
+                    setError("confirm-password", "confirmPasswordMismatch");
+                    valid = false;
+                } else {
+                    setError("confirm-password", "");
+                }
+
+                if (statusBox) {
+                    statusBox.classList.toggle("hidden", !valid);
+                }
+
+                // Temporary local storage until the registration form is connected to Laravel.
+                // (لا تُحفظ كلمة المرور محلياً أبداً.)
+                if (valid) {
+                    if (redirecting) return;
+
+                    var academicYear = document.getElementById("academic-year");
+                    var profile = {
+                        id: universityId,
+                        universityNumber: universityId,
+                        name: fullName,
+                        email: email,
+                        major: major,
+                        academicYear: academicYear ? academicYear.value : "",
+                        createdAt: new Date().toISOString()
+                    };
+
+                    try {
+                        // إذا سُجّل حساب مختلف (رقم جامعي أو تخصص مختلف) نحذف مقررات الحساب السابق
+                        var previousProfile = null;
+                        try {
+                            previousProfile = JSON.parse(localStorage.getItem("yarmex_student_profile"));
+                        } catch (parseError) {
+                            previousProfile = null;
+                        }
+                        var previousMajor = localStorage.getItem("yarmex-student-major");
+                        var differentStudent = previousProfile && previousProfile.id && previousProfile.id !== universityId;
+                        var differentMajor = previousMajor && previousMajor !== major;
+                        if (differentStudent || differentMajor) {
+                            // مقررات الحساب السابق وما يتبعها من اختبارات ونشاط
+                            ["yarmex_selected_courses", "yarmex-selected-courses", "yarmex_test_attempts",
+                                "yarmex_learning_activity", "yarmex_active_test", "yarmex-current-course"
+                            ].forEach(function(key) {
+                                localStorage.removeItem(key);
+                            });
+                        }
+
+                        localStorage.setItem("yarmex-student-major", major);
+                        localStorage.setItem("yarmex_student_profile", JSON.stringify(profile));
+                    } catch (error) {
+                        console.error("YARMEX: Unable to save student profile locally.", error);
+                    }
+
+                    // بعد إنشاء الحساب ينتقل الطالب مباشرة إلى اختيار المقررات
+                    redirecting = true;
+                    var submitButton = form.querySelector('button[type="submit"]');
+                    if (submitButton) {
+                        submitButton.disabled = true;
+                        submitButton.classList.add("opacity-70", "cursor-not-allowed");
+                    }
+                    window.setTimeout(function() {
+                        window.location.href = "course-selection.html";
+                    }, 1500);
+                }
+            });
+
+            document.addEventListener("yarmex-language-changed", refreshLocalizedMessages);
+            refreshLocalizedMessages();
+        })();
+    </script>
+
+
+</body>
+
+</html>
